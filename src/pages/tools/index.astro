@@ -1,0 +1,87 @@
+---
+// 真实内容页：VPS 工具箱。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: 'VPS 工具箱 — jichang.world',
+  description: 'YABS、测速、BBR 与常用部署脚本：先建性能基线，再核对回程与晚高峰，最后按需优化。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="VPS 工具箱"
+    subtitle="YABS、测速、BBR 与常用部署脚本。先建基线，再核对回程与晚高峰，最后按需优化。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Features2
+    tagline="工具清单"
+    title="工具清单"
+    subtitle="3 个工具页，按顺序用。"
+    columns={3}
+    items={[
+      {
+        title: '跑分与测速工具',
+        description: 'YABS / NodeQuality 建基线，NextTrace / TcpQuality 核对回程。',
+        icon: 'tabler:gauge',
+        href: '/tools/benchmark/',
+      },
+      {
+        title: '开启 BBR 加速',
+        description: 'BBR 加速的开启方法与验证步骤。',
+        icon: 'tabler:rocket',
+        href: '/tools/bbr/',
+      },
+      {
+        title: '系统性能优化',
+        description: 'Swap、最小端口、备份监控与 Fail2ban。',
+        icon: 'tabler:settings',
+        href: '/tools/optimize/',
+      },
+    ]}
+  />
+
+  <Content
+    tagline="先说清楚"
+    title="脚本使用注意"
+    subtitle="跑脚本之前先看这三条。"
+    items={[
+      {
+        title: '脚本来源要可信',
+        description: '只跑来源明确的公开脚本；跑之前先看脚本内容，确认它只做你让它做的事。',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '上传隐私',
+        description: '跑分脚本可能上传结果到公开榜单；含敏感信息的机器先确认上传内容再跑。',
+        icon: 'tabler:lock',
+      },
+      {
+        title: '高负载边界',
+        description: '跑分会拉满 CPU 与磁盘；生产机先挑低峰期，别在业务高峰跑。',
+        icon: 'tabler:alert-triangle',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      { title: 'VPS 推荐榜单', description: '自管云服务器推荐榜单。', icon: 'tabler:server', href: '/vps/' },
+      { title: 'VPS 测评', description: 'VPS 类测评的方法与口径页。', icon: 'tabler:server', href: '/reviews/vps/' },
+      {
+        title: 'IP 工具箱',
+        description: 'IP 查询、欺诈检测、BGP 分析。',
+        icon: 'tabler:shield-check',
+        href: '/ip-check/',
+      },
+    ]}
+  />
+</Layout>

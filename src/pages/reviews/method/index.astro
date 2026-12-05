@@ -1,0 +1,90 @@
+---
+// 真实内容页：住宅代理测试方法。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: '住宅代理测试方法 — jichang.world',
+  description: '按轮换、粘性、地区命中、协议和受控下载核对证据边界。单次测试只代表当时的套餐、节点和网络环境。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="住宅代理测试方法"
+    subtitle="按轮换、粘性、地区命中、协议和受控下载核对证据边界。方法公开，结论才能复核。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Content
+    tagline="方法"
+    title="测试方法"
+    subtitle="每一步都写清楚口径，别人才能复现。"
+    items={[
+      {
+        title: '轮换',
+        description: '按轮换策略统计成功换 IP 的比例；记录触发轮换的操作与失败率。',
+        icon: 'tabler:refresh',
+      },
+      {
+        title: '粘性',
+        description: '同一出口保持多久、什么操作会触发轮换；粘性边界要写进结论。',
+        icon: 'tabler:clock',
+      },
+      {
+        title: '地区命中',
+        description: '请求地区与实际出口地区逐项核对；命中失败的样本单独列出。',
+        icon: 'tabler:map-pin',
+      },
+      { title: '协议', description: '支持的协议与接入方式逐项核对是否与商家宣称一致。', icon: 'tabler:plug' },
+      { title: '受控下载', description: '用受控下载样本核对流量计费与速度；晚高峰单独复测。', icon: 'tabler:download' },
+    ]}
+  />
+
+  <Content
+    tagline="证据口径"
+    title="证据口径"
+    subtitle="结论的有效期与边界先说清楚。"
+    items={[
+      {
+        title: '单次测试只代表当时',
+        description: '单次测试只代表当时的套餐、节点和网络环境，不代表长期稳定性。',
+        icon: 'tabler:info-circle',
+      },
+      {
+        title: '公开副本会遮挡敏感信息',
+        description: '公开的截图副本会遮挡完整出口地址与国内 WebRTC 公网地址，原始证据保留本地。',
+        icon: 'tabler:shield',
+      },
+      {
+        title: '未验证的不写成结论',
+        description: '商家页面写了、但我们还没测到的内容，会注明出处并标为“待实测”，不写成实测结论。',
+        icon: 'tabler:alert-triangle',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      {
+        title: '住宅代理测评',
+        description: '住宅代理类测评索引。',
+        icon: 'tabler:world',
+        href: '/reviews/residential/',
+      },
+      { title: '测评中心', description: '返回测评中心总索引。', icon: 'tabler:clipboard-check', href: '/reviews/' },
+      {
+        title: '静态住宅 IP',
+        description: '固定 ISP、旋转代理与指纹浏览器边界说明。',
+        icon: 'tabler:world',
+        href: '/residential-ip/',
+      },
+    ]}
+  />
+</Layout>

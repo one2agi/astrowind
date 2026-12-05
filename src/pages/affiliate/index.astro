@@ -1,0 +1,46 @@
+---
+// 联盟披露：口径按 vpsknow /affiliate 现场原文改写，主体换成本站。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+
+const metadata = {
+  title: '联盟链接披露 — jichang.world',
+  description: '本站部分推荐链接可能包含联盟佣金：佣金不增加你的费用，不影响推荐排序，不接受付费置顶。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Transparency"
+    title="联盟链接披露"
+    subtitle="最后更新：2026 年 12 月 5 日。我们致力于保持推荐的公正性，以下是关于联盟链接的透明说明。"
+  />
+
+  <Content
+    title="1. 联盟链接披露"
+    items={[
+      {
+        title: '什么是联盟链接',
+        description:
+          '本站部分推荐文章和榜单中包含联盟营销链接。当你通过这些链接访问并购买相关服务时，我们可能会获得一定比例的佣金。重要说明：佣金不会增加你任何额外费用。你支付的价格与直接访问官网完全相同。',
+        icon: 'tabler:info-circle',
+      },
+      {
+        title: '我们如何获益',
+        description:
+          '联盟佣金是维持网站运营、持续更新内容和服务器费用的重要收入来源之一。我们会优先推荐我们自己实际使用过、认为值得推荐的服务商。无论是否有佣金，我们的推荐均基于真实体验、性价比、稳定性和用户反馈，不会因佣金高低而改变推荐顺序。',
+        icon: 'tabler:currency-dollar',
+      },
+      {
+        title: '我们的原则',
+        description:
+          '优先推荐实际使用过的服务商；不接受任何付费置顶或付费软文；定期审查推荐列表，移除表现不佳或跑路的服务商；在推荐页面会明确标注联盟链接。',
+        icon: 'tabler:shield-check',
+      },
+    ]}
+    callToAction={{ text: '有疑问？去联系我们 →', href: '/contact/' }}
+  >
+    <Fragment slot="content"> 对联盟披露有疑问，暂无公开联系方式，见联系页说明。 </Fragment>
+  </Content>
+</Layout>

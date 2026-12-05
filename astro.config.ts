@@ -2,6 +2,24 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { defineConfig, fontProviders } from 'astro/config';
+import { loadEnv } from 'vite';
+
+// 根因修复（端到端测试第 2 项）：Astro 不会把 `.env` 文件里的变量写进
+// `process.env`，而 vendor/integration 在 `astro:config:setup` 里只读
+// `process.env.PUBLIC_SITE_URL`——所以 `.env` 改了站址，canonical /
+// sitemap / robots 仍是 example.com。这里在配置文件求值时就用 Vite 的
+// loadEnv 把 .env（.env.local / .env.<mode>）读进 process.env，
+// 之后 integration 的覆盖逻辑就能拿到真实值；命令行已导出的变量优先。
+{
+  const mode = process.env.NODE_ENV === 'development' ? 'development' : 'production';
+  const loaded = loadEnv(mode, process.cwd(), '');
+  for (const [key, value] of Object.entries(loaded)) {
+    if (!(key in process.env) && value !== undefined) process.env[key] = value;
+  }
+  if (process.env.PUBLIC_SITE_URL) {
+    process.env.PUBLIC_SITE_URL = process.env.PUBLIC_SITE_URL.replace(/\/+$/, '');
+  }
+}
 
 import { unified } from '@astrojs/markdown-remark';
 

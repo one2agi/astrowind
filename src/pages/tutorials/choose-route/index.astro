@@ -1,0 +1,81 @@
+---
+// 真实内容页：科学上网怎么选路线。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: '科学上网怎么选路线 — jichang.world',
+  description: '先分清买机场、下客户端还是自建，再按需求选路线。三条路没有绝对好坏，只有适不适合你。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="科学上网怎么选路线"
+    subtitle="先分清买机场、下客户端还是自建。三条路没有绝对好坏，只有适不适合你。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Content
+    tagline="三条路"
+    title="三条路对比"
+    subtitle="先看你要解决什么，再选路。"
+    items={[
+      {
+        title: '买机场（订阅）',
+        description:
+          '付费后拿到订阅链接，导入客户端即用。适合不想折腾、要稳定省心的人；选之前先看试用与月付，见《机场推荐》。',
+        icon: 'tabler:rocket',
+        callToAction: { text: '机场推荐 →', href: '/airport/' },
+      },
+      {
+        title: '下客户端',
+        description:
+          '先确认设备，再选客户端：Windows 优先 Mihomo 生态，安卓免费开源多，iOS 看付费方式与地区限制。订阅格式与协议要匹配。',
+        icon: 'tabler:apps',
+        callToAction: { text: '代理软件 →', href: '/clients/' },
+      },
+      {
+        title: '自建',
+        description:
+          '自己买 VPS 搭节点：自由度最高，但要自己负责维护、安全与线路优化；免费 VPS 只适合学习，不放重要业务。',
+        icon: 'tabler:server',
+        callToAction: { text: 'VPS 推荐榜单 →', href: '/vps/' },
+      },
+    ]}
+  />
+
+  <Content
+    tagline="选路口诀"
+    title="怎么决策"
+    subtitle="三句话。"
+    items={[
+      { title: '要省心', description: '买机场 + 现成客户端，先月付试用。', icon: 'tabler:star' },
+      { title: '要控制', description: '自建，但先走 3 天课表把基础打牢。', icon: 'tabler:tool' },
+      {
+        title: '不确定',
+        description: '先买一个月机场试用，同时用免费 VPS 练手，两个都摸过再决定。',
+        icon: 'tabler:help',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
+      { title: '代理软件', description: '按平台选客户端。', icon: 'tabler:apps', href: '/clients/' },
+      {
+        title: '3 天上手课表',
+        description: '新手入门路线。',
+        icon: 'tabler:calendar',
+        href: '/tutorials/3-day-course/',
+      },
+    ]}
+  />
+</Layout>

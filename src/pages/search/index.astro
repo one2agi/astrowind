@@ -1,0 +1,75 @@
+---
+// 站内搜索：静态搜索。数据源是 src/data/search-index.ts（构建时写死），
+// 前端即时过滤，不依赖后端；支持 ?q= 参数；首页结构化数据里有 SearchAction 指向这里。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import { SEARCH_INDEX } from '~/data/search-index';
+
+const metadata = {
+  title: '站内搜索 — jichang.world',
+  description: '搜本站全部页面：推荐、测评、教程、工具。输入关键词即时过滤，不走后端。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="站内搜索"
+    title="搜本站"
+    subtitle="推荐、测评、教程、工具都在索引里，输入关键词即时出结果；也可以直接在地址栏用 /search/?q=关键词 打开。"
+  />
+
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex gap-2">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="比如：机场、VPS、BBR、住宅 IP、Clash……"
+        autocomplete="off"
+        class="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base outline-none focus:ring-2 focus:ring-primary"
+      />
+      <button
+        id="searchBtn"
+        type="button"
+        class="rounded-lg bg-primary px-5 py-3 text-white font-semibold hover:opacity-90"
+      >
+        搜索
+      </button>
+    </div>
+    <p id="searchCount" class="text-sm text-muted mt-3">共收录 46 个页面，输入关键词开始搜索。</p>
+    <ul id="searchResults" class="mt-4 space-y-3"></ul>
+  </section>
+
+  <script define:vars={{ index: SEARCH_INDEX }}>
+    const input = document.getElementById('searchInput');
+    const btn = document.getElementById('searchBtn');
+    const list = document.getElementById('searchResults');
+    const count = document.getElementById('searchCount');
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    function run() {
+      const q = (input.value || '').trim().toLowerCase();
+      const hits = !q
+        ? index
+        : index.filter((e) => (e.title + ' ' + e.description + ' ' + e.keywords).toLowerCase().includes(q));
+      count.textContent = q
+        ? `找到 ${hits.length} 条（共 ${index.length} 个页面）`
+        : `共收录 ${index.length} 个页面，输入关键词开始搜索。`;
+      list.innerHTML = hits
+        .map(
+          (e) =>
+            `<li class="rounded-lg border border-slate-200 dark:border-slate-700 p-4"><a class="font-semibold text-primary hover:underline" href="${esc(e.href)}">${esc(e.title)}</a><p class="text-sm text-muted mt-1">${esc(e.description)}</p></li>`
+        )
+        .join('');
+      if (!hits.length)
+        list.innerHTML = '<li class="text-muted">没有找到相关页面，换个关键词试试，比如“机场”“VPS”“BBR”。</li>';
+    }
+    const params = new URLSearchParams(location.search);
+    const initial = params.get('q') || '';
+    if (initial) input.value = initial;
+    input.addEventListener('input', run);
+    btn.addEventListener('click', run);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') run();
+    });
+    run();
+  </script>
+</Layout>

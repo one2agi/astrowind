@@ -1,0 +1,67 @@
+---
+// 真实机场测评详情页：标题、价格流量、线路、亮点、解锁能力、官网直达链接
+// 均按 jichang.world 原文填写。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+interface LinkItem {
+  title: string;
+  description: string;
+  href: string;
+  icon?: string;
+}
+
+interface Fact {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  facts: Fact[];
+  officialUrl: string;
+  officialLabel?: string;
+  related?: LinkItem[];
+}
+
+const { title, description, facts, officialUrl, officialLabel = '官网直达', related = [] } = Astro.props;
+const metadata = { title: `${title} — jichang.world`, description };
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title={title}
+    subtitle={description}
+    actions={[
+      { variant: 'primary', text: officialLabel, href: officialUrl, target: '_blank' },
+      { text: '返回首页', href: '/' },
+    ]}
+  />
+
+  <section class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <dl class="divide-y divide-gray-200 dark:divide-gray-800">
+      {
+        facts.map((fact) => (
+          <div class="grid grid-cols-3 gap-4 py-4">
+            <dt class="font-semibold">{fact.label}</dt>
+            <dd class="text-muted col-span-2">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="text-muted mt-6 text-sm">
+      官网直达：
+      <a class="text-primary underline" href={officialUrl} target="_blank" rel="noopener noreferrer">
+        {officialUrl}
+      </a>
+    </p>
+  </section>
+
+  {
+    related.length > 0 && (
+      <Features2 title="相关实测" subtitle="从这里继续看其他机场实测或返回测评索引。" columns={3} items={related} />
+    )
+  }
+</Layout>

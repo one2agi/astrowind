@@ -28,11 +28,32 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
         const rawJsonConfig = (await loadConfig(_themeConfig)) as Config;
         const { SITE, I18N, METADATA, APP_BLOG, UI, ANALYTICS } = configBuilder(rawJsonConfig);
 
+        // 站点地址以后台环境变量为准：PUBLIC_SITE_URL 未设置时沿用 config.yaml 的占位值。
+        // （YAML 本身读不了环境变量，覆盖点放在这里；astro.config.ts 已先用
+        // Vite loadEnv 把 .env 文件读进 process.env，所以 .env 改站址会生效。
+        // 运行时统一从 src/utils/env.ts 读。）
+        if (process.env.PUBLIC_SITE_URL) {
+          SITE.site = process.env.PUBLIC_SITE_URL.replace(/\/+$/, '');
+        }
+
+        // GA 只走环境变量占位：PUBLIC_GA_ID 为空就不启用，不编真实 ID。
+        if (process.env.PUBLIC_GA_ID && process.env.PUBLIC_GA_ID.trim() !== '') {
+          ANALYTICS.vendors.googleAnalytics.id = process.env.PUBLIC_GA_ID.trim();
+        }
+
         updateConfig({
           site: SITE.site,
           base: SITE.base,
 
-          trailingSlash: SITE.trailingSlash ? 'always' : 'never',
+          // 'ignore'（config.yaml）→ Astro 预览对 /x 与 /x/ 都放行；
+          // true → 'always'，false → 'never'。YAML 里写的是字符串，
+          // 这里按 unknown 读，避免 TS 把 boolean 与 string 的比较报错。
+          trailingSlash:
+            (SITE as { trailingSlash?: unknown }).trailingSlash === 'ignore'
+              ? 'ignore'
+              : SITE.trailingSlash
+                ? 'always'
+                : 'never',
 
           vite: {
             plugins: [

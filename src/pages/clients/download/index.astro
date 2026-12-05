@@ -1,0 +1,106 @@
+---
+// 真实内容页：代理客户端下载。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Note from '~/components/widgets/Note.astro';
+
+const metadata = {
+  title: '代理客户端下载 — jichang.world',
+  description:
+    '各平台客户端下载入口与核心概念：内核、GUI 客户端、代理协议、订阅格式、TUN 模式——先搞清概念，再下客户端。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="代理客户端下载"
+    subtitle="先搞清内核、GUI、协议、订阅格式四个概念，再下客户端；下载只认项目官方发布页。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Note
+    variant="info"
+    title="说明"
+    description="本站不托管客户端安装包：下载入口指向各客户端项目官方发布页；具体版本号以官方发布页为准。"
+  />
+
+  <Content
+    tagline="核心概念"
+    title="核心概念（新手必读）"
+    subtitle="这五个词搞清了，客户端就不会选错。"
+    items={[
+      {
+        title: '内核 (Core)',
+        description:
+          '真正执行代理任务的“引擎”，如 Mihomo（Clash.Meta）、Sing-box、Xray。通常是命令行程序，负责处理网络数据包的转发和加密。',
+        icon: 'tabler:cpu',
+      },
+      {
+        title: 'GUI 客户端',
+        description:
+          '带有图形界面的“外壳”，如 Clash Verge Rev、Hiddify。让你可以方便地配置和控制内核，实现一键开关、节点切换、规则管理。',
+        icon: 'tabler:apps',
+      },
+      {
+        title: '代理协议',
+        description:
+          '数据加密和传输的“暗语规范”，如 VLESS+REALITY、Hysteria2、Trojan、Shadowsocks。选择客户端时需确认其支持你服务器使用的协议。',
+        icon: 'tabler:plug',
+      },
+      {
+        title: '订阅格式',
+        description:
+          '节点配置的“打包标准”，主要有 Clash/Mihomo 格式、Sing-box 格式、V2Ray 格式。机场通常提供多种格式，根据你的客户端选择对应格式导入。',
+        icon: 'tabler:list',
+      },
+      {
+        title: 'TUN 模式',
+        description:
+          '通过创建虚拟网卡接管系统全局流量的工作模式，比系统代理更彻底，可代理所有应用（含游戏、命令行工具等）。',
+        icon: 'tabler:route',
+      },
+    ]}
+  />
+
+  <Content
+    tagline="下载安全"
+    title="下载安全说明"
+    subtitle="下错客户端比下错版本更麻烦。"
+    items={[
+      {
+        title: '只认官方发布页',
+        description: '客户端只从项目官方 GitHub Releases 或官网下载；不要从不明转载站下安装包。',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '核对文件完整性',
+        description: '直链下载后核对文件名与发布页是否一致，必要时核对哈希值。',
+        icon: 'tabler:list-check',
+      },
+      {
+        title: '订阅链接是凭据',
+        description: '订阅地址等同账号凭据，不要提交到不可信的在线转换工具。',
+        icon: 'tabler:lock',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      { title: '代理软件', description: '按平台选客户端。', icon: 'tabler:apps', href: '/clients/' },
+      {
+        title: '科学上网怎么选路线',
+        description: '先分清买机场、下客户端还是自建。',
+        icon: 'tabler:route',
+        href: '/tutorials/choose-route/',
+      },
+      { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
+    ]}
+  />
+</Layout>

@@ -1,0 +1,56 @@
+---
+// 账号网络 FAQ：问答口径来自 vpsknow FAQ 与实测页的通用结论；
+// 涉及具体机场解锁情况的，指向对应实测页，不编造。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+const metadata = {
+  title: '账号网络 FAQ — jichang.world',
+  description: '账号与网络相关的常见问题：IP 跳变、DNS/WebRTC 泄露、时区语言不一致、固定 IP 适用场景。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="账号网络 FAQ"
+    title="账号网络 FAQ"
+    subtitle="账号与网络相关的常见问题与解答。先看结论，再按链接深入。"
+  />
+
+  <FAQs
+    tagline="账号与网络"
+    title="账号网络 FAQ"
+    items={[
+      {
+        title: '为什么换了 IP，账号还是被风控？',
+        description:
+          '风控不只看 IP。IP、浏览器指纹、时区与语言要一起看：只换 IP 不隔离指纹，仍然容易关联；时区与语言不一致也会被检测到。',
+        icon: 'tabler:shield',
+      },
+      {
+        title: 'DNS / WebRTC 泄露是什么意思？',
+        description:
+          '代理可用不等于浏览器指纹和 DNS 都干净。DNS 泄露、WebRTC 和 IPv6 泄露要单独查，不要混进 IP 纯净度结论；工具与硬规则见 <a class="text-primary underline" href="/ip-check/">IP 工具箱</a>。',
+        icon: 'tabler:lock',
+      },
+      {
+        title: '固定 IP 适合哪些场景？',
+        description:
+          '需要长期固定出口的账号、业务系统与远程办公；ChatGPT / Cursor 等开发出口规划。批量访问或采集看旋转代理。详情见 <a class="text-primary underline" href="/residential-ip/fixed-isp/">固定 IP / 住宅 ISP</a>。',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Gemini 打不开，是节点问题吗？',
+        description:
+          '不一定。Gemini 有地区限制，不同出口表现不同；先换个出口小量验证，再看是不是账号或地区问题。单次可用也不代表长期解锁。',
+        icon: 'tabler:robot',
+      },
+      {
+        title: '机场节点标签写着“住宅 IP”，可信吗？',
+        description: '标签不是证据。家宽、原生和双 ISP 都要核对 ASN、IP 类型与实际路由；机场家宽不等于静态住宅 ISP。',
+        icon: 'tabler:alert-triangle',
+      },
+    ]}
+  />
+</Layout>

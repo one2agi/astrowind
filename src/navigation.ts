@@ -1,168 +1,105 @@
-import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
+// 导航按 vpsknow 首页的 8 个入口 + 测评中心结构改写；页脚按 vpsknow 的
+// 热门资源导航 / 核心推荐 / 关于与法律三组改写。
+import { getPermalink, getAsset } from './utils/permalinks';
 
 export const headerData = {
   links: [
     {
-      text: 'Homes',
+      text: '决策入口',
       links: [
-        {
-          text: 'SaaS',
-          href: getPermalink('/homes/saas'),
-        },
-        {
-          text: 'Startup',
-          href: getPermalink('/homes/startup'),
-        },
-        {
-          text: 'Mobile App',
-          href: getPermalink('/homes/mobile-app'),
-        },
-        {
-          text: 'Personal',
-          href: getPermalink('/homes/personal'),
-        },
+        { text: 'VPS 推荐榜单', href: getPermalink('/vps/') },
+        { text: '机场推荐', href: getPermalink('/airport/') },
+        { text: '静态住宅 IP', href: getPermalink('/residential-ip/') },
+        { text: '云主机推荐', href: getPermalink('/hosting/') },
       ],
     },
     {
-      text: 'Pages',
+      text: '工具与学习',
       links: [
-        {
-          text: 'Features (Anchor Link)',
-          href: getPermalink('/#features'),
-        },
-        {
-          text: 'Services',
-          href: getPermalink('/services'),
-        },
-        {
-          text: 'Pricing',
-          href: getPermalink('/pricing'),
-        },
-        {
-          text: 'About us',
-          href: getPermalink('/about'),
-        },
-        {
-          text: 'Contact',
-          href: getPermalink('/contact'),
-        },
-        {
-          text: 'Terms',
-          href: getPermalink('/terms'),
-        },
-        {
-          text: 'Privacy policy',
-          href: getPermalink('/privacy'),
-        },
+        { text: '测评中心', href: getPermalink('/reviews/') },
+        { text: '使用教程', href: getPermalink('/tutorials/') },
+        { text: 'VPS 工具箱', href: getPermalink('/tools/') },
+        { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
+        { text: '代理软件', href: getPermalink('/clients/') },
       ],
     },
     {
-      text: 'Landing',
+      text: '新手通道',
       links: [
-        {
-          text: 'Lead Generation',
-          href: getPermalink('/landing/lead-generation'),
-        },
-        {
-          text: 'Long-form Sales',
-          href: getPermalink('/landing/sales'),
-        },
-        {
-          text: 'Click-Through',
-          href: getPermalink('/landing/click-through'),
-        },
-        {
-          text: 'Product Details (or Services)',
-          href: getPermalink('/landing/product'),
-        },
-        {
-          text: 'Coming Soon or Pre-Launch',
-          href: getPermalink('/landing/pre-launch'),
-        },
-        {
-          text: 'Subscription',
-          href: getPermalink('/landing/subscription'),
-        },
+        { text: '我是新手', href: getPermalink('/#beginner') },
+        { text: '我要优化', href: getPermalink('/#beginner') },
+        { text: '科学上网', href: getPermalink('/#beginner') },
+        { text: 'AI 网络环境', href: getPermalink('/#beginner') },
       ],
     },
     {
-      text: 'Blog',
+      text: '关于',
       links: [
-        {
-          text: 'Blog List',
-          href: getBlogPermalink(),
-        },
-        {
-          text: 'Article',
-          href: getPermalink('get-started-website-with-astro-tailwind-css', 'post'),
-        },
-        {
-          text: 'Article (with MDX)',
-          href: getPermalink('markdown-elements-demo-post', 'post'),
-        },
-        {
-          text: 'Category Page',
-          href: getPermalink('tutorials', 'category'),
-        },
-        {
-          text: 'Tag Page',
-          href: getPermalink('astro', 'tag'),
-        },
+        { text: '关于本站', href: getPermalink('/about/') },
+        { text: '常见问题', href: getPermalink('/faq/') },
+        { text: '最新实测', href: getPermalink('/#latest') },
       ],
     },
+    { text: '站内搜索', href: getPermalink('/search/') },
   ],
-  actions: [{ text: 'Download', href: 'https://github.com/arthelokyo/astrowind', target: '_blank' }],
+  actions: [],
 };
 
 export const footerData = {
   links: [
     {
-      title: 'Product',
+      title: '热门资源导航',
       links: [
-        { text: 'Features', href: getPermalink('/#features') },
-        { text: 'Pricing', href: getPermalink('/pricing') },
-        { text: 'Services', href: getPermalink('/services') },
-        { text: 'Blog', href: getBlogPermalink() },
+        { text: 'VPS 推荐榜单', href: getPermalink('/vps/') },
+        { text: 'VPS 与机场测评中心', href: getPermalink('/reviews/') },
+        { text: '云主机选择指南', href: getPermalink('/hosting/') },
+        { text: '稳定机场推荐', href: getPermalink('/airport/') },
+        { text: '代理软件 / 客户端下载', href: getPermalink('/clients/download/') },
+        { text: 'VPS 性能测试工具', href: getPermalink('/tools/benchmark/') },
+        { text: 'IP 查询 / 工具箱', href: getPermalink('/ip-check/') },
+        { text: 'VPS 新手入门教程', href: getPermalink('/tutorials/3-day-course/') },
+        { text: '机场测评', href: getPermalink('/reviews/airport/') },
       ],
     },
     {
-      title: 'Demos',
+      title: '💎 核心推荐',
       links: [
-        { text: 'SaaS', href: getPermalink('/homes/saas') },
-        { text: 'Startup', href: getPermalink('/homes/startup') },
-        { text: 'Mobile App', href: getPermalink('/homes/mobile-app') },
-        { text: 'Personal', href: getPermalink('/homes/personal') },
-        { text: 'Landing pages', href: getPermalink('/landing/lead-generation') },
+        { text: '稳定机场推荐', href: getPermalink('/airport/') },
+        { text: 'VPS 推荐榜单', href: getPermalink('/vps/') },
+        { text: '测评中心', href: getPermalink('/reviews/') },
+        { text: '云主机推荐', href: getPermalink('/hosting/') },
+        { text: '新手保姆级教程', href: getPermalink('/tutorials/3-day-course/') },
       ],
     },
     {
-      title: 'Resources',
+      title: '工具与参考',
       links: [
-        { text: 'Documentation', href: 'https://github.com/arthelokyo/astrowind#readme' },
-        { text: 'Skills for AI agents', href: 'https://github.com/arthelokyo/astrowind/tree/main/.agents/skills' },
-        { text: 'Releases', href: 'https://github.com/arthelokyo/astrowind/releases' },
-        { text: 'Discussions', href: 'https://github.com/arthelokyo/astrowind/discussions' },
+        { text: 'VPS 工具箱', href: getPermalink('/tools/') },
+        { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
+        { text: '代理软件', href: getPermalink('/clients/') },
+        { text: '测评中心', href: getPermalink('/reviews/') },
+        { text: '使用教程', href: getPermalink('/tutorials/') },
       ],
     },
     {
-      title: 'Company',
+      title: '关于与法律',
       links: [
-        { text: 'About', href: getPermalink('/about') },
-        { text: 'Contact', href: getPermalink('/contact') },
-        { text: 'Report an issue', href: 'https://github.com/arthelokyo/astrowind/issues' },
-        { text: 'License', href: 'https://github.com/arthelokyo/astrowind/blob/main/LICENSE.md' },
+        { text: '关于本站', href: getPermalink('/about/') },
+        { text: '联系我们', href: getPermalink('/contact/') },
+        { text: '常见问题', href: getPermalink('/faq/') },
+        { text: '隐私政策', href: getPermalink('/privacy/') },
+        { text: '服务条款', href: getPermalink('/terms/') },
+        { text: '联盟披露', href: getPermalink('/affiliate/') },
       ],
     },
   ],
   secondaryLinks: [
-    { text: 'Terms', href: getPermalink('/terms') },
-    { text: 'Privacy Policy', href: getPermalink('/privacy') },
+    { text: '返回首页', href: getPermalink('/') },
+    { text: '测评中心', href: getPermalink('/reviews/') },
+    { text: '站内搜索', href: getPermalink('/search/') },
   ],
-  socialLinks: [
-    { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
-    { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/arthelokyo/astrowind' },
-  ],
+  socialLinks: [{ ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') }],
   footNote: `
-    Made by <a class="text-blue-600 underline dark:text-muted" href="https://arthelokyo.com"> Arthelokyo</a> · All rights reserved.
+    jichang.world · 内容更新于 2026-12-05。机场实测来自 jichang.world 榜单原文，页面结构参考 vpsknow.com。
   `,
 };

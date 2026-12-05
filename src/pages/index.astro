@@ -1,32 +1,27 @@
 ---
+// 首页按 vpsknow.com 全抄 7 个模块（结构 + 链接关系）；“最新实测”14 张卡片
+// 是 jichang.world 真实机场（第一梯队 6 个 + 第二梯队 8 个），价格/线路/官网链接
+// 按原文，未改动。站名、定位、分流文案、警示框按 vpsknow 现场原文。
+// 链接关系：8 入口 → 对应分类/测评页；测评中心 → VPS / 机场 / 住宅代理三类索引；
+// 最新实测 → 机场实测详情页；新手通道 → 对应教程/工具页；30 秒分流 → 对应入口。
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
-import Note from '~/components/widgets/Note.astro';
-import Features from '~/components/widgets/Features.astro';
-import QuickStart from '~/components/widgets/QuickStart.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Timeline from '~/components/widgets/Timeline.astro';
-import Steps from '~/components/widgets/Steps.astro';
-import Content from '~/components/widgets/Content.astro';
-import BlogHighlightedPosts from '~/components/widgets/BlogHighlightedPosts.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
-import Stats from '~/components/widgets/Stats.astro';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Content from '~/components/widgets/Content.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
-import SocialProof from '~/components/widgets/SocialProof.astro';
+import Note from '~/components/widgets/Note.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, METADATA, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
 
 const metadata = {
-  title: 'AstroWind — Free template for creating websites with Astro + Tailwind CSS',
+  title: 'jichang.world — 专业的全球云服务器与网络工具指南',
   ignoreTitleTemplate: true,
 };
 
-// Structured data for the site and its publisher, built only from
-// `src/config.yaml` (`site.name`, `site.site`, `metadata.twitter.handle`), so
-// it is correct for any site made with the template. Blog posts add
-// BlogPosting on their own; the FAQs widget adds FAQPage.
 const organizationId = `${SITE?.site}/#organization`;
 const structuredData = [
   {
@@ -37,6 +32,11 @@ const structuredData = [
     url: SITE?.site,
     inLanguage: I18N?.language,
     publisher: { '@id': organizationId },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE?.site}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
   },
   {
     '@context': 'https://schema.org',
@@ -52,508 +52,357 @@ const structuredData = [
 
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={structuredData} />
-  <!-- Hero Widget ******************* -->
+
+  <!-- (1) 顶部标题区 ******************* -->
 
   <Hero
-    tagline="Free & open source"
+    tagline="知识库"
     actions={[
-      {
-        variant: 'primary',
-        text: 'Get template',
-        href: 'https://github.com/arthelokyo/astrowind',
-        target: '_blank',
-        icon: 'tabler:download',
-      },
-      { text: 'Learn more', href: '#features' },
+      { variant: 'primary', text: '选 VPS', href: '/vps/' },
+      { text: '选机场', href: '/airport/' },
+      { text: '从教程学起', href: '/tutorials/3-day-course/' },
     ]}
-    image={{ src: '~/assets/images/hero-image.png', alt: 'AstroWind Hero Image' }}
   >
     <Fragment slot="title">
-      Free template for <span class="hidden xl:inline">creating websites with</span>
-      <span class="text-accent dark:text-white"> Astro v7</span> + Tailwind CSS
+      jichang.world <span class="text-accent dark:text-white">知识库</span>
     </Fragment>
 
     <Fragment slot="subtitle">
-      <span class="hidden sm:inline">
-        <span class="font-semibold">AstroWind</span> is a free, customizable and production-ready template for Astro v7 +
-        Tailwind CSS v4.</span
-      >
-      <span class="block mb-1 sm:hidden font-bold text-blue-600">AstroWind: Production-ready.</span>
-      Suitable for Startups, Small Business, SaaS websites, Professional Portfolios, Marketing websites, Landing Pages & Blogs.
+      <span class="font-semibold">专业的全球云服务器与网络工具指南。</span>
+      先想清楚你要买自管 VPS、托管建站、科学上网还是住宅出口，再看推荐与实测；新手也可以从教程课表循序上手。
     </Fragment>
   </Hero>
 
-  <!-- SocialProof Widget ************ -->
+  <!-- (2) 30 秒先选方向 ******************* -->
 
-  <SocialProof
-    id="proof"
-    classes={{ container: '!pb-14 md:!pb-20' }}
+  <FAQs
+    id="direction"
+    tagline="🧭 30 秒先选方向"
+    title="30 秒先选方向"
+    subtitle="别在八个入口里猜；先回答你现在要解决什么。"
     items={[
       {
-        value: '#1',
-        label: 'most starred Astro theme',
-        icon: 'tabler:star-filled',
-        color: 'text-amber-400',
-        href: 'https://github.com/arthelokyo/astrowind',
-      },
-      { value: '100', label: 'Lighthouse score', icon: 'tabler:gauge', color: 'text-emerald-500' },
-      { value: 'MIT', label: 'licensed, free to use', icon: 'tabler:license', color: 'text-sky-500' },
-    ]}
-  />
-
-  <!-- QuickStart Widget ************* -->
-
-  <QuickStart
-    id="quick-start"
-    classes={{ icon: 'bg-green-600 dark:bg-green-700' }}
-    tagline="TL;DR"
-    title="One command. That is the whole setup."
-    subtitle="For the people who scroll past the features and ask “how do I run it?”. This is how."
-    commands={['npm create astro@latest -- --template arthelokyo/astrowind']}
-    items={[
-      {
-        title: 'Two minutes, one terminal',
+        title: '买自管服务器',
         description:
-          'Answer the prompts, run <code>npm run dev</code>, open localhost:4321. The demo site is now yours to edit. The only requirement is a current Node.js.',
-        icon: 'tabler:terminal-2',
+          '建站、开发机、线路与性价比先在这里筛。→ <a class="text-primary underline" href="/vps/">去 VPS 推荐</a>',
+        icon: 'tabler:server',
       },
       {
-        title: 'AI-ready out of the box',
+        title: '科学上网订阅',
         description:
-          'An <code>AGENTS.md</code> and step-by-step skills tell Claude Code, Cursor or any coding assistant how this template works. Ask it for a page; it knows where things go.',
-        icon: 'tabler:sparkles',
+          '先试用或月付，再对照测评与风险状态。→ <a class="text-primary underline" href="/airport/">去机场推荐</a>',
+        icon: 'tabler:world',
       },
       {
-        title: 'Free, MIT licensed, no strings',
+        title: '住宅出口 / 账号风控',
         description:
-          'Use it for client work, side projects or the company site. Star the repo if it saves you an afternoon.',
-        icon: 'tabler:license',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div
-        class="absolute inset-0 bg-[radial-gradient(60%_55%_at_15%_20%,rgb(129_140_248/0.28),transparent_65%),radial-gradient(50%_50%_at_85%_25%,rgb(244_114_182/0.22),transparent_65%)] dark:bg-[radial-gradient(60%_55%_at_15%_20%,rgb(99_102_241/0.25),transparent_65%),radial-gradient(50%_50%_at_85%_25%,rgb(217_70_239/0.18),transparent_65%)]"
-      >
-      </div>
-    </Fragment>
-  </QuickStart>
-
-  <!-- Features Widget *************** -->
-
-  <Features
-    id="features"
-    tagline="Features"
-    title="What you get with AstroWind"
-    subtitle="One of the most professional and comprehensive templates currently on the market. Most starred & forked Astro theme in 2022, 2023, 2024 and 2025."
-    items={[
-      {
-        title: 'Astro + Tailwind CSS Integration',
-        description:
-          'A seamless integration between two great frameworks that offer high productivity, performance and versatility. Now powered by Tailwind CSS v4.',
-        icon: 'tabler:brand-tailwind',
+          '先分清固定 ISP、双 ISP VPS 与旋转代理。→ <a class="text-primary underline" href="/residential-ip/">去静态住宅 IP</a>',
+        icon: 'tabler:map-pin',
       },
       {
-        title: 'Ready-to-use Components',
+        title: '还不懂怎么买',
         description:
-          'Widgets made with Tailwind CSS v4 ready to be used in Marketing Websites, SaaS, Blogs, Personal Profiles, Small Business...',
-        icon: 'tabler:components',
-      },
-      {
-        title: 'Best Practices',
-        description:
-          'Creating secure, efficient, and user-friendly websites that deliver exceptional experiences and lasting value.',
-        icon: 'tabler:list-check',
-      },
-      {
-        title: 'Excellent Page Speed',
-        description:
-          'Having a good page speed impacts organic search ranking, improves user experience (UI/UX) and increase conversion rates.',
-        icon: 'tabler:rocket',
-      },
-      {
-        title: 'Search Engine Optimization (SEO)',
-        description:
-          "SEO lies in its ability to enhance a website's visibility, driving organic traffic and enabling it to reach a wider audience.",
-        icon: 'tabler:arrows-right-left',
-      },
-      {
-        title: 'Open to new ideas and contributions',
-        description:
-          'Embracing a culture that is open to new ideas and contributions is integral fostering innovation, collaboration, and a dynamic user experience.',
-        icon: 'tabler:bulb',
+          '3 天上手课表：概念 → 下单 → SSH。→ <a class="text-primary underline" href="/tutorials/3-day-course/">从教程学起</a>',
+        icon: 'tabler:book',
       },
     ]}
   />
 
-  <!-- Content Widget **************** -->
+  <!-- (2b) 下单与学习前先记住：警示框（vpsknow 原文） ******************* -->
 
-  <Content
-    isReversed
-    tagline="Inside template"
-    title="AstroWind's Blueprint: Fun Meets Functionality!"
-    items={[
-      {
-        title: 'Built on top of Astro v7',
-        description:
-          'Benefiting from the performance and developer-friendly features of this modern static site generator.',
-      },
-      {
-        title: 'Styled using Tailwind CSS v4',
-        description:
-          'Facilitating rapid design and consistent styling with this highly popular utility-first CSS framework.',
-      },
-      {
-        title: 'Cross-browser compatibility',
-        description:
-          'Ensure your website looks and functions consistently across various web browsers, delivering a seamless experience to all users.',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-      alt: 'Colorful Image',
-    }}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Building on modern foundations</h3>
-      Gain a competitive advantage by incorporating industry leading practices
-    </Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
-
-  <!-- Content Widget **************** -->
-
-  <Content
-    isAfterContent
-    items={[
-      {
-        title: 'High level of customization',
-        description: `Tailor the template effortlessly to match your brand's identity and requirements, making your website distinct and saving you time.`,
-      },
-      {
-        title: 'Multiple layout possibilities',
-        description:
-          'Explore various layout options to find the structure that best presents your content, enhancing user engagement and navigation.',
-      },
-      {
-        title: 'Fully responsive design',
-        description:
-          "Ensure your website's optimal performance on various devices and screen sizes, providing a consistent and enjoyable user experience.",
-      },
-      {
-        title: 'Integration of media',
-        description:
-          'Seamlessly incorporate images, videos, and multimedia elements that enhance your content and engage visitors effectively.',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1616674282942-2835e62d612e?auto=format&fit=crop&w=1600&q=80',
-      alt: 'Printed website wireframes on a black table',
-    }}
-  >
-    <Fragment slot="content">Ensure your online presence truly represents you.</Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
-
-  <!-- Content Widget **************** -->
-
-  <Content
-    isReversed
-    isAfterContent
-    items={[
-      {
-        title: 'Enhanced user engagement',
-        description:
-          'Captivate your audience with interactive elements, intuitive navigation, and visually appealing layouts, encouraging longer visits.',
-      },
-      {
-        title: 'Continuous improvement',
-        description:
-          'Ensure your website stays aligned with the latest trends and technologies through regular updates and enhancements.',
-      },
-      {
-        title: 'Time and resource efficiency',
-        description:
-          'Skip the time-consuming process of building a website from scratch and launch your online presence sooner with AstroWind.',
-      },
-      {
-        title: 'Community support',
-        description: `Join the growing AstroWind community for insights, resources, and assistance, ensuring you're never alone on your web development journey.`,
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1611462985358-60d3498e0364?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-      alt: 'Astronauts Image',
-    }}
-  >
-    <Fragment slot="content">Designed to foster growth and success.</Fragment>
-
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
-
-  <!-- Steps Widget ****************** -->
-
-  <Steps
-    title="Get your dream website up and running in no time with AstroWind."
-    items={[
-      {
-        title: 'Step 1: <span class="font-medium">Download</span>',
-        description:
-          "Kickstart with GitHub! Either fork the AstroWind template or simply click 'Use this template'. Your canvas awaits, ready for your digital masterpiece. In just a few clicks, you've already set the foundation.",
-        icon: 'tabler:package',
-      },
-      {
-        title: 'Step 2: <span class="font-medium">Add content</span>',
-        description:
-          "Pour your vision into it. Add images, text, and all that jazz to breathe life into your digital space. Remember, it's the content that tells your story, so make it captivating.",
-        icon: 'tabler:letter-case',
-      },
-      {
-        title: 'Step 3: <span class="font-medium">Customize styles</span>',
-        description:
-          'Give it your personal touch. Tailor colors, fonts, and layouts until it feels just right. Your unique flair, amplified by AstroWind! Precision in design ensures a seamless user experience.',
-        icon: 'tabler:paint',
-      },
-      {
-        title: 'Ready!',
-        icon: 'tabler:check',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1616198814651-e71f960c3180?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=987&q=80',
-      alt: 'Steps image',
-    }}
+  <Note
+    variant="warning"
+    title="⚠️ 下单与学习前先记住"
+    description="推荐选 → 测评证 → 教程做：先缩小范围，再看证据，最后按步骤操作。<br />云主机 ≠ VPS：托管建站看云主机；要 Root/自管看 VPS。<br />机场家宽 ≠ 静态住宅 ISP：节点标签不能代替代理产品或双 ISP VPS 实测。<br />陌生商家先月付：重要业务不要只看最低价或年付折扣。"
   />
 
-  <!-- Features2 Widget ************** -->
+  <!-- (3) 2026 重点入口：决策入口 ******************* -->
 
   <Features2
-    title="Most used widgets"
-    subtitle="Provides frequently used components for building websites using Tailwind CSS v4"
-    tagline="Components"
+    id="entries"
+    tagline="2026 重点入口 · 决策入口"
+    title="2026 重点入口"
+    subtitle="先决策、再找工具；移动端也保留一行说明，方便快速判断。"
+    columns={4}
     items={[
       {
-        title: 'Headers',
-        description: "Ever tried driving without GPS? Boom! That's why websites need headers for direction.",
-        icon: 'flat-color-icons:template',
+        title: 'VPS 推荐榜单',
+        description: '自管云服务器：按线路、预算与实测入口筛选。',
+        icon: 'tabler:server',
+        href: '/vps/',
       },
       {
-        title: 'Heros',
-        description:
-          "Picture a superhero landing – epic, right? That's the job of a Hero section, making grand entrances!",
-        icon: 'flat-color-icons:gallery',
+        title: '机场推荐',
+        description: '科学上网订阅：按试用、专线与风险状态筛选。',
+        icon: 'tabler:rocket',
+        href: '/airport/',
       },
       {
-        title: 'Features',
-        description:
-          'Where websites strut their stuff and show off superpowers. No holding back on the bragging rights here!',
-        icon: 'flat-color-icons:approval',
+        title: '静态住宅 IP',
+        description: '固定 ISP、旋转代理与指纹浏览器边界说明。',
+        icon: 'tabler:world',
+        href: '/residential-ip/',
       },
       {
-        title: 'Content',
-        description:
-          "Dive into the meat and potatoes of a site; without it, you'd just be window shopping. Content is king.",
-        icon: 'flat-color-icons:document',
-      },
-      {
-        title: 'Call-to-Action',
-        description:
-          'That enthusiastic friend who\'s always urging, "Do it! Do it!"? Yeah, that\'s this button nudging you towards adventure.',
-        icon: 'flat-color-icons:advertising',
-      },
-      {
-        title: 'Pricing',
-        description: 'Behold the dessert menu of the website world. Tempting choices await, can you resist?',
-        icon: 'flat-color-icons:currency-exchange',
-      },
-      {
-        title: 'Testimonial',
-        description: 'Step into the gossip corner! Here, other visitors spill the beans and share the juicy details.',
-        icon: 'flat-color-icons:voice-presentation',
-      },
-      {
-        title: 'Contact',
-        description:
-          'Like a digital mailbox, but faster! Drop a line, ask a question, or send a virtual high-five. Ding! Message in.',
-        icon: 'flat-color-icons:business-contact',
-      },
-      {
-        title: 'Footers',
-        description: "The footer's like the credits of a movie but sprinkled with easter eggs. Time to hunt!",
-        icon: 'flat-color-icons:database',
+        title: '云主机推荐',
+        description: '托管 / 共享主机与域名：适合不想自管服务器的建站。',
+        icon: 'tabler:cloud',
+        href: '/hosting/',
       },
     ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Features2>
+  />
 
-  <!-- Timeline Widget **************** -->
+  <!-- (3) 2026 重点入口：工具与学习 ******************* -->
 
-  <Timeline
-    id="story"
-    layout="alternate"
-    tagline="Our story"
-    title="One template, since 2022"
-    subtitle="Started before Astro 1.0 shipped, shaped by every Astro release since, and by the people who kept sending pull requests."
+  <Features2
+    tagline="2026 重点入口 · 工具与学习"
+    title="工具与学习"
+    subtitle="先看结论，再核对证据；从买机、SSH 到建站与排障，一条线走完。"
+    columns={4}
     items={[
       {
-        date: 'June 2022',
-        title: 'A template for a framework still in beta',
+        title: '测评中心',
+        description: '先看购买结论，再核对脚本与截图证据。',
+        icon: 'tabler:clipboard-check',
+        href: '/reviews/',
+      },
+      {
+        title: '使用教程',
+        description: '从买机、SSH 到建站与排障的递进路线。',
+        icon: 'tabler:book',
+        href: '/tutorials/',
+      },
+      {
+        title: 'VPS 工具箱',
+        description: 'YABS、测速、BBR 与常用部署脚本。',
+        icon: 'tabler:tool',
+        href: '/tools/',
+      },
+      {
+        title: '代理软件',
+        description: '按平台选 Mihomo / Sing-box 客户端。',
+        icon: 'tabler:apps',
+        href: '/clients/',
+      },
+    ]}
+  />
+
+  <!-- (4) 测评中心 ******************* -->
+
+  <Content
+    id="reviews"
+    tagline="证据入口"
+    title="测评中心"
+    subtitle="推荐页负责缩小选择，测评页负责核对证据。VPS、机场与住宅代理分开索引，避免把不同产品形态混成同一结论。"
+    items={[
+      {
+        title: 'VPS 测评',
+        description: '首轮实测 · 自管云服务器的实测索引：跑分、线路与稳定性证据。',
+        icon: 'tabler:server',
+        callToAction: { text: '查看 VPS 测评 →', href: '/reviews/vps/' },
+      },
+      {
+        title: '机场测评',
+        description: '首轮实测 · 科学上网订阅的实测索引：连通性、速度与解锁证据。',
+        icon: 'tabler:rocket',
+        callToAction: { text: '查看机场测评 →', href: '/reviews/airport/' },
+      },
+      {
+        title: '住宅代理测评',
+        description: '自动化实测 · 住宅代理的实测索引：轮换、粘性与地区命中证据。',
+        icon: 'tabler:world',
+        callToAction: { text: '查看住宅代理测评 →', href: '/reviews/residential/' },
+      },
+    ]}
+    callToAction={{ text: '进入测评中心 →', href: '/reviews/' }}
+  >
+    <Fragment slot="content"> 最近更新 · 2026-12-05 </Fragment>
+  </Content>
+
+  <!-- (5) 最新实测与方法更新 ******************* -->
+  <!-- 分梯队展示全部 14 个机场：第一梯队 6 个，第二梯队 8 个，方法更新附在第二梯队后。 -->
+  <!-- 机场卡片内容按 jichang.world 两篇榜单原文，未改动价格/线路/官网链接。 -->
+
+  <Features2
+    id="latest"
+    tagline="最近更新"
+    title="最新实测 · 第一梯队"
+    subtitle="第一梯队 6 大顶级专线机场，卡片点进去是实测详情页。"
+    columns={3}
+    items={[
+      {
+        title: '机场首轮实测 · WgetCloud',
         description:
-          'AstroWind starts on Astro 1.0 beta with a handful of pages, a few widgets and one idea: a website can be fast, simple and good-looking at the same time.',
+          '第一梯队第 1 名：¥99/月 230G，华为云 BGP + IEPL 专线，企业级 SLA、单节点限额 400 人。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/wgetcloud/',
+      },
+      {
+        title: '机场首轮实测 · Nexitally（奶昔机场）',
+        description:
+          '第一梯队第 2 名：¥74.55/月 200G，中国大陆 BGP + IEPL 专线，2000Mbps，自研面板 + AI 自检。解锁 Netflix 4K / Disney+ / HBO / ChatGPT / Claude / TikTok。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/nexitally/',
+      },
+      {
+        title: '机场首轮实测 · MESL',
+        description: '第一梯队第 3 名：¥155/年 50G/月，BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/mesl/',
+      },
+      {
+        title: '机场首轮实测 · TAG Internet',
+        description: '第一梯队第 4 名：¥185/季 250G/月，海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/tag/',
+      },
+      {
+        title: '机场首轮实测 · SSRDOG',
+        description: '第一梯队第 5 名：¥67.5/季 150G/月，深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/ssrdog/',
+      },
+      {
+        title: '机场首轮实测 · BoostNet',
+        description: '第一梯队第 6 名：¥200/年 20G/月，50+ 深港 IEPL 专线，AnyTLS 强抗封锁。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/boostnet/',
+      },
+    ]}
+  />
+
+  <Features2
+    tagline="最近更新"
+    title="最新实测 · 第二梯队"
+    subtitle="第二梯队 8 大高性价比机场，卡片点进去是实测详情页；最后是测试方法更新。"
+    columns={3}
+    items={[
+      {
+        title: '机场首轮实测 · 飞鸟机场',
+        description: '第二梯队第 1 名：¥15/月 100G，全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/flyingbird/',
+      },
+      {
+        title: '机场首轮实测 · 龙猫云',
+        description: '第二梯队第 2 名：¥15/月 100G，广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/longmao/',
+      },
+      {
+        title: '机场首轮实测 · 肥猫云',
+        description: '第二梯队第 3 名：¥20/月 120G，IEPL 专线 + BGP 入口，不限设备。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/feimao/',
+      },
+      {
+        title: '机场首轮实测 · 大哥云',
+        description: '第二梯队第 4 名：¥19.90/月 100G，BGP 入口 + IPLC/IEPL，2000M 峰值带宽，自研客户端。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/dage/',
+      },
+      {
+        title: '机场首轮实测 · 尔湾云',
+        description: '第二梯队第 5 名：¥11.90/月 50G，IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/erwan/',
+      },
+      {
+        title: '机场首轮实测 · 扬帆云',
+        description: '第二梯队第 6 名：¥15.99/月 100G，公网中转 + IPLC 专线，4K/8K 极清播放。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/yangfan/',
+      },
+      {
+        title: '机场首轮实测 · 疾风云',
+        description: '第二梯队第 7 名：¥15/月 100G，BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/jifeng/',
+      },
+      {
+        title: '机场首轮实测 · 闪狐云',
+        description: '第二梯队第 8 名：¥20/月 120G，BGP 入口 + IPLC 专线，低延迟大带宽。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/shanhu/',
+      },
+      {
+        title: '方法更新 · 住宅代理测试方法',
+        description: '按轮换、粘性、地区命中、协议和受控下载核对证据边界。',
+        icon: 'tabler:clipboard-check',
+        href: '/reviews/method/',
+      },
+    ]}
+  />
+
+  <!-- (6) 新手快速通道 ******************* -->
+
+  <Features
+    id="beginner"
+    tagline="新手快速通道"
+    title="新手快速通道"
+    subtitle="按你的情况点进去，每条链接都指向对应的教程或工具页。"
+    columns={4}
+    items={[
+      {
+        title: '🚀 我是新手',
+        description:
+          '第一次接触 VPS？按 3 天课表走。<br /><a class="text-primary underline" href="/tutorials/3-day-course/">→ 查看 3 天上手课表</a><br /><a class="text-primary underline" href="/tutorials/vps-basics/">→ 什么是 VPS？</a><br /><a class="text-primary underline" href="/tutorials/buy-first-vps/">→ 如何购买第一台 VPS</a>',
         icon: 'tabler:rocket',
       },
       {
-        date: '2022',
-        title: 'The most starred Astro theme, in its first year',
+        title: '⚡ 我要优化',
         description:
-          'By December it is the most starred theme in the Astro ecosystem, a place it would hold year after year. The first pull requests from strangers arrive, and they keep coming.',
-        icon: 'tabler:star-filled',
+          '让服务器跑得更快、更稳。<br /><a class="text-primary underline" href="/tools/benchmark/">→ 跑分与测速工具</a><br /><a class="text-primary underline" href="/tools/bbr/">→ 开启 BBR 加速</a><br /><a class="text-primary underline" href="/tools/optimize/">→ 系统性能优化</a>',
+        icon: 'tabler:bolt',
       },
       {
-        date: '2022–2023',
-        title: 'The busiest stretch',
+        title: '🌐 科学上网',
         description:
-          'Astro grows fast and the template grows with it: collections for content, better images, page transitions. The blog matures, the widgets double, the road to 1.0 begins, and more people than ever send pull requests.',
-        icon: 'tabler:users-group',
+          '先分清买机场、下客户端还是自建。<br /><a class="text-primary underline" href="/tutorials/choose-route/">→ 科学上网怎么选路线</a><br /><a class="text-primary underline" href="/airport/">→ 稳定机场推荐</a><br /><a class="text-primary underline" href="/clients/download/">→ 代理客户端下载</a>',
+        icon: 'tabler:world',
       },
       {
-        date: '2024',
-        title: 'Polish',
+        title: '🤖 AI 网络环境',
         description:
-          'Astro 4, and a year of small, careful improvements, most of them sent in by contributors: accessibility, tooling, ways to edit and ways to deploy. Three thousand stars by September.',
-        icon: 'tabler:puzzle',
+          'ChatGPT / Cursor 等开发出口怎么规划。<br /><a class="text-primary underline" href="/tutorials/ai-network/">→ 稳定 AI 网络环境</a><br /><a class="text-primary underline" href="/tutorials/account-network-faq/">→ 账号网络 FAQ</a><br /><a class="text-primary underline" href="/residential-ip/fixed-isp/">→ 固定 IP / 住宅 ISP</a>',
+        icon: 'tabler:robot',
+      },
+    ]}
+  />
+
+  <!-- (7) 关于 ******************* -->
+
+  <Features
+    id="about"
+    tagline="关于"
+    title="关于 jichang.world"
+    subtitle="jichang.world（机场世界）致力于消除信息差，为用户提供可验证的 VPS 知识、服务器工具、代理客户端与跨境网络服务参考。我们关注性能，也关注线路、IP 风险、退款规则和长期维护状态，帮助不同需求的用户先避坑再下单。机场实测内容来自 jichang.world 两篇榜单原文，页面结构参考 vpsknow.com。"
+    columns={3}
+    items={[
+      {
+        title: '🎯 严选推荐',
+        description: 'VPS 与梯子真实评测。',
+        icon: 'tabler:target',
       },
       {
-        date: '2025',
-        title: 'Steady, and quieter',
-        description:
-          'Astro 5 and regular updates. Fewer commits, nothing broken, and the stars kept coming: five thousand by October.',
+        title: '🔄 工具集成',
+        description: '一站式代理脚本。',
         icon: 'tabler:refresh',
       },
       {
-        date: '2026',
-        title: 'Astro 7 and Tailwind CSS 4',
-        description:
-          'Two framework majors in one year. The template gets a new generation of widgets, complete landing pages, a blog that finally reads like documentation, and a guide so coding assistants know their way around.',
-        icon: 'tabler:sparkles',
-      },
-      {
-        date: '2026',
-        title: 'Release v1',
-        description:
-          'Four years after the first commit, the demo has no placeholders left: every page, every landing page and every post is real, and the template is ready for whatever comes next.',
-        icon: 'tabler:circle-check-filled',
-        highlight: true,
-      },
-      { icon: 'tabler:dots', ghost: true },
-    ]}
-  />
-
-  <!-- Note Widget ******************* -->
-
-  <Note title="Philosophy:" description="Simplicity, Best Practices and High Performance" />
-
-  <!-- HighlightedPosts Widget ******* -->
-
-  <BlogHighlightedPosts
-    title="Find out more content in our Blog"
-    postIds={[
-      'get-started-website-with-astro-tailwind-css',
-      'how-to-customize-astrowind-to-your-brand',
-      'useful-resources-to-create-websites',
-      'landing',
-    ]}
-    information={`The blog is used to display AstroWind documentation.
-                        Each new article will be an important step that you will need to know to be an expert in creating a website using Astro v7 + Tailwind CSS v4.
-                        Astro is a very interesting technology. Thanks.
-                `}
-  />
-
-  <!-- FAQs Widget ******************* -->
-
-  <FAQs
-    id="faqs"
-    title="Frequently Asked Questions"
-    subtitle="The questions people ask before they clone the repository, answered briefly. For step-by-step tasks, the repository ships skills your AI coding assistant can follow."
-    tagline="FAQs"
-    schema
-    items={[
-      {
-        title: 'What is AstroWind?',
-        description:
-          'A free, open-source template for Astro and Tailwind CSS: a static site with a header, footer, twenty-plus reusable widgets, a Markdown/MDX blog, dark mode, RTL support, image optimisation, SEO metadata and an RSS feed, ready to be customised and deployed anywhere static files are served.',
-      },
-      {
-        title: 'What do I need to start?',
-        description:
-          'A current Node.js (the exact minimum is in <code>package.json</code>) and a terminal. Run <code>npm create astro@latest -- --template arthelokyo/astrowind</code>, then <code>npm run dev</code>. Site name, URL, metadata and blog options live in <code>src/config.yaml</code>; colours and fonts in <code>src/components/CustomStyles.astro</code>.',
-      },
-      {
-        title: 'Can I use it for a site without a blog?',
-        description:
-          'Yes. Set <code>apps.blog.isEnabled: false</code> in <code>src/config.yaml</code> and the blog routes, the RSS feed and the post widgets disappear from the build. The rest of the template is unaffected.',
-      },
-      {
-        title: 'How do I change colours, fonts and the logo?',
-        description:
-          'Colours are CSS variables in <code>src/components/CustomStyles.astro</code> (light and dark), fonts are configured in <code>astro.config.ts</code> through Astro’s Fonts API, and the logo is <code>src/components/Logo.astro</code>. The same variables also feed the shadcn/ui-compatible tokens, so shadcn-style components pick up your theme.',
-      },
-      {
-        title: 'Does it work with an AI coding assistant?',
-        description:
-          'It is built for it. The repository includes <code>AGENTS.md</code> with the project conventions and a <code>.agents/skills/</code> folder with step-by-step guides for common tasks (disable the blog, set an Open Graph image, deploy under a base path, connect a CMS, deploy to Cloudflare…), so tools like Claude Code, Codex or Cursor can do them reliably.',
-      },
-      {
-        title: 'Where can I deploy it and what does it cost?',
-        description:
-          'Anywhere that serves static files: Vercel, Netlify, Cloudflare, GitHub Pages, an nginx container (a Dockerfile is included) or your own server. The template is MIT licensed and free for personal and commercial projects.',
+        title: '🆓 完全免费',
+        description: '内容永久开放。',
+        icon: 'tabler:star',
       },
     ]}
   />
 
-  <!-- Stats Widget ****************** -->
+  <!-- 收尾 ******************* -->
 
-  <Stats
-    id="stats"
-    countUp
-    stats={[
-      { title: 'GitHub stars', amount: '6K' },
-      { title: 'Forks', amount: '1.7K' },
-      { title: 'Ready-made widgets', amount: '34' },
-      { title: 'Lighthouse score', amount: '100' },
-    ]}
-  />
-
-  <!-- CallToAction Widget *********** -->
-
-  <CallToAction
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Get template',
-        href: 'https://github.com/arthelokyo/astrowind',
-        target: '_blank',
-        icon: 'tabler:download',
-      },
-    ]}
-  >
-    <Fragment slot="title">
-      Astro&nbsp;+&nbsp;<br class="block sm:hidden" /><span class="sm:whitespace-nowrap">Tailwind CSS</span>
-    </Fragment>
-
+  <CallToAction actions={[{ variant: 'primary', text: '进入测评中心', href: '/reviews/' }]}>
+    <Fragment slot="title">先选方向，<br class="block sm:hidden" />再看推荐与实测</Fragment>
     <Fragment slot="subtitle">
-      Free, open source and production-ready. <br class="hidden md:inline" />Clone it, replace the content and deploy.
+      本站为静态站：站点地址、接口地址由环境变量控制，见 <code>.env.example</code>。
     </Fragment>
   </CallToAction>
 </Layout>

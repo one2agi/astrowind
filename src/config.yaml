@@ -1,34 +1,35 @@
 site:
-  name: AstroWind
-  site: 'https://astrowind.vercel.app'
+  name: jichang.world
+  site: 'https://example.com' # 占位默认值；构建时 PUBLIC_SITE_URL 会覆盖此值（见 astro.config.ts 加载 .env）
   base: '/'
-  trailingSlash: false
-
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
+  # 'ignore'：Astro 预览/开发服务对 /x 与 /x/ 两种写法都放行（'always' 只认带斜杠，
+  # 'never' 只认不带斜杠，预览都会 404 另一半）；站内链接与 canonical 仍统一带尾斜杠，
+  # 构建产物仍是目录式 dist/x/index.html，Vercel 上 cleanUrls 同样两种写法可达。
+  trailingSlash: 'ignore'
 
 # Default SEO metadata
 metadata:
   title:
-    default: AstroWind
-    template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+    default: jichang.world — 专业的全球云服务器与网络工具指南
+    template: '%s — jichang.world'
+  description: 'jichang.world 帮助你先按用途选择：自管 VPS、云主机、稳定机场、静态住宅 IP，再对照实测证据与新手教程下单或学习。'
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AstroWind
+    site_name: jichang.world
     images:
       - url: '~/assets/images/default.png'
         width: 1200
         height: 628
     type: website
   twitter:
-    handle: '@arthelokyo'
-    site: '@arthelokyo'
+    handle: ''
+    site: ''
     cardType: summary_large_image
 
 i18n:
-  language: en
+  language: zh-CN
   textDirection: ltr
 
 apps:

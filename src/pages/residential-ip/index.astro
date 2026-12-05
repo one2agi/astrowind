@@ -1,0 +1,96 @@
+---
+// 真实内容页：静态住宅 IP。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: '静态住宅 IP — jichang.world',
+  description:
+    '固定 ISP、旋转代理与指纹浏览器边界说明：先分清固定 ISP 代理、家宽 / 双 ISP 住宅 VPS 与旋转住宅代理，它们都可能带住宅网络属性，但交付形态与风险并不相同。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="静态住宅 IP"
+    subtitle="先分清固定 ISP 代理、家宽 / 双 ISP 住宅 VPS 与旋转住宅代理：它们都可能带住宅网络属性，但交付形态、使用方式与风险并不相同。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Content
+    tagline="🧭 30 秒先分清三种住宅网络产品"
+    title="三种产品不是可以互换的标签"
+    subtitle="先按交付形态和使用场景选。"
+    items={[
+      {
+        title: '只需要固定代理出口',
+        description: '看静态住宅 / ISP 代理：适合把现有浏览器或工具接到长期固定出口。',
+        icon: 'tabler:home',
+      },
+      {
+        title: '需要完整独立系统',
+        description: '看家宽 / 双 ISP 住宅 VPS：先核对 ASN、路由、IP 类型与现有实测，不只看商家标签。',
+        icon: 'tabler:server',
+      },
+      {
+        title: '批量访问或采集',
+        description: '看动态旋转住宅代理：高频任务更看 IP 池质量、并发和 API 控制。',
+        icon: 'tabler:refresh',
+      },
+      {
+        title: '多账号运营',
+        description: 'IP 要配合指纹浏览器：只换 IP 不隔离浏览器指纹，仍然容易关联。',
+        icon: 'tabler:shield',
+      },
+    ]}
+  />
+
+  <Content
+    tagline="⚠️ 选购前的硬规则"
+    title="选购前的硬规则"
+    subtitle="标签不是证据，实测才是。"
+    items={[
+      { title: '先小量测试', description: '确认目标平台、地区和 IP 类型匹配后再批量采购。', icon: 'tabler:flask' },
+      {
+        title: '标签不是证据',
+        description: '家宽、原生和双 ISP 都要核对 ASN、IP 类型与实际路由。',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: '家宽不等于双 ISP',
+        description: '双 ISP 还需要验证双运营商属性是否真实、是否适合目标业务。',
+        icon: 'tabler:info-circle',
+      },
+      { title: '记录每个环境', description: 'IP、浏览器指纹、账号、地区和用途要一一对应。', icon: 'tabler:list-check' },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      {
+        title: '住宅代理测评',
+        description: '住宅代理类测评索引。',
+        icon: 'tabler:world',
+        href: '/reviews/residential/',
+      },
+      {
+        title: '固定 IP / 住宅 ISP',
+        description: '固定出口与住宅 ISP 的适用边界。',
+        icon: 'tabler:map-pin',
+        href: '/residential-ip/fixed-isp/',
+      },
+      {
+        title: '测试方法',
+        description: '住宅代理测试方法与证据边界。',
+        icon: 'tabler:flask',
+        href: '/reviews/method/',
+      },
+    ]}
+  />
+</Layout>

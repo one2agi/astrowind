@@ -32,7 +32,10 @@ export const GET = async () => {
       categories: [...(post.category ? [post.category.title] : []), ...(post.tags ?? []).map((tag) => tag.title)],
     })),
 
-    trailingSlash: SITE.trailingSlash,
+    // config.yaml 里 trailingSlash 写的是 'ignore'（字符串），@astrojs/rss 只认 boolean；
+    // 这里按 unknown 读并转回布尔值：'ignore' 按带尾斜杠算。
+    trailingSlash:
+      (SITE as { trailingSlash?: unknown }).trailingSlash === 'ignore' ? true : Boolean(SITE.trailingSlash),
     xmlns: { atom: 'http://www.w3.org/2005/Atom' },
     customData: [
       `<language>${I18N?.language || 'en'}</language>`,

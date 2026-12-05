@@ -1,0 +1,139 @@
+---
+// 真实内容页：机场推荐。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: '机场推荐 — jichang.world',
+  description:
+    '科学上网订阅推荐：全部 14 个机场按梯队索引，第一梯队 6 个顶级专线，第二梯队 8 个高性价比，价格与线路按 jichang.world 榜单原文。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="机场推荐"
+    subtitle="全部 14 个机场按梯队索引。先试用或月付，再对照测评与风险状态；陌生商家先月付。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Features2
+    tagline="第一梯队 · 6 大顶级专线"
+    title="第一梯队 · 6 大顶级专线"
+    subtitle="jichang.world《2026年第一梯队机场推荐》原文。"
+    columns={3}
+    items={[
+      {
+        title: 'WgetCloud',
+        description: '第 1 名：¥99/月 230G，华为云 BGP + IEPL。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/wgetcloud/',
+      },
+      {
+        title: 'Nexitally',
+        description: '第 2 名：¥74.55/月 200G，2000Mbps。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/nexitally/',
+      },
+      {
+        title: 'MESL',
+        description: '第 3 名：¥155/年 50G/月，10Gbps。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/mesl/',
+      },
+      {
+        title: 'TAG Internet',
+        description: '第 4 名：¥185/季 250G/月，海南-香港 IEPL。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/tag/',
+      },
+      {
+        title: 'SSRDOG',
+        description: '第 5 名：¥67.5/季 150G/月，深港 IEPL。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/ssrdog/',
+      },
+      {
+        title: 'BoostNet',
+        description: '第 6 名：¥200/年 20G/月，50+ 深港 IEPL。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/boostnet/',
+      },
+    ]}
+  />
+
+  <Features2
+    tagline="第二梯队 · 8 大高性价比"
+    title="第二梯队 · 8 大高性价比"
+    subtitle="jichang.world《2026年最新高质量第二梯队机场推荐》原文。"
+    columns={3}
+    items={[
+      {
+        title: '飞鸟机场',
+        description: '第 1 名：¥15/月 100G，全线 IPLC。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/flyingbird/',
+      },
+      {
+        title: '龙猫云',
+        description: '第 2 名：¥15/月 100G，广深 BGP + IPLC。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/longmao/',
+      },
+      {
+        title: '肥猫云',
+        description: '第 3 名：¥20/月 120G，IEPL + BGP 入口。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/feimao/',
+      },
+      {
+        title: '大哥云',
+        description: '第 4 名：¥19.90/月 100G，2000M 峰值带宽。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/dage/',
+      },
+      {
+        title: '尔湾云',
+        description: '第 5 名：¥11.90/月 50G，IPLC + 隧道中转。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/erwan/',
+      },
+      {
+        title: '扬帆云',
+        description: '第 6 名：¥15.99/月 100G，4K/8K 极清。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/yangfan/',
+      },
+      {
+        title: '疾风云',
+        description: '第 7 名：¥15/月 100G，全节点 1.0x 透明倍率。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/jifeng/',
+      },
+      {
+        title: '闪狐云',
+        description: '第 8 名：¥20/月 120G，低延迟大带宽。',
+        icon: 'tabler:flask',
+        href: '/reviews/airport/shanhu/',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      {
+        title: '测评中心',
+        description: '先看购买结论，再核对脚本与截图证据。',
+        icon: 'tabler:clipboard-check',
+        href: '/reviews/',
+      },
+      { title: '机场测评', description: '机场类测评索引。', icon: 'tabler:rocket', href: '/reviews/airport/' },
+      { title: '代理软件', description: '按平台选 Mihomo / Sing-box 客户端。', icon: 'tabler:apps', href: '/clients/' },
+    ]}
+  />
+</Layout>

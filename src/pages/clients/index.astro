@@ -1,0 +1,108 @@
+---
+// 真实内容页：代理软件。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: '代理软件 — jichang.world',
+  description:
+    '按平台选 Mihomo / Sing-box 客户端：先确认设备，再看内核与维护状态；同一个订阅在不同系统上的兼容性和后台限制不同。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="代理软件"
+    subtitle="按平台选 Mihomo / Sing-box 客户端。先确认设备，再看内核与维护状态。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Features2
+    tagline="按设备选"
+    title="按设备选客户端"
+    subtitle="同一个订阅在不同系统上的兼容性和后台限制不同。"
+    columns={3}
+    items={[
+      {
+        title: 'Windows',
+        description: '优先 Mihomo 生态：Clash Verge Rev 等桌面客户端更适合长期主力使用。',
+        icon: 'tabler:brand-windows',
+        href: '/clients/download/',
+      },
+      {
+        title: 'Android',
+        description: '免费开源选择更多；注意订阅格式兼容、VPN 权限和后台保活策略。',
+        icon: 'tabler:brand-android',
+        href: '/clients/download/',
+      },
+      {
+        title: 'iOS',
+        description: '先看付费方式与地区限制：既有免费开源应用，也有 Shadowrocket 等买断选择。',
+        icon: 'tabler:brand-apple',
+        href: '/clients/download/',
+      },
+      {
+        title: 'macOS',
+        description: '兼顾内核与原生体验；先确认系统版本、菜单栏体验和订阅格式支持。',
+        icon: 'tabler:brand-apple',
+        href: '/clients/download/',
+      },
+      {
+        title: 'Linux / 路由器',
+        description: '命令行与路由器场景：先确认内核与订阅格式，再看维护状态。',
+        icon: 'tabler:terminal',
+        href: '/clients/download/',
+      },
+      {
+        title: '订阅格式不兼容',
+        description: '再看转换工具：机场通常提供多种格式，根据客户端选择对应格式导入。',
+        icon: 'tabler:refresh',
+        href: '/clients/download/',
+      },
+    ]}
+  />
+
+  <Content
+    tagline="⚠️ 安装前的硬规则"
+    title="安装前的硬规则"
+    subtitle="这四条不过，别把客户端当主力。"
+    items={[
+      { title: '先确认项目维护状态', description: '长期停更客户端不要作为主力入口。', icon: 'tabler:alert-triangle' },
+      { title: '订阅链接不要乱填', description: '订阅地址等同账号凭据，避免提交到不可信工具。', icon: 'tabler:lock' },
+      {
+        title: '协议支持要匹配',
+        description: 'Reality、Hysteria2、TUIC 等新协议需要客户端和内核同时支持。',
+        icon: 'tabler:plug',
+      },
+      {
+        title: '移动端看系统限制',
+        description: '后台保活、通知、VPN 权限会直接影响稳定性。',
+        icon: 'tabler:device-mobile',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      {
+        title: '代理客户端下载',
+        description: '各平台客户端下载入口。',
+        icon: 'tabler:download',
+        href: '/clients/download/',
+      },
+      {
+        title: '科学上网怎么选路线',
+        description: '先分清买机场、下客户端还是自建。',
+        icon: 'tabler:route',
+        href: '/tutorials/choose-route/',
+      },
+      { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
+    ]}
+  />
+</Layout>

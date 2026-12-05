@@ -1,0 +1,39 @@
+---
+// 备用目标页共用组件：内容未就绪的入口先用它占位，保证站内没有死链。
+// 当前全站入口已有真实内容，本组件暂无页面使用，留作以后新分类的骨架。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+interface LinkItem {
+  title: string;
+  description: string;
+  href: string;
+  icon?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  related?: LinkItem[];
+}
+
+const { title, description, related = [] } = Astro.props;
+const metadata = { title: `${title} — jichang.world`, description };
+---
+
+<Layout metadata={metadata}>
+  <Hero title={title} subtitle={description} actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}>
+    <Fragment slot="content">
+      <p class="text-muted mx-auto max-w-2xl text-center">
+        本页内容尚未就绪：结构与链接已按 vpsknow 照抄，正文待替换为真实测评 / 教程 / 工具说明。
+      </p>
+    </Fragment>
+  </Hero>
+
+  {
+    related.length > 0 && (
+      <Features2 title="相关入口" subtitle="从这里继续找对应的分类、测评或教程。" columns={3} items={related} />
+    )
+  }
+</Layout>

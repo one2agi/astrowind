@@ -1,0 +1,78 @@
+---
+// 真实内容页：稳定 AI 网络环境。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Note from '~/components/widgets/Note.astro';
+
+const metadata = {
+  title: '稳定 AI 网络环境 — jichang.world',
+  description:
+    'ChatGPT / Cursor 等开发出口怎么规划：固定出口减少 IP 跳变，账号风控要 IP、指纹、时区语言一起看；地区限制是常态，先小量验证。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="稳定 AI 网络环境"
+    subtitle="ChatGPT / Cursor 等开发出口怎么规划。核心就一句：出口要稳，环境要一致，别只换 IP。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Note
+    variant="info"
+    title="说明"
+    description="本页是通用规划建议，不是针对某家机场或某条线路的实测结论；各家解锁情况以对应机场实测页为准。"
+  />
+
+  <Content
+    tagline="规划"
+    title="AI 网络环境怎么规划"
+    subtitle="四点，缺一不可。"
+    items={[
+      {
+        title: '出口要固定',
+        description: '优先用固定出口（固定 ISP 或固定 IP 的 VPS），减少因 IP 跳变触发的风控复核。',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: '环境要一致',
+        description: 'IP、浏览器指纹、时区与语言要一致；只换 IP 不隔离指纹，仍然容易关联。',
+        icon: 'tabler:shield',
+      },
+      {
+        title: '地区限制是常态',
+        description: 'Gemini 等服务有地区限制，不同出口表现不同；先小量验证，别一次买长期。',
+        icon: 'tabler:info-circle',
+      },
+      {
+        title: '先验证再投入',
+        description: '用目标服务实测一次（能正常生成、登录不触发额外验证），再决定是否长期用这条出口。',
+        icon: 'tabler:flask',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      {
+        title: '固定 IP / 住宅 ISP',
+        description: '固定出口与住宅 ISP 的适用边界。',
+        icon: 'tabler:map-pin',
+        href: '/residential-ip/fixed-isp/',
+      },
+      {
+        title: '账号网络 FAQ',
+        description: '账号与网络相关的常见问题。',
+        icon: 'tabler:messages',
+        href: '/tutorials/account-network-faq/',
+      },
+      { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
+    ]}
+  />
+</Layout>

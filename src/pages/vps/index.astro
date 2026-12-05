@@ -1,0 +1,116 @@
+---
+// 真实内容页：VPS 推荐榜单。正文为通用选型/方法/教程内容，口径按 vpsknow 现场原文；
+// 未实测的类目明确标注“待实测”，不编造商家数据与测试结果。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Note from '~/components/widgets/Note.astro';
+
+const metadata = {
+  title: 'VPS 推荐榜单 — jichang.world',
+  description: '自管云服务器推荐：先按大陆访问线路、预算和用途选择 VPS，再对照实测证据下单。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="VPS 推荐榜单"
+    subtitle="先按大陆访问线路、预算和用途选择 VPS：比较 CN2 GIA、AS9929、CMIN2、高性价比月付/年付与实测证据。"
+    actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
+  />
+
+  <Note
+    variant="info"
+    title="榜单状态"
+    description="完整榜单待补：本站尚未发布逐家 VPS 实测与完整榜单，本页先给选型方法与硬规则；逐家实测上线后会在测评中心更新日期里回填。"
+  />
+
+  <Content
+    tagline="🧭 30 秒先选 VPS 方向"
+    title="先按线路、预算和用途缩小范围"
+    subtitle="别先看几十张卡片，先回答你要解决什么。"
+    items={[
+      {
+        title: '大陆访问线路',
+        description:
+          'CN2 GIA / AS9929 / CMIN2：按电信、联通、移动与机房位置选择。CN2 GIA 是电信最优线路，9929 是联通高端优化，CMIN2 是移动极速专线。',
+        icon: 'tabler:route',
+      },
+      {
+        title: '高性价比 VPS',
+        description: '先月付，年付优先看已测记录；同时比较续费、流量、配置和线路。',
+        icon: 'tabler:currency-dollar',
+      },
+      {
+        title: '建站 / 开发机',
+        description: '稳定性、备份和配置优先；重要业务不要只看最低价格。',
+        icon: 'tabler:server',
+      },
+      {
+        title: 'Seedbox / NAT / 免费',
+        description: '按用途进入专门分类；共享 IP 或免费额度不适合重要业务。',
+        icon: 'tabler:database',
+      },
+    ]}
+  />
+
+  <Content
+    tagline="⚠️ 下单前的硬规则"
+    title="下单前的硬规则"
+    subtitle="这四条不过，再便宜也别先年付。"
+    items={[
+      {
+        title: '陌生商家先月付',
+        description: '确认晚高峰、退款规则、IP 状态后再年付。',
+        icon: 'tabler:alert-triangle',
+      },
+      { title: '建站不要只看价格', description: '线路、稳定性和备份比便宜几美元更重要。', icon: 'tabler:server' },
+      {
+        title: '免费 VPS 只适合学习',
+        description: '随时可能风控、停机或封号，不放重要数据。',
+        icon: 'tabler:info-circle',
+      },
+      { title: '推荐不等于永久稳定', description: '购买前仍建议看近期公告、测评和用户反馈。', icon: 'tabler:refresh' },
+    ]}
+  />
+
+  <Content
+    tagline="新手配置建议"
+    title="新手买什么配置"
+    subtitle="先够用，再升级；不要为用不上的配置付费。"
+    items={[
+      {
+        title: '推荐起步配置',
+        description: '1 核 1GB 内存（若装面板务必选 2GB）+ 20GB SSD 以上；纯科学代理 512MB 也能跑。',
+        icon: 'tabler:cpu',
+      },
+      {
+        title: '系统怎么选',
+        description: '优先选择仍在官方支持期的 Debian stable 或 Ubuntu LTS；新装前核对镜像架构与生命周期。',
+        icon: 'tabler:brand-debian',
+      },
+      {
+        title: '安全连接',
+        description: '优先使用 SSH 密钥登录，并在确认密钥和商家网页控制台 / 救援模式可用后再禁用密码登录。',
+        icon: 'tabler:key',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      {
+        title: '测评中心',
+        description: '先看购买结论，再核对脚本与截图证据。',
+        icon: 'tabler:clipboard-check',
+        href: '/reviews/',
+      },
+      { title: 'VPS 测评', description: 'VPS 类测评的方法与口径页。', icon: 'tabler:server', href: '/reviews/vps/' },
+      { title: 'VPS 工具箱', description: 'YABS、测速、BBR 与常用部署脚本。', icon: 'tabler:tool', href: '/tools/' },
+    ]}
+  />
+</Layout>

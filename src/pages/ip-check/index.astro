@@ -1,0 +1,180 @@
+---
+// IP 工具箱：对标 vpsknow /ip-check 的 7 类工具 + 检测前硬规则。
+// 本页自带两项实测：当前出口 IP（调公开免费的 api.ipify.org，无需 key，
+// 只返回你当前出口 IP，不存数据）与 WebRTC 本地 IP（尽力而为，浏览器屏蔽则显示未检出）。
+// 后台接口连通性测 PUBLIC_API_BASE_URL；是占位值时直接说明未配置，不伪装成功。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Note from '~/components/widgets/Note.astro';
+import { API_BASE_URL } from '~/utils/env';
+
+const metadata = {
+  title: 'IP 工具箱 — jichang.world',
+  description: 'IP 查询、欺诈检测、BGP 分析、DNS 泄露测试：先看当前出口，再按需查风险、路由与泄露。',
+};
+const isPlaceholderApi = API_BASE_URL.includes('example.com');
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="IP & 网络工具箱"
+    title="IP 工具箱"
+    subtitle="先看当前出口是谁，再决定查风险、查路由还是查泄露。工具分 7 类：极简查询、深度定位、BGP 分析、欺诈检测、隐私 / DNS、网络连通、公网暴露。"
+  />
+
+  <Note
+    variant="warning"
+    title="⚠️ 检测前的硬规则"
+    description="代理前后各测一次：先记录本机出口，再开启代理对比结果。<br />不要只看一个评分：欺诈分、黑名单、ASN、地区和用途要一起判断。<br />晚高峰再复测：线路和延迟在不同时段可能完全不同。<br />隐私项单独看：DNS 泄露、WebRTC 和 IPv6 泄露不要混进 IP 纯净度结论。"
+  />
+
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
+        <h2 class="font-bold text-lg">👀 我现在出口是谁</h2>
+        <p class="text-sm text-muted mt-1">当前出口公网 IP（调 api.ipify.org 查询，只显示、不保存）：</p>
+        <p id="myIp" class="font-mono text-xl mt-3">查询中……</p>
+        <p class="text-sm text-muted mt-2">
+          WebRTC 本地 IP：<span id="webrtcIp" class="font-mono">检测中……</span>
+        </p>
+        <p class="text-sm text-muted mt-2">建议在开启 / 关闭代理两种状态下各查一次，对比看差异。</p>
+      </div>
+      <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
+        <h2 class="font-bold text-lg">🔌 后台接口连通性</h2>
+        <p class="text-sm text-muted mt-1">
+          后台接口基地址（环境变量 <code>PUBLIC_API_BASE_URL</code>）：
+        </p>
+        <p class="font-mono text-sm mt-3 break-all">{API_BASE_URL}</p>
+        {
+          isPlaceholderApi ? (
+            <p class="text-sm mt-3 text-amber-600 dark:text-amber-400">
+              未配置真实接口地址（当前为占位值），连通性检测不跑。填真实地址后重建即可。
+            </p>
+          ) : (
+            <>
+              <button
+                id="apiTestBtn"
+                type="button"
+                class="mt-3 rounded-lg bg-primary px-4 py-2 text-white font-semibold hover:opacity-90"
+              >
+                测试接口连通性
+              </button>
+              <p id="apiTestResult" class="text-sm mt-2 text-muted">
+                点按钮后用 5 秒超时测一次，只报通 / 不通，不发任何业务数据。
+              </p>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <Features2
+    title="7 类工具入口"
+    subtitle="站内只做轻量自测；深度检测跳转到对应公开工具站（外部链接，点开即对方站点）。"
+    columns={3}
+    items={[
+      {
+        title: '🚀 极简 IP 查询',
+        description:
+          '打开即看 IP、地区、运营商和 ASN。新手第一步。Ping0.cc（综合展示 IP 类型与风控值）／ip.sb／ipinfo.io。',
+        icon: 'tabler:eye',
+        href: 'https://ping0.cc/',
+      },
+      {
+        title: '🌍 深度定位',
+        description: 'IP 归属、ASN、机房 / 住宅 / ISP 类型交叉核对。ipinfo.io／ip.sb。',
+        icon: 'tabler:world',
+        href: 'https://ipinfo.io/',
+      },
+      {
+        title: '📡 BGP 分析',
+        description: '怀疑线路绕路时看 BGP、MTR 和回程。bgp.tools／bgp.he.net。',
+        icon: 'tabler:route',
+        href: 'https://bgp.tools/',
+      },
+      {
+        title: '🛡️ 欺诈检测',
+        description: '欺诈分与黑名单：机房 IP、住宅 IP、历史滥用记录要分开判断。Scamalytics／AbuseIPDB。',
+        icon: 'tabler:shield-check',
+        href: 'https://scamalytics.com/',
+      },
+      {
+        title: '🕵️ 隐私 / DNS',
+        description: 'DNS 泄露、WebRTC 与 IPv6 泄露单独查。dnsleaktest.com／browserleaks.com。',
+        icon: 'tabler:lock',
+        href: 'https://dnsleaktest.com/',
+      },
+      {
+        title: '⚡ 网络连通',
+        description: 'Ping / MTR / TCP 定位网络哪里断了。ping.pe（多地 Ping / MTR）。',
+        icon: 'tabler:bolt',
+        href: 'https://ping.pe/',
+      },
+      {
+        title: '🧰 测速与解锁',
+        description: '晚高峰复测速度与流媒体 / AI 解锁。nPerf 测速；解锁情况以各机场实测页为准。',
+        icon: 'tabler:gauge',
+        href: '/reviews/airport/',
+      },
+    ]}
+  />
+
+  <script define:vars={{ apiBase: API_BASE_URL, isPlaceholder: isPlaceholderApi }}>
+    fetch('https://api.ipify.org?format=json')
+      .then((r) => r.json())
+      .then((d) => {
+        document.getElementById('myIp').textContent = d.ip || '未检出';
+      })
+      .catch(() => {
+        document.getElementById('myIp').textContent = '查询失败（网络或 api.ipify.org 不可达）';
+      });
+    try {
+      const pc = new RTCPeerConnection({ iceServers: [] });
+      pc.createDataChannel('');
+      pc.createOffer()
+        .then((o) => pc.setLocalDescription(o))
+        .catch(() => {});
+      pc.onicecandidate = (e) => {
+        if (!e.candidate) {
+          const el = document.getElementById('webrtcIp');
+          if (el && el.textContent === '检测中……') el.textContent = '未检出（浏览器已屏蔽本地 IP 泄露）';
+          return;
+        }
+        const m = /([0-9]{1,3}(\.[0-9]{1,3}){3})/.exec(e.candidate.candidate);
+        if (m) document.getElementById('webrtcIp').textContent = m[1];
+      };
+      setTimeout(() => {
+        const el = document.getElementById('webrtcIp');
+        if (el && el.textContent === '检测中……') el.textContent = '未检出（浏览器已屏蔽本地 IP 泄露）';
+        try {
+          pc.close();
+        } catch {
+          // 忽略关闭连接时的错误
+        }
+      }, 5000);
+    } catch {
+      document.getElementById('webrtcIp').textContent = '当前浏览器不支持 WebRTC 检测';
+    }
+    if (!isPlaceholder) {
+      const btn = document.getElementById('apiTestBtn');
+      const out = document.getElementById('apiTestResult');
+      if (btn && out) {
+        btn.addEventListener('click', async () => {
+          out.textContent = '检测中（5 秒超时）……';
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          try {
+            await fetch(apiBase, { mode: 'no-cors', signal: ctrl.signal });
+            out.textContent = '接口地址可达（no-cors 模式下只确认网络可达，不校验业务返回）。';
+          } catch {
+            out.textContent = '接口地址不可达：检查地址、网络与接口服务是否在运行。';
+          } finally {
+            clearTimeout(t);
+          }
+        });
+      }
+    }
+  </script>
+</Layout>
