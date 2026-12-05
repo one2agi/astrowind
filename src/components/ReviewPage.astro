@@ -27,6 +27,7 @@ interface Props {
 }
 
 const { title, description, facts, officialUrl, officialLabel = '官网直达', related = [] } = Astro.props;
+const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
 const metadata = { title: `${title} — jichang.world`, description };
 ---
 
@@ -54,7 +55,7 @@ const metadata = { title: `${title} — jichang.world`, description };
     <p class="text-muted mt-6 text-sm">
       官网直达：
       <a class="text-primary underline" href={officialUrl} target="_blank" rel="noopener noreferrer">
-        {officialUrl}
+        {`直达${airportName}官网 🔗`}
       </a>
     </p>
   </section>
