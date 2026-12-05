@@ -5,16 +5,9 @@ import { getPermalink, getAsset } from './utils/permalinks';
 export const headerData = {
   links: [
     {
-      text: '决策入口',
+      text: '机场与工具',
       links: [
         { text: '机场推荐', href: getPermalink('/airport/') },
-        { text: '测评中心', href: getPermalink('/reviews/') },
-        { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
-      ],
-    },
-    {
-      text: '工具与学习',
-      links: [
         { text: '测评中心', href: getPermalink('/reviews/') },
         { text: '使用教程', href: getPermalink('/tutorials/') },
         { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
@@ -35,7 +28,7 @@ export const headerData = {
       links: [
         { text: '关于本站', href: getPermalink('/about/') },
         { text: '常见问题', href: getPermalink('/faq/') },
-        { text: '最新实测', href: getPermalink('/#latest') },
+        { text: '最新实测', href: getPermalink('/#compare') },
       ],
     },
     { text: '站内搜索', href: getPermalink('/search/') },

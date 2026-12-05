@@ -209,6 +209,8 @@ export interface Hero extends Omit<Headline, 'classes'>, Omit<Widget, 'isDark' |
   content?: string;
   actions?: string | CallToAction[];
   image?: string | HeroImage;
+  /** Compact hero (smaller padding + title), e.g. for the homepage where content starts above the fold. */
+  compact?: boolean;
 }
 
 export interface Stats extends Omit<Headline, 'classes'>, Widget {

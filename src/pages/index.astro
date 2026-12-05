@@ -1,17 +1,15 @@
 ---
-// 首页按 vpsknow.com 全抄 7 个模块（结构 + 链接关系）；“最新实测”14 张卡片
-// 是 jichang.world 真实机场，按使用场景分组（入门经济型 5 个、性价比均衡 6 个、
-// 高端专线 3 个），价格/线路/官网链接按原文，未改动。站名、定位、分流文案、
-// 警示框按 vpsknow 现场原文。
-// 链接关系：入口 → 机场推荐/测评中心/IP 工具箱/代理软件；测评中心 → 机场测评索引；
-// 最新实测 → 机场实测详情页；新手通道 → 对应教程页；30 秒分流 → 对应入口。
+// 首页（Gemini 融合版 D+F+C 布局）：机场优先，工具降级。
+// 顺序：Hero（压缩）→ 本月 Top 3 精选直推 → 14 家对比区（场景 Tab + 轻量筛选）
+// → 30 秒先选方向 → 新手快速通道 → 工具小入口 → 关于。
+// 机场价格/流量/官网链接见 AirportCompare 组件，全部取自各机场详情页原文；
+// 详情页、RSS、搜索、/ip-check/ 不动。免费试用组仍留空，不编卡片。
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
+import AirportCompare from '~/components/widgets/AirportCompare.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import Features from '~/components/widgets/Features.astro';
-import Features2 from '~/components/widgets/Features2.astro';
-import Content from '~/components/widgets/Content.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Note from '~/components/widgets/Note.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
@@ -54,26 +52,29 @@ const structuredData = [
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={structuredData} />
 
-  <!-- (1) 顶部标题区 ******************* -->
+  <!-- (1) 顶部标题区：压缩 Hero，占高 25% 以内 ******************* -->
 
   <Hero
-    tagline="知识库"
+    compact
     actions={[
-      { variant: 'primary', text: '进入测评中心', href: '/reviews/' },
-      { variant: 'secondary', text: '30 秒先选方向', href: '/#direction' },
+      { variant: 'primary', text: '直接看 14 家对比', href: '/#compare' },
+      { variant: 'secondary', text: '新手 30 秒选路', href: '/#direction' },
     ]}
   >
     <Fragment slot="title">
-      jichang.world <span class="text-blue-600 dark:text-blue-400">知识库</span>
+      2026 实测 <span class="text-blue-600 dark:text-blue-400">14 家稳定机场</span>推荐
     </Fragment>
 
     <Fragment slot="subtitle">
-      <span class="font-semibold">专业的机场推荐与科学上网指南。</span>
-      先想清楚你要买哪类科学上网订阅，再看推荐与实测；新手也可以从选路教程循序上手。
+      2026.12 已核对 14 家机场晚高峰与解锁状态。价格与流量按官网原文，先看推荐再点官网直达。
     </Fragment>
   </Hero>
 
-  <!-- (2) 30 秒先选方向 ******************* -->
+  <!-- (2) 本月 Top 3 精选直推 + (3) 14 家对比区 ******************* -->
+
+  <AirportCompare />
+
+  <!-- (4) 30 秒先选方向 ******************* -->
 
   <FAQs
     id="direction"
@@ -95,7 +96,7 @@ const structuredData = [
     ]}
   />
 
-  <!-- (2b) 下单与学习前先记住：警示框（vpsknow 原文） ******************* -->
+  <!-- (4b) 下单与学习前先记住：警示框（vpsknow 原文） ******************* -->
 
   <Note
     variant="warning"
@@ -103,233 +104,7 @@ const structuredData = [
     description="推荐选 → 测评证 → 教程做：先缩小范围，再看证据，最后按步骤操作。<br />陌生商家先月付：重要业务不要只看最低价或年付折扣。"
   />
 
-  <!-- (3) 2026 重点入口：决策入口 ******************* -->
-
-  <Features2
-    id="entries"
-    tagline="2026 重点入口 · 决策入口"
-    title="2026 重点入口"
-    subtitle="先决策、再找工具；移动端也保留一行说明，方便快速判断。"
-    columns={4}
-    items={[
-      {
-        title: '机场推荐',
-        description: '科学上网订阅：按试用、专线与风险状态筛选。',
-        icon: 'tabler:rocket',
-        href: '/airport/',
-      },
-      {
-        title: '测评中心',
-        description: '先看购买结论，再核对实测证据。',
-        icon: 'tabler:clipboard-check',
-        href: '/reviews/',
-      },
-      {
-        title: 'IP 工具箱',
-        description: 'IP 查询、欺诈检测、BGP 分析与 DNS 泄露测试。',
-        icon: 'tabler:shield-check',
-        href: '/ip-check/',
-      },
-      {
-        title: '代理软件',
-        description: '按平台选 Mihomo / Sing-box 客户端。',
-        icon: 'tabler:apps',
-        href: '/clients/',
-      },
-    ]}
-  />
-
-  <!-- (3) 2026 重点入口：工具与学习 ******************* -->
-
-  <Features2
-    tagline="2026 重点入口 · 工具与学习"
-    title="工具与学习"
-    subtitle="先看结论，再核对证据；从选路、买机场到配客户端，一条线走完。"
-    columns={4}
-    items={[
-      {
-        title: '测评中心',
-        description: '先看购买结论，再核对脚本与截图证据。',
-        icon: 'tabler:clipboard-check',
-        href: '/reviews/',
-      },
-      {
-        title: '使用教程',
-        description: '从选路、买机场到配客户端的递进路线。',
-        icon: 'tabler:book',
-        href: '/tutorials/',
-      },
-      {
-        title: 'IP 工具箱',
-        description: 'IP 查询、欺诈检测、BGP 分析与 DNS 泄露测试。',
-        icon: 'tabler:shield-check',
-        href: '/ip-check/',
-      },
-      {
-        title: '代理软件',
-        description: '按平台选 Mihomo / Sing-box 客户端。',
-        icon: 'tabler:apps',
-        href: '/clients/',
-      },
-    ]}
-  />
-
-  <!-- (4) 测评中心 ******************* -->
-
-  <Content
-    id="reviews"
-    tagline="证据入口"
-    title="测评中心"
-    subtitle="推荐页负责缩小选择，测评页负责核对证据。机场测评分开索引，结论只讲机场。"
-    items={[
-      {
-        title: '机场测评',
-        description: '首轮实测 · 科学上网订阅的实测索引：连通性、速度与解锁证据。',
-        icon: 'tabler:rocket',
-        callToAction: { text: '查看机场测评 →', href: '/reviews/airport/' },
-      },
-    ]}
-    callToAction={{ text: '进入测评中心 →', href: '/reviews/' }}
-  >
-    <Fragment slot="content"> 最近更新 · 2026-12-05 </Fragment>
-    <Fragment slot="image">
-      <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-[0_4px_30px_rgba(0,0,0,0.1)] dark:border-slate-700 dark:bg-slate-900">
-        <h3 class="text-xl font-bold">IP 工具箱</h3>
-        <p class="mt-2 text-[15px] leading-relaxed text-muted">
-          IP 查询、欺诈检测、BGP 分析与 DNS 泄露测试，下单前先查出口干净不干净。
-        </p>
-        <a class="mt-4 inline-block text-sm font-semibold text-primary" href="/ip-check/">打开 IP 工具箱 →</a>
-        <p class="mt-6 border-t border-slate-200 pt-4 text-sm text-muted dark:border-slate-700">
-          最近更新 · 2026-12-05：14 家机场晚高峰与解锁状态已核对。
-        </p>
-      </div>
-    </Fragment>
-  </Content>
-
-  <!-- (5) 最新实测与方法更新 ******************* -->
-  <!-- 按使用场景展示全部 14 个机场：入门经济型 5 个、性价比均衡 6 个、高端专线 3 个，方法更新附后。 -->
-  <!-- 机场卡片内容按 jichang.world 两篇榜单原文，未改动价格/线路/官网链接。 -->
-
-  <Features2
-    id="latest"
-    tagline="最近更新"
-    title="最新实测 · 入门经济型"
-    subtitle="学生党与轻度用户：月付门槛低，先月付验证稳定性，再考虑年付。"
-    columns={3}
-    items={[
-      {
-        title: '尔湾云',
-        badges: ['入门经济型', '¥11.90/月起', '50G'],
-        description: 'IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
-        href: '/reviews/airport/erwan/',
-      },
-      {
-        title: '飞鸟机场',
-        badges: ['入门经济型', '¥15/月起', '100G'],
-        description: '全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
-        href: '/reviews/airport/flyingbird/',
-      },
-      {
-        title: '龙猫云',
-        badges: ['入门经济型', '¥15/月起', '100G'],
-        description: '广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
-        href: '/reviews/airport/longmao/',
-      },
-      {
-        title: '疾风云',
-        badges: ['入门经济型', '¥15/月起', '100G'],
-        description: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
-        href: '/reviews/airport/jifeng/',
-      },
-      {
-        title: 'BoostNet',
-        badges: ['入门经济型', '¥200/年起', '20G/月'],
-        description: '50+ 深港 IEPL 专线，AnyTLS 强抗封锁。本站仅核实 ¥200/年 20G 档，小流量备用。',
-        href: '/reviews/airport/boostnet/',
-      },
-    ]}
-  />
-
-  <Features2
-    tagline="最近更新"
-    title="最新实测 · 性价比均衡机场"
-    subtitle="日常主力与流媒体观影：长期主力机场，晚高峰不卡顿。"
-    columns={3}
-    items={[
-      {
-        title: 'MESL',
-        badges: ['性价比均衡机场', '¥155/年起', '50G/月'],
-        description: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。年付折合约 ¥12.9/月。',
-        href: '/reviews/airport/mesl/',
-      },
-      {
-        title: '扬帆云',
-        badges: ['性价比均衡机场', '¥15.99/月起', '100G'],
-        description: '公网中转 + IPLC 专线，4K/8K 极清播放。',
-        href: '/reviews/airport/yangfan/',
-      },
-      {
-        title: '大哥云',
-        badges: ['性价比均衡机场', '¥19.90/月起', '100G'],
-        description: 'BGP 入口 + IPLC/IEPL，2000M 峰值带宽，自研客户端。',
-        href: '/reviews/airport/dage/',
-      },
-      {
-        title: '肥猫云',
-        badges: ['性价比均衡机场', '¥20/月起', '120G'],
-        description: 'IEPL 专线 + BGP 入口，不限设备。',
-        href: '/reviews/airport/feimao/',
-      },
-      {
-        title: '闪狐云',
-        badges: ['性价比均衡机场', '¥20/月起', '120G'],
-        description: 'BGP 入口 + IPLC 专线，低延迟大带宽。',
-        href: '/reviews/airport/shanhu/',
-      },
-      {
-        title: 'SSRDOG',
-        badges: ['性价比均衡机场', '¥67.5/季起', '150G/月'],
-        description: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥22.5/月。',
-        href: '/reviews/airport/ssrdog/',
-      },
-    ]}
-  />
-
-  <Features2
-    tagline="最近更新"
-    title="最新实测 · 高端专线机场"
-    subtitle="商务办公与极致稳定：4K 稳定秒开，视频会议不掉线。"
-    columns={3}
-    items={[
-      {
-        title: 'WgetCloud',
-        badges: ['高端专线机场', '¥99/月起', '230G'],
-        description: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
-        href: '/reviews/airport/wgetcloud/',
-      },
-      {
-        title: 'Nexitally（奶昔机场）',
-        badges: ['高端专线机场', '¥74.55/月起', '200G'],
-        description:
-          '中国大陆 BGP + IEPL 专线，2000Mbps，自研面板 + AI 自检。解锁 Netflix 4K / Disney+ / HBO / ChatGPT / Claude / TikTok。',
-        href: '/reviews/airport/nexitally/',
-      },
-      {
-        title: 'TAG Internet',
-        badges: ['高端专线机场', '¥185/季起', '250G/月'],
-        description: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。季付折合约 ¥61.7/月。',
-        href: '/reviews/airport/tag/',
-      },
-      {
-        title: '方法更新 · 住宅代理测试方法',
-        description: '按轮换、粘性、地区命中、协议和受控下载核对证据边界。',
-        icon: 'tabler:clipboard-check',
-        href: '/reviews/method/',
-      },
-    ]}
-  />
-
-  <!-- (6) 新手快速通道 ******************* -->
+  <!-- (5) 新手快速通道 ******************* -->
 
   <Features
     id="beginner"
@@ -364,6 +139,49 @@ const structuredData = [
     ]}
   />
 
+  <!-- (6) 工具小入口：原“决策入口”与“工具与学习”合并精简 ******************* -->
+
+  <section class="relative not-prose scroll-mt-[72px]" id="tools">
+    <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-14 text-default">
+      <div class="mb-6 text-center">
+        <h2 class="font-bold font-heading leading-tighter tracking-tighter text-balance text-heading md:text-4xl text-3xl">
+          工具与入口
+        </h2>
+        <p class="mt-3 text-lg text-muted">机场看完再说工具：教程、客户端、IP 检测与常见问题都在这里。</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
+        <a
+          href="/tutorials/"
+          class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-primary dark:border-slate-700 dark:bg-slate-900"
+        >
+          <p class="font-bold">使用教程</p>
+          <p class="mt-1 text-sm text-muted">从选路、买机场到配客户端。</p>
+        </a>
+        <a
+          href="/clients/download/"
+          class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-primary dark:border-slate-700 dark:bg-slate-900"
+        >
+          <p class="font-bold">客户端下载</p>
+          <p class="mt-1 text-sm text-muted">按平台选代理客户端。</p>
+        </a>
+        <a
+          href="/ip-check/"
+          class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-primary dark:border-slate-700 dark:bg-slate-900"
+        >
+          <p class="font-bold">IP 工具箱</p>
+          <p class="mt-1 text-sm text-muted">IP 查询、欺诈检测与 DNS 泄露测试。</p>
+        </a>
+        <a
+          href="/faq/"
+          class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-primary dark:border-slate-700 dark:bg-slate-900"
+        >
+          <p class="font-bold">常见问题</p>
+          <p class="mt-1 text-sm text-muted">买机场前先看的问答。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- (7) 关于 ******************* -->
 
   <Features
@@ -393,10 +211,10 @@ const structuredData = [
 
   <!-- 收尾 ******************* -->
 
-  <CallToAction actions={[{ variant: 'primary', text: '进入测评中心', href: '/reviews/' }]}>
+  <CallToAction actions={[{ variant: 'primary', text: '直接看 14 家对比', href: '/#compare' }]}>
     <Fragment slot="title">先选方向，<br class="block sm:hidden" />再看推荐与实测</Fragment>
     <Fragment slot="subtitle">
-      本站为静态站：站点地址、接口地址由环境变量控制，见 <code>.env.example</code>。
+      14 家机场已按场景分组，点官网直达即带本站邀请码。
     </Fragment>
   </CallToAction>
 </Layout>

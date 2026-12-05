@@ -1,0 +1,444 @@
+---
+// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部 14 家
+// 场景 Tab + 轻量筛选对比区。数据（价格/流量/线路/带邀请码官网链接）
+// 全部取自各机场详情页（src/pages/reviews/airport/*/index.astro）的
+// 起步资费与 officialUrl，未改动；详情页本身不动。
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+interface Airport {
+  name: string;
+  slug: string;
+  group: 'entry' | 'balanced' | 'premium';
+  groupLabel: string;
+  price: string;
+  traffic: string;
+  line: string;
+  official: string;
+}
+
+const AIRPORTS: Airport[] = [
+  // 入门经济型（5 家）
+  {
+    name: '尔湾云',
+    slug: 'erwan',
+    group: 'entry',
+    groupLabel: '入门经济型',
+    price: '¥11.90/月起',
+    traffic: '50G',
+    line: 'IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
+    official: 'https://ewanwtt.net/auth/register?code=fq9y1j',
+  },
+  {
+    name: '飞鸟机场',
+    slug: 'flyingbird',
+    group: 'entry',
+    groupLabel: '入门经济型',
+    price: '¥15/月起',
+    traffic: '100G',
+    line: '全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
+    official: 'https://fbaffb03.cc/auth/register?code=8BgMQjHr',
+  },
+  {
+    name: '龙猫云',
+    slug: 'longmao',
+    group: 'entry',
+    groupLabel: '入门经济型',
+    price: '¥15/月起',
+    traffic: '100G',
+    line: '广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
+    official: 'https://inv05.lmaff01.cc/register?aff=GFfvPWQq',
+  },
+  {
+    name: '疾风云',
+    slug: 'jifeng',
+    group: 'entry',
+    groupLabel: '入门经济型',
+    price: '¥15/月起',
+    traffic: '100G',
+    line: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
+    official: 'https://j134.net/?code=uL6I',
+  },
+  {
+    name: 'BoostNet',
+    slug: 'boostnet',
+    group: 'entry',
+    groupLabel: '入门经济型',
+    price: '¥200/年起',
+    traffic: '20G/月',
+    line: '50+ 深港 IEPL 专线，AnyTLS 强抗封锁。本站仅核实 ¥200/年 20G 档，小流量备用。',
+    official: 'https://999.boostnet1.com/register?code=N1dIO4FN',
+  },
+  // 性价比均衡（6 家）
+  {
+    name: 'MESL',
+    slug: 'mesl',
+    group: 'balanced',
+    groupLabel: '性价比均衡',
+    price: '¥155/年起',
+    traffic: '50G/月',
+    line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。年付折合约 ¥12.9/月。',
+    official: 'https://dash.makemesl.com/#/register?code=qNIhSDbI',
+  },
+  {
+    name: '扬帆云',
+    slug: 'yangfan',
+    group: 'balanced',
+    groupLabel: '性价比均衡',
+    price: '¥15.99/月起',
+    traffic: '100G',
+    line: '公网中转 + IPLC 专线，4K/8K 极清播放。',
+    official: 'https://yftg1.com/register?code=7yRKVWba',
+  },
+  {
+    name: '大哥云',
+    slug: 'dage',
+    group: 'balanced',
+    groupLabel: '性价比均衡',
+    price: '¥19.90/月起',
+    traffic: '100G',
+    line: 'BGP 入口 + IPLC/IEPL，2000M 峰值带宽，自研客户端。',
+    official: 'https://aff02.dgy02.com/#/register?code=bt0uuKhF',
+  },
+  {
+    name: '肥猫云',
+    slug: 'feimao',
+    group: 'balanced',
+    groupLabel: '性价比均衡',
+    price: '¥20/月起',
+    traffic: '120G',
+    line: 'IEPL 专线 + BGP 入口，不限设备。',
+    official: 'https://w04.fcweba07.cc/register?aff=BzQBVhMW',
+  },
+  {
+    name: '闪狐云',
+    slug: 'shanhu',
+    group: 'balanced',
+    groupLabel: '性价比均衡',
+    price: '¥20/月起',
+    traffic: '120G',
+    line: 'BGP 入口 + IPLC 专线，低延迟大带宽。',
+    official: 'https://inv03.ffaff.cc/register?aff=y8fGLAKJ',
+  },
+  {
+    name: 'SSRDOG',
+    slug: 'ssrdog',
+    group: 'balanced',
+    groupLabel: '性价比均衡',
+    price: '¥67.5/季起',
+    traffic: '150G/月',
+    line: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥22.5/月。',
+    official: 'https://st2.hosbb.com/#/register?code=gbLC6Z1R',
+  },
+  // 高端专线（3 家）
+  {
+    name: 'WgetCloud',
+    slug: 'wgetcloud',
+    group: 'premium',
+    groupLabel: '高端专线',
+    price: '¥99/月起',
+    traffic: '230G',
+    line: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
+    official: 'https://invite.wgetcloud.ltd/auth/register?code=3JoxCs',
+  },
+  {
+    name: 'Nexitally（奶昔机场）',
+    slug: 'nexitally',
+    group: 'premium',
+    groupLabel: '高端专线',
+    price: '¥74.55/月起',
+    traffic: '200G',
+    line: '中国大陆 BGP + IEPL 专线，2000Mbps，自研面板 + AI 自检。解锁 Netflix 4K / Disney+ / HBO / ChatGPT / Claude / TikTok。',
+    official:
+      'https://nxonearth.com/signupbyemail.aspx?MemberCode=915bdcf0201243cca3b51931a183fcfb20260805134803',
+  },
+  {
+    name: 'TAG Internet',
+    slug: 'tag',
+    group: 'premium',
+    groupLabel: '高端专线',
+    price: '¥185/季起',
+    traffic: '250G/月',
+    line: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。季付折合约 ¥61.7/月。',
+    official: 'https://tagss.pro/#/auth/IU7uKdqf',
+  },
+];
+
+// 本月 Top 3 精选：每组取一家的主力；核心优势取自各详情页“核心亮点”。
+const TOP3: { airport: Airport; pick: string; advantage: string }[] = [
+  {
+    airport: AIRPORTS.find((a) => a.slug === 'erwan')!,
+    pick: '低价入门首选',
+    advantage: '原生住宅 IP，超低门槛月付。',
+  },
+  {
+    airport: AIRPORTS.find((a) => a.slug === 'yangfan')!,
+    pick: '均衡主力',
+    advantage: '4K/8K 极清播放，高码率极清优化。',
+  },
+  {
+    airport: AIRPORTS.find((a) => a.slug === 'wgetcloud')!,
+    pick: '极致专线',
+    advantage: '企业级 SLA 保障，单节点严格限额 400 人。',
+  },
+];
+
+const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
+---
+
+<!-- 本月 Top 3 精选直推 ******************* -->
+<WidgetWrapper id="top3" containerClass="pb-0 md:pb-0">
+  <Headline
+    title="本月 Top 3 精选直推"
+    subtitle="每组挑一家主力：先看这 3 家，合眼缘直接点官网直达，想核对证据再进实测。"
+  />
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+    {
+      TOP3.map(({ airport: a, pick, advantage }) => (
+        <article class="flex flex-col rounded-xl border-2 border-primary/40 bg-white p-5 shadow-[0_4px_30px_rgba(0,0,0,0.08)] dark:border-primary/50 dark:bg-slate-900">
+          <p class="mb-2 text-xs font-bold tracking-wide text-primary uppercase">{pick}</p>
+          <h3 class="text-xl font-bold">
+            <a href={detailHref(a)} class="hover:text-primary">
+              {a.name}
+            </a>
+          </h3>
+          <p class="mt-2 text-2xl font-bold text-heading">
+            {a.price} <span class="text-base font-semibold text-muted">/ {a.traffic}</span>
+          </p>
+          <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{advantage}</p>
+          <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+            <a
+              href={a.official}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn-primary flex-1 justify-center text-center"
+            >
+              官网直达 →
+            </a>
+            <a href={detailHref(a)} class="btn-secondary flex-1 justify-center text-center">
+              看实测 →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</WidgetWrapper>
+
+<!-- 全部 14 家：场景 Tab + 轻量筛选对比区 ******************* -->
+<WidgetWrapper id="compare">
+  <Headline
+    title="14 家机场对比"
+    subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进实测核对证据。"
+  />
+
+  <!-- Tab 切换 + 视图切换 -->
+  <div class="mb-6 flex flex-wrap items-center gap-2">
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="按场景筛选">
+      <button type="button" data-tab="all" class="compare-tab tab-active" role="tab" aria-selected="true">
+        全部 (14)
+      </button>
+      <button type="button" data-tab="entry" class="compare-tab" role="tab" aria-selected="false">
+        入门经济型 (5)
+      </button>
+      <button type="button" data-tab="balanced" class="compare-tab" role="tab" aria-selected="false">
+        性价比均衡 (6)
+      </button>
+      <button type="button" data-tab="premium" class="compare-tab" role="tab" aria-selected="false">
+        高端专线 (3)
+      </button>
+    </div>
+    <div class="ml-auto hidden gap-2 md:flex" role="group" aria-label="切换视图">
+      <button type="button" data-view="grid" class="compare-view view-active">
+        卡片网格
+      </button>
+      <button type="button" data-view="table" class="compare-view">
+        紧凑榜单
+      </button>
+    </div>
+  </div>
+
+  <!-- 卡片网格：桌面竖卡；手机横向紧凑列表卡 -->
+  <div id="compare-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
+    {
+      AIRPORTS.map((a) => (
+        <article
+          data-group={a.group}
+          class="flex gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-col sm:gap-0 sm:p-5"
+        >
+          <div class="min-w-0 flex-1">
+            <div class="mb-2 flex flex-wrap gap-1.5">
+              <span class="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary dark:bg-primary/25 dark:text-blue-200">
+                {a.groupLabel}
+              </span>
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                {a.price}
+              </span>
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                {a.traffic}
+              </span>
+            </div>
+            <h3 class="text-base font-bold sm:text-lg">
+              <a href={detailHref(a)} class="hover:text-primary">
+                {a.name}
+              </a>
+            </h3>
+            <p class="mt-1 hidden text-[15px] leading-relaxed text-muted sm:block">{a.line}</p>
+          </div>
+          <div class="flex w-[104px] shrink-0 flex-col gap-2 sm:mt-4 sm:w-full sm:flex-row">
+            <a
+              href={a.official}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn-primary justify-center px-2 py-1.5 text-center text-xs sm:flex-1 sm:px-4 sm:py-2 sm:text-sm"
+            >
+              官网直达 →
+            </a>
+            <a
+              href={detailHref(a)}
+              class="btn-secondary justify-center px-2 py-1.5 text-center text-xs sm:flex-1 sm:px-4 sm:py-2 sm:text-sm"
+            >
+              看实测 →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- 紧凑榜单表：仅桌面端（手机端统一用上面紧凑列表卡） -->
+  <div id="compare-table-wrap" class="hidden overflow-x-auto md:block">
+    <table class="w-full border-collapse text-left text-[15px]">
+      <thead>
+        <tr class="border-b border-slate-200 text-sm text-muted dark:border-slate-700">
+          <th class="py-3 pr-4 font-semibold">机场</th>
+          <th class="py-3 pr-4 font-semibold">场景</th>
+          <th class="py-3 pr-4 font-semibold">价格</th>
+          <th class="py-3 pr-4 font-semibold">流量</th>
+          <th class="py-3 pr-4 font-semibold">核心优势</th>
+          <th class="py-3 font-semibold">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          AIRPORTS.map((a) => (
+            <tr data-group={a.group} class="border-b border-slate-100 dark:border-slate-800">
+              <td class="py-3 pr-4 font-bold whitespace-nowrap">
+                <a href={detailHref(a)} class="hover:text-primary">
+                  {a.name}
+                </a>
+              </td>
+              <td class="py-3 pr-4 whitespace-nowrap text-muted">{a.groupLabel}</td>
+              <td class="py-3 pr-4 font-semibold whitespace-nowrap">{a.price}</td>
+              <td class="py-3 pr-4 whitespace-nowrap">{a.traffic}</td>
+              <td class="py-3 pr-4 text-muted">{a.line}</td>
+              <td class="py-3 whitespace-nowrap">
+                <a
+                  href={a.official}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  class="mr-3 font-semibold text-primary hover:underline"
+                >
+                  官网直达 →
+                </a>
+                <a href={detailHref(a)} class="font-semibold text-primary hover:underline">
+                  看实测 →
+                </a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="mt-6 text-sm text-muted">
+    免费试用与按量计费：14 家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。价格以各机场官网为准，点官网直达即带本站邀请码。
+  </p>
+</WidgetWrapper>
+
+<style>
+  .compare-tab,
+  .compare-view {
+    border-radius: 9999px;
+    border: 1px solid var(--aw-color-border, #e2e8f0);
+    padding: 0.4rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color: var(--aw-color-text-muted, #64748b);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .compare-tab:hover,
+  .compare-view:hover {
+    border-color: var(--aw-color-primary, #2563eb);
+    color: var(--aw-color-primary, #2563eb);
+  }
+  .compare-tab.tab-active,
+  .compare-view.view-active {
+    border-color: var(--aw-color-primary, #2563eb);
+    background: var(--aw-color-primary, #2563eb);
+    color: #fff;
+  }
+</style>
+
+<script>
+  (function () {
+    const root = document.getElementById('compare');
+    if (!root) return;
+    const grid = document.getElementById('compare-grid');
+    const tableWrap = document.getElementById('compare-table-wrap');
+    const tabs = Array.prototype.slice.call(root.querySelectorAll('[data-tab]'));
+    const views = Array.prototype.slice.call(root.querySelectorAll('[data-view]'));
+    const items = Array.prototype.slice.call(root.querySelectorAll('[data-group]'));
+    let currentView = 'grid';
+
+    function applyTab(group: string) {
+      tabs.forEach(function (b) {
+        const active = b.getAttribute('data-tab') === group;
+        b.classList.toggle('tab-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      items.forEach(function (el) {
+        el.classList.toggle('hidden', group !== 'all' && el.getAttribute('data-group') !== group);
+      });
+    }
+
+    function isDesktop() {
+      return window.matchMedia('(min-width: 768px)').matches;
+    }
+
+    function applyView(view: string) {
+      // 手机端统一紧凑列表卡：榜单表只在桌面端生效
+      if (view === 'table' && !isDesktop()) view = 'grid';
+      currentView = view;
+      views.forEach(function (b) {
+        b.classList.toggle('view-active', b.getAttribute('data-view') === view);
+      });
+      if (!grid || !tableWrap) return;
+      if (view === 'table') {
+        grid.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+      } else {
+        tableWrap.classList.add('hidden');
+        grid.classList.remove('hidden');
+      }
+    }
+
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        applyTab(b.getAttribute('data-tab') || 'all');
+      });
+    });
+    views.forEach(function (b) {
+      b.addEventListener('click', function () {
+        applyView(b.getAttribute('data-view') || 'grid');
+      });
+    });
+    window.addEventListener('resize', function () {
+      applyView(currentView);
+    });
+  })();
+</script>
