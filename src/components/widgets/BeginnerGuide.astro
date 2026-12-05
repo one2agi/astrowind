@@ -1,0 +1,103 @@
+---
+// 新手快速通道：6 步从零连上，全程大白话，每步配一张步骤示意图。
+// 示意图为本站生成的扁平插画（public/images/beginner/），不是真实 App 截图。
+// 客户端名称与付款说明只写任务给定的口径，不编价格、不编功能。
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+interface Step {
+  title: string;
+  image: string;
+  alt: string;
+  body: string[];
+}
+
+const STEPS: Step[] = [
+  {
+    title: '第 1 步：先选一家，别急着付钱',
+    image: '/images/beginner/step1-choose.png',
+    alt: '步骤 1：对照三张套餐卡挑选机场的扁平插画',
+    body: [
+      '先想清楚两件事：一个月肯花多少钱，主要拿来干嘛——刷视频、打游戏还是办公。拿这个标准对照上面 14 家的价格和流量挑，不会挑就直接看 Top 3，那是每组挑出来的主力。',
+      '第一次买别贪便宜上年付，先月付试一个月水，稳了再说。',
+    ],
+  },
+  {
+    title: '第 2 步：注册付款，走官网直达',
+    image: '/images/beginner/step2-register.png',
+    alt: '步骤 2：邮箱注册和付款的扁平插画',
+    body: [
+      '挑好就点那家卡片上的「官网直达」，用邮箱注册账号，密码自己记好。付钱在机场自己的结算页完成，一般支持支付宝、微信，具体以结算页显示的为准。',
+      '付完别急着关页面，等系统显示套餐生效再走。',
+    ],
+  },
+  {
+    title: '第 3 步：下客户端，按设备挑',
+    image: '/images/beginner/step3-download.png',
+    alt: '步骤 3：电脑和手机下载代理客户端的扁平插画',
+    body: [
+      '机场只卖账号，不带上网软件，客户端要自己装。Windows 和 macOS 装 Clash Verge 或者 Mihomo Party，安卓装 Clash Meta，iPhone、iPad 装 Shadowrocket 或者 Surge。',
+      '注意：iOS 那两个是付费应用，在 App Store 里搜名字购买下载，别去不明链接下破解版。',
+    ],
+  },
+  {
+    title: '第 4 步：导入订阅，复制粘贴就行',
+    image: '/images/beginner/step4-import.png',
+    alt: '步骤 4：把订阅链接从浏览器复制到客户端导入的扁平插画',
+    body: [
+      '登录机场后台，找到「订阅链接」或者「一键订阅」，点复制。打开客户端，找到导入订阅的地方，把链接粘贴进去点导入，节点列表刷出来就说明导进去了。',
+      '链接别发给别人，别人拿着就能用你的流量。',
+    ],
+  },
+  {
+    title: '第 5 步：选节点连上，先测速再用',
+    image: '/images/beginner/step5-connect.png',
+    alt: '步骤 5：挑延迟最低的节点连上的扁平插画',
+    body: [
+      '导入后先在客户端里点一下测速，挑延迟最低的节点连上。连上之后先打开你要用的网站或者视频 App 试试，能正常打开、播放不卡，就说明通了。',
+      '平时用哪个地区的节点顺手，就固定用哪个，不用天天换。',
+    ],
+  },
+  {
+    title: '第 6 步：连不上怎么办，一步步排查',
+    image: '/images/beginner/step6-fix.png',
+    alt: '步骤 6：换节点、更新订阅、找客服排查的扁平插画',
+    body: [
+      '先换个节点试试，大部分时候换节点就好了。还不行就点一下「更新订阅」，把节点列表刷新一遍。',
+      '再检查自己家的网有没有断，电脑和手机的时间对不对，时间差太多也会连不上。这几招都试过还不行，就去机场官网找客服，把报错截图发过去。',
+    ],
+  },
+];
+---
+
+<WidgetWrapper id="beginner">
+  <Headline title="新手快速通道" subtitle="第一次用机场？跟着这 6 步走，十分钟就能连上；卡在哪一步，就看哪一步。" />
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+    {
+      STEPS.map((s) => (
+        <article class="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <img
+            src={s.image}
+            alt={s.alt}
+            width="1920"
+            height="1280"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[3/2] w-full object-cover"
+          />
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="text-lg font-bold">{s.title}</h3>
+            {s.body.map((p) => (
+              <p class="mt-2 text-[15px] leading-relaxed text-muted">{p}</p>
+            ))}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <p class="mt-6 text-sm text-muted">
+    还想多看点：<a class="font-semibold text-primary hover:underline" href="/#top3">先看 Top 3 精选</a>、
+    <a class="font-semibold text-primary hover:underline" href="/#compare">对照 14 家机场对比</a>、
+    <a class="font-semibold text-primary hover:underline" href="/clients/download/">按设备找客户端下载</a>。
+  </p>
+</WidgetWrapper>

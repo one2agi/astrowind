@@ -8,6 +8,7 @@ import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
 import AirportCompare from '~/components/widgets/AirportCompare.astro';
+import BeginnerGuide from '~/components/widgets/BeginnerGuide.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import Features from '~/components/widgets/Features.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -104,47 +105,18 @@ const structuredData = [
     description="推荐选 → 测评证 → 教程做：先缩小范围，再看证据，最后按步骤操作。<br />陌生商家先月付：重要业务不要只看最低价或年付折扣。"
   />
 
-  <!-- (5) 新手快速通道 ******************* -->
+  <!-- (5) 新手快速通道：6 步从零连上，图文对照 ******************* -->
 
-  <Features
-    id="beginner"
-    title="新手快速通道"
-    subtitle="按你的情况点进去，每条链接都指向对应的教程或工具页。"
-    columns={4}
-    items={[
-      {
-        title: '我是新手',
-        description:
-          '第一次接触科学上网？先选路再买机场。<br /><a class="text-primary underline" href="/tutorials/choose-route/">→ 科学上网怎么选路线</a><br /><a class="text-primary underline" href="/airport/">→ 稳定机场推荐</a><br /><a class="text-primary underline" href="/clients/download/">→ 代理客户端下载</a>',
-        icon: 'tabler:rocket',
-      },
-      {
-        title: '科学上网',
-        description:
-          '先分清买机场、下客户端还是自建。<br /><a class="text-primary underline" href="/tutorials/choose-route/">→ 科学上网怎么选路线</a><br /><a class="text-primary underline" href="/airport/">→ 稳定机场推荐</a><br /><a class="text-primary underline" href="/clients/download/">→ 代理客户端下载</a>',
-        icon: 'tabler:world',
-      },
-      {
-        title: 'AI 网络环境',
-        description:
-          'ChatGPT / Cursor 等开发出口怎么规划。<br /><a class="text-primary underline" href="/tutorials/ai-network/">→ 稳定 AI 网络环境</a><br /><a class="text-primary underline" href="/tutorials/account-network-faq/">→ 账号网络 FAQ</a>',
-        icon: 'tabler:robot',
-      },
-      {
-        title: '机场怎么选',
-        description:
-          '先看线路与晚高峰，再看解锁与试用。<br /><a class="text-primary underline" href="/airport/">→ 机场推荐</a><br /><a class="text-primary underline" href="/reviews/airport/">→ 机场测评</a><br /><a class="text-primary underline" href="/faq/">→ 常见问题</a>',
-        icon: 'tabler:rocket',
-      },
-    ]}
-  />
+  <BeginnerGuide />
 
   <!-- (6) 工具小入口：原“决策入口”与“工具与学习”合并精简 ******************* -->
 
   <section class="relative not-prose scroll-mt-[72px]" id="tools">
     <div class="relative mx-auto max-w-7xl px-4 md:px-6 py-10 md:py-14 text-default">
       <div class="mb-6 text-center">
-        <h2 class="font-bold font-heading leading-tighter tracking-tighter text-balance text-heading md:text-4xl text-3xl">
+        <h2
+          class="font-bold font-heading leading-tighter tracking-tighter text-balance text-heading md:text-4xl text-3xl"
+        >
           工具与入口
         </h2>
         <p class="mt-3 text-lg text-muted">机场看完再说工具：教程、客户端、IP 检测与常见问题都在这里。</p>
@@ -213,8 +185,6 @@ const structuredData = [
 
   <CallToAction actions={[{ variant: 'primary', text: '直接看 14 家对比', href: '/#compare' }]}>
     <Fragment slot="title">先选方向，<br class="block sm:hidden" />再看推荐与实测</Fragment>
-    <Fragment slot="subtitle">
-      14 家机场已按场景分组，点官网直达即带本站邀请码。
-    </Fragment>
+    <Fragment slot="subtitle"> 14 家机场已按场景分组，点官网直达即带本站邀请码。 </Fragment>
   </CallToAction>
 </Layout>
