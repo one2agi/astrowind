@@ -22,11 +22,7 @@ const landingMenu = headerData?.links?.find((link) => link.text === 'Landing');
   </Fragment>
   <Fragment slot="header">
     <slot name="header">
-      <Header
-        links={landingMenu ? [landingMenu] : undefined}
-        showToggleTheme
-        position="right"
-      />
+      <Header links={landingMenu ? [landingMenu] : undefined} showToggleTheme position="right" />
     </slot>
   </Fragment>
   <slot />

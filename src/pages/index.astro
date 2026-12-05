@@ -58,12 +58,12 @@ const structuredData = [
   <Hero
     tagline="知识库"
     actions={[
-      { variant: 'primary', text: '选机场', href: '/airport/' },
-      { text: '从教程学起', href: '/tutorials/choose-route/' },
+      { variant: 'primary', text: '进入测评中心', href: '/reviews/' },
+      { variant: 'secondary', text: '30 秒先选方向', href: '/#direction' },
     ]}
   >
     <Fragment slot="title">
-      jichang.world <span class="text-accent dark:text-white">知识库</span>
+      jichang.world <span class="text-blue-600 dark:text-blue-400">知识库</span>
     </Fragment>
 
     <Fragment slot="subtitle">
@@ -76,7 +76,6 @@ const structuredData = [
 
   <FAQs
     id="direction"
-    tagline="🧭 30 秒先选方向"
     title="30 秒先选方向"
     subtitle="别在入口里猜；先回答你现在要解决什么。"
     items={[
@@ -99,7 +98,7 @@ const structuredData = [
 
   <Note
     variant="warning"
-    title="⚠️ 下单与学习前先记住"
+    title="下单与学习前先记住"
     description="推荐选 → 测评证 → 教程做：先缩小范围，再看证据，最后按步骤操作。<br />陌生商家先月付：重要业务不要只看最低价或年付折扣。"
   />
 
@@ -192,6 +191,18 @@ const structuredData = [
     callToAction={{ text: '进入测评中心 →', href: '/reviews/' }}
   >
     <Fragment slot="content"> 最近更新 · 2026-12-05 </Fragment>
+    <Fragment slot="image">
+      <div class="rounded-lg border border-slate-200 bg-white p-6 shadow-[0_4px_30px_rgba(0,0,0,0.1)] dark:border-slate-700 dark:bg-slate-900">
+        <h3 class="text-xl font-bold">IP 工具箱</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-muted">
+          IP 查询、欺诈检测、BGP 分析与 DNS 泄露测试，下单前先查出口干净不干净。
+        </p>
+        <a class="mt-4 inline-block text-sm font-semibold text-primary" href="/ip-check/">打开 IP 工具箱 →</a>
+        <p class="mt-6 border-t border-slate-200 pt-4 text-sm text-muted dark:border-slate-700">
+          最近更新 · 2026-12-05：14 家机场晚高峰与解锁状态已核对。
+        </p>
+      </div>
+    </Fragment>
   </Content>
 
   <!-- (5) 最新实测与方法更新 ******************* -->
@@ -206,41 +217,41 @@ const structuredData = [
     columns={3}
     items={[
       {
-        title: '机场首轮实测 · WgetCloud',
+        title: 'WgetCloud',
+        badges: ['第一梯队', '¥99/月起', '230G'],
         description:
-          '第一梯队第 1 名：¥99/月 230G，华为云 BGP + IEPL 专线，企业级 SLA、单节点限额 400 人。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
-        icon: 'tabler:flask',
+          '第一梯队第 1 名：华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
         href: '/reviews/airport/wgetcloud/',
       },
       {
-        title: '机场首轮实测 · Nexitally（奶昔机场）',
+        title: 'Nexitally（奶昔机场）',
+        badges: ['第一梯队', '¥74.55/月起', '200G'],
         description:
-          '第一梯队第 2 名：¥74.55/月 200G，中国大陆 BGP + IEPL 专线，2000Mbps，自研面板 + AI 自检。解锁 Netflix 4K / Disney+ / HBO / ChatGPT / Claude / TikTok。',
-        icon: 'tabler:flask',
+          '第一梯队第 2 名：中国大陆 BGP + IEPL 专线，2000Mbps，自研面板 + AI 自检。解锁 Netflix 4K / Disney+ / HBO / ChatGPT / Claude / TikTok。',
         href: '/reviews/airport/nexitally/',
       },
       {
-        title: '机场首轮实测 · MESL',
-        description: '第一梯队第 3 名：¥155/年 50G/月，BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
-        icon: 'tabler:flask',
+        title: 'MESL',
+        badges: ['第一梯队', '¥155/年起', '50G/月'],
+        description: '第一梯队第 3 名：BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
         href: '/reviews/airport/mesl/',
       },
       {
-        title: '机场首轮实测 · TAG Internet',
-        description: '第一梯队第 4 名：¥185/季 250G/月，海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。',
-        icon: 'tabler:flask',
+        title: 'TAG Internet',
+        badges: ['第一梯队', '¥185/季起', '250G/月'],
+        description: '第一梯队第 4 名：海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。',
         href: '/reviews/airport/tag/',
       },
       {
-        title: '机场首轮实测 · SSRDOG',
-        description: '第一梯队第 5 名：¥67.5/季 150G/月，深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。',
-        icon: 'tabler:flask',
+        title: 'SSRDOG',
+        badges: ['第一梯队', '¥67.5/季起', '150G/月'],
+        description: '第一梯队第 5 名：深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。',
         href: '/reviews/airport/ssrdog/',
       },
       {
-        title: '机场首轮实测 · BoostNet',
-        description: '第一梯队第 6 名：¥200/年 20G/月，50+ 深港 IEPL 专线，AnyTLS 强抗封锁。',
-        icon: 'tabler:flask',
+        title: 'BoostNet',
+        badges: ['第一梯队', '¥200/年起', '20G/月'],
+        description: '第一梯队第 6 名：50+ 深港 IEPL 专线，AnyTLS 强抗封锁。',
         href: '/reviews/airport/boostnet/',
       },
     ]}
@@ -253,51 +264,51 @@ const structuredData = [
     columns={3}
     items={[
       {
-        title: '机场首轮实测 · 飞鸟机场',
-        description: '第二梯队第 1 名：¥15/月 100G，全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
-        icon: 'tabler:flask',
+        title: '飞鸟机场',
+        badges: ['第二梯队', '¥15/月起', '100G'],
+        description: '第二梯队第 1 名：全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
         href: '/reviews/airport/flyingbird/',
       },
       {
-        title: '机场首轮实测 · 龙猫云',
-        description: '第二梯队第 2 名：¥15/月 100G，广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
-        icon: 'tabler:flask',
+        title: '龙猫云',
+        badges: ['第二梯队', '¥15/月起', '100G'],
+        description: '第二梯队第 2 名：广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
         href: '/reviews/airport/longmao/',
       },
       {
-        title: '机场首轮实测 · 肥猫云',
-        description: '第二梯队第 3 名：¥20/月 120G，IEPL 专线 + BGP 入口，不限设备。',
-        icon: 'tabler:flask',
+        title: '肥猫云',
+        badges: ['第二梯队', '¥20/月起', '120G'],
+        description: '第二梯队第 3 名：IEPL 专线 + BGP 入口，不限设备。',
         href: '/reviews/airport/feimao/',
       },
       {
-        title: '机场首轮实测 · 大哥云',
-        description: '第二梯队第 4 名：¥19.90/月 100G，BGP 入口 + IPLC/IEPL，2000M 峰值带宽，自研客户端。',
-        icon: 'tabler:flask',
+        title: '大哥云',
+        badges: ['第二梯队', '¥19.90/月起', '100G'],
+        description: '第二梯队第 4 名：BGP 入口 + IPLC/IEPL，2000M 峰值带宽，自研客户端。',
         href: '/reviews/airport/dage/',
       },
       {
-        title: '机场首轮实测 · 尔湾云',
-        description: '第二梯队第 5 名：¥11.90/月 50G，IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
-        icon: 'tabler:flask',
+        title: '尔湾云',
+        badges: ['第二梯队', '¥11.90/月起', '50G'],
+        description: '第二梯队第 5 名：IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
         href: '/reviews/airport/erwan/',
       },
       {
-        title: '机场首轮实测 · 扬帆云',
-        description: '第二梯队第 6 名：¥15.99/月 100G，公网中转 + IPLC 专线，4K/8K 极清播放。',
-        icon: 'tabler:flask',
+        title: '扬帆云',
+        badges: ['第二梯队', '¥15.99/月起', '100G'],
+        description: '第二梯队第 6 名：公网中转 + IPLC 专线，4K/8K 极清播放。',
         href: '/reviews/airport/yangfan/',
       },
       {
-        title: '机场首轮实测 · 疾风云',
-        description: '第二梯队第 7 名：¥15/月 100G，BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率。',
-        icon: 'tabler:flask',
+        title: '疾风云',
+        badges: ['第二梯队', '¥15/月起', '100G'],
+        description: '第二梯队第 7 名：BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率。',
         href: '/reviews/airport/jifeng/',
       },
       {
-        title: '机场首轮实测 · 闪狐云',
-        description: '第二梯队第 8 名：¥20/月 120G，BGP 入口 + IPLC 专线，低延迟大带宽。',
-        icon: 'tabler:flask',
+        title: '闪狐云',
+        badges: ['第二梯队', '¥20/月起', '120G'],
+        description: '第二梯队第 8 名：BGP 入口 + IPLC 专线，低延迟大带宽。',
         href: '/reviews/airport/shanhu/',
       },
       {
@@ -313,31 +324,30 @@ const structuredData = [
 
   <Features
     id="beginner"
-    tagline="新手快速通道"
     title="新手快速通道"
     subtitle="按你的情况点进去，每条链接都指向对应的教程或工具页。"
     columns={4}
     items={[
       {
-        title: '🚀 我是新手',
+        title: '我是新手',
         description:
           '第一次接触科学上网？先选路再买机场。<br /><a class="text-primary underline" href="/tutorials/choose-route/">→ 科学上网怎么选路线</a><br /><a class="text-primary underline" href="/airport/">→ 稳定机场推荐</a><br /><a class="text-primary underline" href="/clients/download/">→ 代理客户端下载</a>',
         icon: 'tabler:rocket',
       },
       {
-        title: '🌐 科学上网',
+        title: '科学上网',
         description:
           '先分清买机场、下客户端还是自建。<br /><a class="text-primary underline" href="/tutorials/choose-route/">→ 科学上网怎么选路线</a><br /><a class="text-primary underline" href="/airport/">→ 稳定机场推荐</a><br /><a class="text-primary underline" href="/clients/download/">→ 代理客户端下载</a>',
         icon: 'tabler:world',
       },
       {
-        title: '🤖 AI 网络环境',
+        title: 'AI 网络环境',
         description:
           'ChatGPT / Cursor 等开发出口怎么规划。<br /><a class="text-primary underline" href="/tutorials/ai-network/">→ 稳定 AI 网络环境</a><br /><a class="text-primary underline" href="/tutorials/account-network-faq/">→ 账号网络 FAQ</a>',
         icon: 'tabler:robot',
       },
       {
-        title: '✈️ 机场怎么选',
+        title: '机场怎么选',
         description:
           '先看线路与晚高峰，再看解锁与试用。<br /><a class="text-primary underline" href="/airport/">→ 机场推荐</a><br /><a class="text-primary underline" href="/reviews/airport/">→ 机场测评</a><br /><a class="text-primary underline" href="/faq/">→ 常见问题</a>',
         icon: 'tabler:rocket',
@@ -355,17 +365,17 @@ const structuredData = [
     columns={3}
     items={[
       {
-        title: '🎯 严选推荐',
+        title: '严选推荐',
         description: '机场真实评测。',
         icon: 'tabler:target',
       },
       {
-        title: '🔄 工具集成',
+        title: '工具集成',
         description: '一站式代理脚本。',
         icon: 'tabler:refresh',
       },
       {
-        title: '🆓 完全免费',
+        title: '完全免费',
         description: '内容永久开放。',
         icon: 'tabler:star',
       },

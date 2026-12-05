@@ -6,12 +6,12 @@
 //
 // Rules that keep the reveal snappy:
 // - The stagger is computed per observer batch (the elements that enter
-//   together) and capped, so a fast scroll or an anchor jump never queues
-//   seconds of delay.
+// together) and capped, so a fast scroll or an anchor jump never queues
+// seconds of delay.
 // - An element counts as visible only when it actually intersects, so
-//   off-screen elements are never animated ahead of time.
+// off-screen elements are never animated ahead of time.
 // - Only one level fades: a section whose children animate on their own is
-//   revealed at once, so items are not dimmed by a fading parent.
+// revealed at once, so items are not dimmed by a fading parent.
 ---
 
 <aw-intersect aria-hidden="true"></aw-intersect>
@@ -59,7 +59,7 @@
     private getThreshold(el: HTMLElement): number {
       if (el.classList.contains('intersect-full')) return 0.99;
       if (el.classList.contains('intersect-half')) return 0.5;
-      if (el.classList.contains('intersect-quarter')) return 0.25;
+      if (el.classList.contains('')) return 0.25;
       return 0;
     }
 
@@ -86,14 +86,12 @@
         for (const entry of entries) {
           const target = entry.target as HTMLElement;
           const threshold = this.thresholds.get(target) ?? 0;
-          const once = target.classList.contains('intersect-once');
+          const once = target.classList.contains('');
           const visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
 
           if (visible) {
             if (target.hasAttribute('data-animated')) continue;
-            const delay = target.classList.contains('intersect-no-queue')
-              ? 0
-              : Math.min(index++, STAGGER_MAX_STEPS) * STAGGER_MS;
+            const delay = target.classList.contains('') ? 0 : Math.min(index++, STAGGER_MAX_STEPS) * STAGGER_MS;
             target.removeAttribute('no-intersect');
             target.setAttribute('data-animated', 'true');
             target.style.animationDuration = '';
@@ -114,11 +112,11 @@
     }
 
     /*
-      REF: #643;
-      Remove the stagger delay so toggling the theme doesn't flicker. The
-      Observer only clears delays once elements leave the viewport, so the
-      <aw-theme-toggle> element asks us to clear them on demand.
-    */
+ REF: #643;
+ Remove the stagger delay so toggling the theme doesn't flicker. The
+ Observer only clears delays once elements leave the viewport, so the
+ <aw-theme-toggle> element asks us to clear them on demand.
+ */
     private removeAnimationDelay() {
       this.elements.forEach((el) => {
         if (el.getAttribute('data-animated') === 'true') {

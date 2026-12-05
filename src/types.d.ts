@@ -122,6 +122,8 @@ export interface Item {
   classes?: Record<string, string>;
   callToAction?: CallToAction;
   image?: Image;
+  /** Small rounded chips shown above the card title (e.g. tier / price / traffic). */
+  badges?: Array<string>;
   /** Makes the whole item a link (used by Features2 cards). */
   href?: string;
 }
