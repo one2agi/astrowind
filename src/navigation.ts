@@ -17,10 +17,10 @@ export const headerData = {
     {
       text: '新手通道',
       links: [
-        { text: '我是新手', href: getPermalink('/#beginner') },
-        { text: '我要优化', href: getPermalink('/#beginner') },
-        { text: '科学上网', href: getPermalink('/#beginner') },
-        { text: 'AI 网络环境', href: getPermalink('/#beginner') },
+        { text: '我是新手', href: '/#beginner' },
+        { text: '我要优化', href: '/#compare' },
+        { text: '科学上网', href: '/#direction' },
+        { text: 'AI 网络环境', href: getPermalink('/ip-check/') },
       ],
     },
     {
@@ -28,7 +28,7 @@ export const headerData = {
       links: [
         { text: '关于本站', href: getPermalink('/about/') },
         { text: '常见问题', href: getPermalink('/faq/') },
-        { text: '最新实测', href: getPermalink('/#compare') },
+        { text: '最新对比', href: '/#compare' },
       ],
     },
     { text: '站内搜索', href: getPermalink('/search/') },

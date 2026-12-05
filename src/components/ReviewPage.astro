@@ -28,7 +28,7 @@ interface Props {
 
 const { title, description, facts, officialUrl, officialLabel = '官网直达', related = [] } = Astro.props;
 const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
-const metadata = { title: `${title} — jichang.world`, description };
+const metadata = { title, description };
 ---
 
 <Layout metadata={metadata}>

@@ -15,6 +15,10 @@ interface Airport {
   traffic: string;
   line: string;
   official: string;
+  // 仅年付/季付起步的机场才填：起付周期标签（以详情页起步资费为准）
+  billing?: string;
+  // 仅年付起步的机场才填：折合月价（由起步价算术得出，详情页已有同样写法）
+  monthly?: string;
 }
 
 const AIRPORTS: Airport[] = [
@@ -68,6 +72,7 @@ const AIRPORTS: Airport[] = [
     traffic: '20G/月',
     line: '50+ 深港 IEPL 专线，AnyTLS 强抗封锁。本站仅核实 ¥200/年 20G 档，小流量备用。',
     official: 'https://999.boostnet1.com/register?code=N1dIO4FN',
+    billing: '仅年付起',
   },
   // 性价比均衡（6 家）
   {
@@ -79,6 +84,8 @@ const AIRPORTS: Airport[] = [
     traffic: '50G/月',
     line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。年付折合约 ¥12.9/月。',
     official: 'https://dash.makemesl.com/#/register?code=qNIhSDbI',
+    billing: '仅年付起',
+    monthly: '折合约 ¥12.9/月',
   },
   {
     name: '扬帆云',
@@ -129,6 +136,7 @@ const AIRPORTS: Airport[] = [
     traffic: '150G/月',
     line: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥22.5/月。',
     official: 'https://st2.hosbb.com/#/register?code=gbLC6Z1R',
+    billing: '仅季付起',
   },
   // 高端专线（3 家）
   {
@@ -160,6 +168,7 @@ const AIRPORTS: Airport[] = [
     traffic: '250G/月',
     line: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。季付折合约 ¥61.7/月。',
     official: 'https://tagss.pro/#/auth/IU7uKdqf',
+    billing: '仅季付起',
   },
 ];
 
@@ -177,7 +186,7 @@ const TOP3: { airport: Airport; pick: string; advantage: string }[] = [
   },
   {
     airport: AIRPORTS.find((a) => a.slug === 'mesl')!,
-    pick: '精选推荐',
+    pick: '年付大带宽',
     advantage: '10Gbps 超大带宽，170+ 原生及家宽 IP。',
   },
 ];
@@ -187,10 +196,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 
 <!-- 本月 Top 3 精选直推 ******************* -->
 <WidgetWrapper id="top3" containerClass="pb-0 md:pb-0">
-  <Headline
-    title="本月 Top 3 精选直推"
-    subtitle="每组挑一家主力：先看这 3 家，合眼缘直接点官网直达，想核对证据再进实测。"
-  />
+  <Headline title="本月 Top 3 精选直推" subtitle="三家主力先看：合眼缘直接点官网直达，想核对再进详情页。" />
   <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
     {
       TOP3.map(({ airport: a, pick, advantage }) => (
@@ -204,6 +210,11 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
           <p class="mt-2 text-2xl font-bold text-heading">
             {a.price} <span class="text-base font-semibold text-muted">/ {a.traffic}</span>
           </p>
+          {(a.monthly || a.billing) && (
+            <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">
+              {[a.monthly, a.billing].filter(Boolean).join(' · ')}
+            </p>
+          )}
           <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{advantage}</p>
           <div class="mt-4 flex flex-col gap-2 sm:flex-row">
             <a
@@ -215,7 +226,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
               官网直达 →
             </a>
             <a href={detailHref(a)} class="btn-secondary flex-1 justify-center text-center">
-              看实测 →
+              看详情 →
             </a>
           </div>
         </article>
@@ -228,7 +239,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 <WidgetWrapper id="compare">
   <Headline
     title="14 家机场对比"
-    subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进实测核对证据。"
+    subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进详情页核对。"
   />
 
   <!-- Tab 切换 + 视图切换 -->
@@ -272,6 +283,11 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
               <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                 {a.traffic}
               </span>
+              {a.billing && (
+                <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                  {a.billing}
+                </span>
+              )}
             </div>
             <h3 class="text-base font-bold sm:text-lg">
               <a href={detailHref(a)} class="hover:text-primary">
@@ -293,7 +309,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
               href={detailHref(a)}
               class="btn-secondary justify-center px-2 py-1.5 text-center text-xs sm:flex-1 sm:px-4 sm:py-2 sm:text-sm"
             >
-              看实测 →
+              看详情 →
             </a>
           </div>
         </article>
@@ -324,7 +340,10 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
                 </a>
               </td>
               <td class="py-3 pr-4 whitespace-nowrap text-muted">{a.groupLabel}</td>
-              <td class="py-3 pr-4 font-semibold whitespace-nowrap">{a.price}</td>
+              <td class="py-3 pr-4 font-semibold whitespace-nowrap">
+                {a.price}
+                {a.billing ? `（${a.billing}）` : ''}
+              </td>
               <td class="py-3 pr-4 whitespace-nowrap">{a.traffic}</td>
               <td class="py-3 pr-4 text-muted">{a.line}</td>
               <td class="py-3 whitespace-nowrap">
@@ -337,7 +356,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
                   官网直达 →
                 </a>
                 <a href={detailHref(a)} class="font-semibold text-primary hover:underline">
-                  看实测 →
+                  看详情 →
                 </a>
               </td>
             </tr>

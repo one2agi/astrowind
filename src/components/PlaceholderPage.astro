@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { title, description, related = [] } = Astro.props;
-const metadata = { title: `${title} — jichang.world`, description };
+const metadata = { title, description };
 ---
 
 <Layout metadata={metadata}>
