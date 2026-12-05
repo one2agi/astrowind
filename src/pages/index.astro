@@ -1,7 +1,8 @@
 ---
 // 首页按 vpsknow.com 全抄 7 个模块（结构 + 链接关系）；“最新实测”14 张卡片
-// 是 jichang.world 真实机场（第一梯队 6 个 + 第二梯队 8 个），价格/线路/官网链接
-// 按原文，未改动。站名、定位、分流文案、警示框按 vpsknow 现场原文。
+// 是 jichang.world 真实机场，按使用场景分组（入门经济型 5 个、性价比均衡 6 个、
+// 高端专线 3 个），价格/线路/官网链接按原文，未改动。站名、定位、分流文案、
+// 警示框按 vpsknow 现场原文。
 // 链接关系：入口 → 机场推荐/测评中心/IP 工具箱/代理软件；测评中心 → 机场测评索引；
 // 最新实测 → 机场实测详情页；新手通道 → 对应教程页；30 秒分流 → 对应入口。
 import Layout from '~/layouts/PageLayout.astro';
@@ -206,52 +207,44 @@ const structuredData = [
   </Content>
 
   <!-- (5) 最新实测与方法更新 ******************* -->
-  <!-- 分梯队展示全部 14 个机场：第一梯队 6 个，第二梯队 8 个，方法更新附在第二梯队后。 -->
+  <!-- 按使用场景展示全部 14 个机场：入门经济型 5 个、性价比均衡 6 个、高端专线 3 个，方法更新附后。 -->
   <!-- 机场卡片内容按 jichang.world 两篇榜单原文，未改动价格/线路/官网链接。 -->
 
   <Features2
     id="latest"
     tagline="最近更新"
-    title="最新实测 · 第一梯队"
-    subtitle="第一梯队 6 大顶级专线机场，卡片点进去是实测详情页。"
+    title="最新实测 · 入门经济型"
+    subtitle="学生党与轻度用户：月付门槛低，先月付验证稳定性，再考虑年付。"
     columns={3}
     items={[
       {
-        title: 'WgetCloud',
-        badges: ['第一梯队', '¥99/月起', '230G'],
-        description:
-          '第一梯队第 1 名：华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
-        href: '/reviews/airport/wgetcloud/',
+        title: '尔湾云',
+        badges: ['入门经济型', '¥11.90/月起', '50G'],
+        description: 'IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
+        href: '/reviews/airport/erwan/',
       },
       {
-        title: 'Nexitally（奶昔机场）',
-        badges: ['第一梯队', '¥74.55/月起', '200G'],
-        description:
-          '第一梯队第 2 名：中国大陆 BGP + IEPL 专线，2000Mbps，自研面板 + AI 自检。解锁 Netflix 4K / Disney+ / HBO / ChatGPT / Claude / TikTok。',
-        href: '/reviews/airport/nexitally/',
+        title: '飞鸟机场',
+        badges: ['入门经济型', '¥15/月起', '100G'],
+        description: '全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
+        href: '/reviews/airport/flyingbird/',
       },
       {
-        title: 'MESL',
-        badges: ['第一梯队', '¥155/年起', '50G/月'],
-        description: '第一梯队第 3 名：BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
-        href: '/reviews/airport/mesl/',
+        title: '龙猫云',
+        badges: ['入门经济型', '¥15/月起', '100G'],
+        description: '广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
+        href: '/reviews/airport/longmao/',
       },
       {
-        title: 'TAG Internet',
-        badges: ['第一梯队', '¥185/季起', '250G/月'],
-        description: '第一梯队第 4 名：海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。',
-        href: '/reviews/airport/tag/',
-      },
-      {
-        title: 'SSRDOG',
-        badges: ['第一梯队', '¥67.5/季起', '150G/月'],
-        description: '第一梯队第 5 名：深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。',
-        href: '/reviews/airport/ssrdog/',
+        title: '疾风云',
+        badges: ['入门经济型', '¥15/月起', '100G'],
+        description: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
+        href: '/reviews/airport/jifeng/',
       },
       {
         title: 'BoostNet',
-        badges: ['第一梯队', '¥200/年起', '20G/月'],
-        description: '第一梯队第 6 名：50+ 深港 IEPL 专线，AnyTLS 强抗封锁。',
+        badges: ['入门经济型', '¥200/年起', '20G/月'],
+        description: '50+ 深港 IEPL 专线，AnyTLS 强抗封锁。本站仅核实 ¥200/年 20G 档，小流量备用。',
         href: '/reviews/airport/boostnet/',
       },
     ]}
@@ -259,57 +252,73 @@ const structuredData = [
 
   <Features2
     tagline="最近更新"
-    title="最新实测 · 第二梯队"
-    subtitle="第二梯队 8 大高性价比机场，卡片点进去是实测详情页；最后是测试方法更新。"
+    title="最新实测 · 性价比均衡机场"
+    subtitle="日常主力与流媒体观影：长期主力机场，晚高峰不卡顿。"
     columns={3}
     items={[
       {
-        title: '飞鸟机场',
-        badges: ['第二梯队', '¥15/月起', '100G'],
-        description: '第二梯队第 1 名：全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
-        href: '/reviews/airport/flyingbird/',
-      },
-      {
-        title: '龙猫云',
-        badges: ['第二梯队', '¥15/月起', '100G'],
-        description: '第二梯队第 2 名：广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
-        href: '/reviews/airport/longmao/',
-      },
-      {
-        title: '肥猫云',
-        badges: ['第二梯队', '¥20/月起', '120G'],
-        description: '第二梯队第 3 名：IEPL 专线 + BGP 入口，不限设备。',
-        href: '/reviews/airport/feimao/',
-      },
-      {
-        title: '大哥云',
-        badges: ['第二梯队', '¥19.90/月起', '100G'],
-        description: '第二梯队第 4 名：BGP 入口 + IPLC/IEPL，2000M 峰值带宽，自研客户端。',
-        href: '/reviews/airport/dage/',
-      },
-      {
-        title: '尔湾云',
-        badges: ['第二梯队', '¥11.90/月起', '50G'],
-        description: '第二梯队第 5 名：IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
-        href: '/reviews/airport/erwan/',
+        title: 'MESL',
+        badges: ['性价比均衡机场', '¥155/年起', '50G/月'],
+        description: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。年付折合约 ¥12.9/月。',
+        href: '/reviews/airport/mesl/',
       },
       {
         title: '扬帆云',
-        badges: ['第二梯队', '¥15.99/月起', '100G'],
-        description: '第二梯队第 6 名：公网中转 + IPLC 专线，4K/8K 极清播放。',
+        badges: ['性价比均衡机场', '¥15.99/月起', '100G'],
+        description: '公网中转 + IPLC 专线，4K/8K 极清播放。',
         href: '/reviews/airport/yangfan/',
       },
       {
-        title: '疾风云',
-        badges: ['第二梯队', '¥15/月起', '100G'],
-        description: '第二梯队第 7 名：BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率。',
-        href: '/reviews/airport/jifeng/',
+        title: '大哥云',
+        badges: ['性价比均衡机场', '¥19.90/月起', '100G'],
+        description: 'BGP 入口 + IPLC/IEPL，2000M 峰值带宽，自研客户端。',
+        href: '/reviews/airport/dage/',
+      },
+      {
+        title: '肥猫云',
+        badges: ['性价比均衡机场', '¥20/月起', '120G'],
+        description: 'IEPL 专线 + BGP 入口，不限设备。',
+        href: '/reviews/airport/feimao/',
       },
       {
         title: '闪狐云',
-        badges: ['第二梯队', '¥20/月起', '120G'],
-        description: '第二梯队第 8 名：BGP 入口 + IPLC 专线，低延迟大带宽。',
+        badges: ['性价比均衡机场', '¥20/月起', '120G'],
+        description: 'BGP 入口 + IPLC 专线，低延迟大带宽。',
         href: '/reviews/airport/shanhu/',
+      },
+      {
+        title: 'SSRDOG',
+        badges: ['性价比均衡机场', '¥67.5/季起', '150G/月'],
+        description: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥22.5/月。',
+        href: '/reviews/airport/ssrdog/',
+      },
+    ]}
+  />
+
+  <Features2
+    tagline="最近更新"
+    title="最新实测 · 高端专线机场"
+    subtitle="商务办公与极致稳定：4K 稳定秒开，视频会议不掉线。"
+    columns={3}
+    items={[
+      {
+        title: 'WgetCloud',
+        badges: ['高端专线机场', '¥99/月起', '230G'],
+        description: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
+        href: '/reviews/airport/wgetcloud/',
+      },
+      {
+        title: 'Nexitally（奶昔机场）',
+        badges: ['高端专线机场', '¥74.55/月起', '200G'],
+        description:
+          '中国大陆 BGP + IEPL 专线，2000Mbps，自研面板 + AI 自检。解锁 Netflix 4K / Disney+ / HBO / ChatGPT / Claude / TikTok。',
+        href: '/reviews/airport/nexitally/',
+      },
+      {
+        title: 'TAG Internet',
+        badges: ['高端专线机场', '¥185/季起', '250G/月'],
+        description: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。季付折合约 ¥61.7/月。',
+        href: '/reviews/airport/tag/',
       },
       {
         title: '方法更新 · 住宅代理测试方法',
