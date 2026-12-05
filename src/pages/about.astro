@@ -18,7 +18,7 @@ const metadata = {
   <Hero
     tagline="关于 jichang.world"
     title="关于本站"
-    subtitle="一个写给 VPS 玩家与科学上网用户的中文知识库——从选机避坑到服务器运维，只写真正用得上的内容。机场实测来自 jichang.world 两篇榜单原文，页面结构参考 vpsknow.com。"
+    subtitle="一个写给科学上网用户的中文知识库——从选机场、看实测到配客户端，只写真正用得上的内容。机场实测来自 jichang.world 两篇榜单原文，页面结构参考 vpsknow.com。"
   />
 
   <Stats
@@ -26,7 +26,7 @@ const metadata = {
     subtitle="数字全部是本站真实页面数，不是目标值。"
     stats={[
       { amount: 14, title: '机场实测' },
-      { amount: 6, title: '使用教程' },
+      { amount: 3, title: '使用教程' },
       { amount: 7, title: '首页模块' },
       { amount: 100, title: '% 内容免费' },
     ]}
@@ -34,24 +34,24 @@ const metadata = {
 
   <Content
     title="我们的使命"
-    subtitle="网上关于 VPS 的中文内容要么太浅，要么太散，缺少一个系统性、可信赖、持续更新的知识中心。本站先把结构搭起来：先选方向，再看推荐与实测；推荐页负责缩小选择，测评页负责核对证据。"
+    subtitle="网上关于机场的中文内容要么太浅，要么太散，缺少一个系统性、可信赖、持续更新的知识中心。本站先把结构搭起来：先选方向，再看推荐与实测；推荐页负责缩小选择，测评页负责核对证据。"
     items={[
       {
-        title: '系统性运维教程',
+        title: '机场选购与使用教程',
         description:
-          '从购机到运维的递进路线：SSH 连接、部署、防火墙配置、网络优化与代理搭建；指南按主题持续维护，并保留操作边界与回退步骤。',
+          '从选路、买机场到配客户端的递进路线：订阅、客户端配置、解锁验证与账号风控；指南按主题持续维护，并保留操作边界与回退步骤。',
         icon: 'tabler:book',
       },
       {
         title: '服务商评测与推荐',
         description:
-          '机场类已按 jichang.world 榜单原文收录 14 家，标注线路类型、价格区间与解锁情况。VPS 与住宅代理类目本站暂无逐家实测，页面上明确标注“待实测”，不写成实测结论。',
+          '机场类已按 jichang.world 榜单原文收录 14 家，标注线路类型、价格区间与解锁情况。',
         icon: 'tabler:flask',
       },
       {
-        title: '工具箱与脚本集合',
+        title: 'IP 工具箱与客户端',
         description:
-          'IP 工具箱、VPS 跑分脚本、代理客户端下载、一键部署工具——把运维常用工具集中在一处，省去满网找资源的时间。',
+          'IP 工具箱与代理客户端下载——把科学上网常用工具集中在一处，省去满网找资源的时间。',
         icon: 'tabler:tool',
       },
     ]}
@@ -70,7 +70,7 @@ const metadata = {
       },
       {
         title: '02 · 持续更新承诺',
-        description: 'VPS 与机场市场变化快。过时推荐会标注历史状态并指向当前替代方案；最近更新见测评中心页。',
+        description: '机场市场变化快。过时推荐会标注历史状态并指向当前替代方案；最近更新见测评中心页。',
         icon: 'tabler:refresh',
       },
       {
@@ -89,7 +89,7 @@ const metadata = {
   <Note
     variant="info"
     title="更新记录"
-    description="2026-12-05：本站静态站上线（AstroWind 底子），首页 7 模块按 vpsknow.com 结构搭建；14 个机场按 jichang.world 两篇榜单原文收录；VPS 与住宅代理类目方法页已写，逐家实测待补。"
+    description="2026-12-05：本站静态站上线（AstroWind 底子），首页 7 模块按 vpsknow.com 结构搭建；14 个机场按 jichang.world 两篇榜单原文收录。"
   />
 
   <Content

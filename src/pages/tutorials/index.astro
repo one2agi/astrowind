@@ -7,41 +7,23 @@ import Features2 from '~/components/widgets/Features2.astro';
 
 const metadata = {
   title: '使用教程 — jichang.world',
-  description: '从买机、SSH 到建站与排障的递进路线：3 天上手课表打底，再按需深入选购、选路与 AI 网络环境。',
+  description: '科学上网选路、AI 网络环境与账号网络 FAQ：先分清买机场、下客户端还是自建，再按需求选。',
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="使用教程"
-    subtitle="从买机、SSH 到建站与排障的递进路线。先走 3 天课表，再按需深入。"
+    subtitle="科学上网选路、AI 网络环境与账号网络 FAQ。先选路，再按需深入。"
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
   <Features2
     tagline="教程目录"
     title="教程目录"
-    subtitle="6 篇教程，按顺序读效果最好。"
+    subtitle="3 篇教程，按顺序读效果最好。"
     columns={3}
     items={[
-      {
-        title: '3 天上手课表',
-        description: '第 1 天认识 VPS 与买机，第 2 天 SSH 与基础配置，第 3 天建站与排障。',
-        icon: 'tabler:calendar',
-        href: '/tutorials/3-day-course/',
-      },
-      {
-        title: '什么是 VPS？',
-        description: '新手第一课：VPS 是什么、能干什么、和云主机有什么区别。',
-        icon: 'tabler:help',
-        href: '/tutorials/vps-basics/',
-      },
-      {
-        title: '如何购买第一台 VPS',
-        description: '第一台 VPS 的选购、付款与开通流程。',
-        icon: 'tabler:shopping-cart',
-        href: '/tutorials/buy-first-vps/',
-      },
       {
         title: '科学上网怎么选路线',
         description: '先分清买机场、下客户端还是自建，再按需求选。',
@@ -68,8 +50,8 @@ const metadata = {
     subtitle="从这里继续找对应的分类、测评或教程。"
     columns={3}
     items={[
-      { title: 'VPS 推荐榜单', description: '自管云服务器推荐榜单。', icon: 'tabler:server', href: '/vps/' },
-      { title: 'VPS 工具箱', description: 'YABS、测速、BBR 与常用部署脚本。', icon: 'tabler:tool', href: '/tools/' },
+      { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
+      { title: '机场测评', description: '全部 14 个机场实测。', icon: 'tabler:flask', href: '/reviews/airport/' },
       { title: '常见问题', description: '全站高频问题汇总。', icon: 'tabler:help', href: '/faq/' },
     ]}
   />

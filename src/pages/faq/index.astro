@@ -7,7 +7,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 
 const metadata = {
   title: '常见问题 — jichang.world',
-  description: '整理 VPS 选购、机场与代理、IP 检测、建站和服务器运维里的高频问题，优先给出能直接执行的判断路径。',
+  description: '整理机场选购、代理客户端、IP 检测与账号网络里的高频问题，优先给出能直接执行的判断路径。',
 };
 ---
 
@@ -15,94 +15,7 @@ const metadata = {
   <Hero
     tagline="常见问题中心"
     title="常见问题 FAQ"
-    subtitle="整理 VPS 选购、机场与代理、IP 检测、建站和服务器运维里的高频问题，优先给出能直接执行的判断路径。"
-  />
-
-  <FAQs
-    id="beginner"
-    tagline="🚀 新手入门"
-    title="新手入门"
-    items={[
-      {
-        title: '什么是 VPS？和云主机有什么区别？',
-        description:
-          'VPS 是切片划分的虚拟私人服务器，提供独立系统和 Root 权限。云主机通常指分布式架构或带托管面板的服务。详情见 <a class="text-primary underline" href="/tutorials/vps-basics/">VPS 基础知识入门</a>。',
-        icon: 'tabler:help',
-      },
-      {
-        title: '第一次买 VPS 应该选什么配置？',
-        description:
-          '新手推荐 1 核 1GB 内存（若装面板务必选 2GB）+ 20GB SSD 以上。纯科学代理 512MB 也能跑。避坑见 <a class="text-primary underline" href="/tutorials/buy-first-vps/">首次购买 VPS 指南</a>。',
-        icon: 'tabler:server',
-      },
-      {
-        title: '如何安全连接 VPS？',
-        description:
-          '优先使用 SSH 密钥登录，并在确认密钥和商家网页控制台 / 救援模式可用后再禁用密码登录。Windows、macOS 和 Linux 都可使用系统自带 SSH；实操见 <a class="text-primary underline" href="/tutorials/3-day-course/">3 天上手课表</a>。',
-        icon: 'tabler:key',
-      },
-      {
-        title: '新手应该选择哪个 Linux 系统？',
-        description:
-          '优先选择仍在官方支持期、且项目文档明确兼容的 Debian stable 或 Ubuntu LTS。新装前先核对镜像架构、软件仓库和生命周期，不要因为旧教程继续部署已经停止常规维护的版本。',
-        icon: 'tabler:brand-debian',
-      },
-      {
-        title: '买 VPS 后第一步应该做什么？',
-        description:
-          '1）确认网页控制台或救援模式可用并更新系统；2）创建日常管理账号、配置 SSH 密钥并验证新会话；3）按实际服务开放最少端口，再配置备份和监控。改 SSH 端口只能减少扫描噪声，BBR 属于按网络表现选择的优化项，都不应排在基础安全之前。',
-        icon: 'tabler:list-check',
-      },
-      {
-        title: 'VPS 适合用来做什么？',
-        description: '搭建个人博客、外贸独立站、私有云盘、异地组网、运行自动化脚本以及搭建安全的网络代理。',
-        icon: 'tabler:apps',
-      },
-    ]}
-  />
-
-  <FAQs
-    id="vps"
-    tagline="🖥️ VPS 选购与配置"
-    title="VPS 选购与配置"
-    items={[
-      {
-        title: 'CN2 GIA、9929、CMIN2 有什么区别？',
-        description:
-          'CN2 GIA 是电信最优线路，9929 是联通高端优化，CMIN2 是移动极速专线。买机器前先按自己的运营商和机房位置选线路，见 <a class="text-primary underline" href="/vps/">VPS 推荐榜单</a>。',
-        icon: 'tabler:route',
-      },
-      {
-        title: '年付和月付哪个更划算？',
-        description:
-          '新商家的机器强烈建议先月付试水，测速满意后再转年付拿折扣；老牌大厂直接年付最省钱。陌生商家先月付是本站的硬规则，见首页警示框。',
-        icon: 'tabler:currency-dollar',
-      },
-      {
-        title: '如何测试刚买的 VPS 性能？',
-        description:
-          '先用 YABS 或 NodeQuality 建立 CPU、内存、磁盘和网络基线，再用 NextTrace / TcpQuality 核对回程、丢包和单线程表现。脚本与步骤见 <a class="text-primary underline" href="/tools/benchmark/">跑分与测速工具</a>。',
-        icon: 'tabler:gauge',
-      },
-      {
-        title: 'VPS 测速应该看哪些指标？',
-        description:
-          '不要只看一次 Speedtest 峰值。至少分开记录三网回程、延迟 / 丢包、下载上传和 20:00–23:00 晚高峰变化，再结合本地运营商与实际用途判断。',
-        icon: 'tabler:chart-line',
-      },
-      {
-        title: '如何给小内存 VPS 加 Swap 防止死机？',
-        description:
-          '1GB 内存的机器跑 Docker 极易死机。建议划出 2GB 硬盘空间作为 Swap，步骤见 <a class="text-primary underline" href="/tools/optimize/">系统性能优化</a>。',
-        icon: 'tabler:database',
-      },
-      {
-        title: 'VPS 一直被 SSH 扫描怎么办？',
-        description:
-          '先更新系统、配置 SSH 密钥、验证新会话后禁用密码登录，并通过防火墙限制暴露面；Fail2ban 可减少重复尝试，改端口只能降低日志噪声。',
-        icon: 'tabler:shield',
-      },
-    ]}
+    subtitle="整理机场选购、代理客户端、IP 检测与账号网络里的高频问题，优先给出能直接执行的判断路径。"
   />
 
   <FAQs
@@ -117,9 +30,9 @@ const metadata = {
         icon: 'tabler:rocket',
       },
       {
-        title: '机场家宽和静态住宅 ISP 是一回事吗？',
+        title: '机场节点标签写着“住宅 IP”，可信吗？',
         description:
-          '不是。机场节点标签不能代替代理产品或双 ISP VPS 实测。固定 ISP、家宽 / 双 ISP VPS 与旋转代理是三种不同交付形态，见 <a class="text-primary underline" href="/residential-ip/">静态住宅 IP</a>。',
+          '标签不是证据。家宽、原生等说法都要核对 ASN、IP 类型与实际路由；节点标签不能代替实测，选机场先看线路、晚高峰与解锁情况。',
         icon: 'tabler:world',
       },
       {
@@ -156,7 +69,7 @@ const metadata = {
       {
         title: '测评结论是怎么来的？',
         description:
-          '机场实测来自 jichang.world 两篇榜单原文；VPS 与住宅代理类目本站暂无逐家实测记录，方法与口径见 <a class="text-primary underline" href="/reviews/method/">测试方法</a>，页面上会明确标注“待实测”，不写成实测结论。',
+          '机场实测来自 jichang.world 两篇榜单原文；测试方法与证据口径见 <a class="text-primary underline" href="/reviews/method/">测试方法</a>。',
         icon: 'tabler:flask',
       },
     ]}

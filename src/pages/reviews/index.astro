@@ -9,42 +9,28 @@ import Features2 from '~/components/widgets/Features2.astro';
 const metadata = {
   title: '测评中心 — jichang.world',
   description:
-    '推荐页负责缩小选择，测评页负责核对证据。VPS、机场与住宅代理分开索引，避免把不同产品形态混成同一结论。最近更新：2026-12-05。',
+    '推荐页负责缩小选择，测评页负责核对证据。机场测评分开索引，结论只讲机场。最近更新：2026-12-05。',
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="测评中心"
-    subtitle="推荐页负责缩小选择，测评页负责核对证据。VPS、机场与住宅代理分开索引，避免把不同产品形态混成同一结论。"
+    subtitle="推荐页负责缩小选择，测评页负责核对证据。机场测评分开索引，结论只讲机场。"
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
   <Content
     tagline="证据入口"
-    title="三类测评分开索引"
+    title="一类测评专注机场"
     subtitle="最近更新 · 2026-12-05。"
     items={[
-      {
-        title: 'VPS 测评',
-        description:
-          '首轮实测 · 方法与口径页已上线；逐家实测记录待补（0 条）。套餐、性能、三网回程、晚高峰、建站体验与购买风险。',
-        icon: 'tabler:server',
-        callToAction: { text: '查看 VPS 测评 →', href: '/reviews/vps/' },
-      },
       {
         title: '机场测评',
         description:
           '首轮实测 · 全部 14 个机场实测已收录：第一梯队 6 个，第二梯队 8 个。晚高峰、解锁、客户端兼容、售后与备用方案。',
         icon: 'tabler:rocket',
         callToAction: { text: '查看机场测评 →', href: '/reviews/airport/' },
-      },
-      {
-        title: '住宅代理测评',
-        description:
-          '自动化实测 · 方法与口径页已上线；逐家实测记录待补（0 条）。轮换成功率、地区命中、粘性边界与流量样本。',
-        icon: 'tabler:world',
-        callToAction: { text: '查看住宅代理测评 →', href: '/reviews/residential/' },
       },
     ]}
   />
@@ -54,7 +40,6 @@ const metadata = {
     subtitle="从这里继续找对应的分类、测评或教程。"
     columns={3}
     items={[
-      { title: 'VPS 推荐榜单', description: '自管云服务器推荐榜单。', icon: 'tabler:server', href: '/vps/' },
       { title: '机场推荐', description: '科学上网订阅推荐。', icon: 'tabler:rocket', href: '/airport/' },
       {
         title: '测试方法',
@@ -62,6 +47,7 @@ const metadata = {
         icon: 'tabler:flask',
         href: '/reviews/method/',
       },
+      { title: '常见问题', description: '全站高频问题汇总。', icon: 'tabler:help', href: '/faq/' },
     ]}
   />
 </Layout>

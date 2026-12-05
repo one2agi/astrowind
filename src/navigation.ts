@@ -7,10 +7,9 @@ export const headerData = {
     {
       text: '决策入口',
       links: [
-        { text: 'VPS 推荐榜单', href: getPermalink('/vps/') },
         { text: '机场推荐', href: getPermalink('/airport/') },
-        { text: '静态住宅 IP', href: getPermalink('/residential-ip/') },
-        { text: '云主机推荐', href: getPermalink('/hosting/') },
+        { text: '测评中心', href: getPermalink('/reviews/') },
+        { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
       ],
     },
     {
@@ -18,7 +17,6 @@ export const headerData = {
       links: [
         { text: '测评中心', href: getPermalink('/reviews/') },
         { text: '使用教程', href: getPermalink('/tutorials/') },
-        { text: 'VPS 工具箱', href: getPermalink('/tools/') },
         { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
         { text: '代理软件', href: getPermalink('/clients/') },
       ],
@@ -50,14 +48,10 @@ export const footerData = {
     {
       title: '热门资源导航',
       links: [
-        { text: 'VPS 推荐榜单', href: getPermalink('/vps/') },
-        { text: 'VPS 与机场测评中心', href: getPermalink('/reviews/') },
-        { text: '云主机选择指南', href: getPermalink('/hosting/') },
+        { text: '机场测评中心', href: getPermalink('/reviews/') },
         { text: '稳定机场推荐', href: getPermalink('/airport/') },
         { text: '代理软件 / 客户端下载', href: getPermalink('/clients/download/') },
-        { text: 'VPS 性能测试工具', href: getPermalink('/tools/benchmark/') },
         { text: 'IP 查询 / 工具箱', href: getPermalink('/ip-check/') },
-        { text: 'VPS 新手入门教程', href: getPermalink('/tutorials/3-day-course/') },
         { text: '机场测评', href: getPermalink('/reviews/airport/') },
       ],
     },
@@ -65,16 +59,13 @@ export const footerData = {
       title: '💎 核心推荐',
       links: [
         { text: '稳定机场推荐', href: getPermalink('/airport/') },
-        { text: 'VPS 推荐榜单', href: getPermalink('/vps/') },
         { text: '测评中心', href: getPermalink('/reviews/') },
-        { text: '云主机推荐', href: getPermalink('/hosting/') },
-        { text: '新手保姆级教程', href: getPermalink('/tutorials/3-day-course/') },
+        { text: '机场选路教程', href: getPermalink('/tutorials/choose-route/') },
       ],
     },
     {
       title: '工具与参考',
       links: [
-        { text: 'VPS 工具箱', href: getPermalink('/tools/') },
         { text: 'IP 工具箱', href: getPermalink('/ip-check/') },
         { text: '代理软件', href: getPermalink('/clients/') },
         { text: '测评中心', href: getPermalink('/reviews/') },

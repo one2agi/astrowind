@@ -2,8 +2,8 @@
 // 首页按 vpsknow.com 全抄 7 个模块（结构 + 链接关系）；“最新实测”14 张卡片
 // 是 jichang.world 真实机场（第一梯队 6 个 + 第二梯队 8 个），价格/线路/官网链接
 // 按原文，未改动。站名、定位、分流文案、警示框按 vpsknow 现场原文。
-// 链接关系：8 入口 → 对应分类/测评页；测评中心 → VPS / 机场 / 住宅代理三类索引；
-// 最新实测 → 机场实测详情页；新手通道 → 对应教程/工具页；30 秒分流 → 对应入口。
+// 链接关系：入口 → 机场推荐/测评中心/IP 工具箱/代理软件；测评中心 → 机场测评索引；
+// 最新实测 → 机场实测详情页；新手通道 → 对应教程页；30 秒分流 → 对应入口。
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
@@ -18,7 +18,7 @@ import { SITE, METADATA, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
 
 const metadata = {
-  title: 'jichang.world — 专业的全球云服务器与网络工具指南',
+  title: 'jichang.world — 专业的机场推荐与科学上网指南',
   ignoreTitleTemplate: true,
 };
 
@@ -58,9 +58,8 @@ const structuredData = [
   <Hero
     tagline="知识库"
     actions={[
-      { variant: 'primary', text: '选 VPS', href: '/vps/' },
-      { text: '选机场', href: '/airport/' },
-      { text: '从教程学起', href: '/tutorials/3-day-course/' },
+      { variant: 'primary', text: '选机场', href: '/airport/' },
+      { text: '从教程学起', href: '/tutorials/choose-route/' },
     ]}
   >
     <Fragment slot="title">
@@ -68,8 +67,8 @@ const structuredData = [
     </Fragment>
 
     <Fragment slot="subtitle">
-      <span class="font-semibold">专业的全球云服务器与网络工具指南。</span>
-      先想清楚你要买自管 VPS、托管建站、科学上网还是住宅出口，再看推荐与实测；新手也可以从教程课表循序上手。
+      <span class="font-semibold">专业的机场推荐与科学上网指南。</span>
+      先想清楚你要买哪类科学上网订阅，再看推荐与实测；新手也可以从选路教程循序上手。
     </Fragment>
   </Hero>
 
@@ -79,14 +78,8 @@ const structuredData = [
     id="direction"
     tagline="🧭 30 秒先选方向"
     title="30 秒先选方向"
-    subtitle="别在八个入口里猜；先回答你现在要解决什么。"
+    subtitle="别在入口里猜；先回答你现在要解决什么。"
     items={[
-      {
-        title: '买自管服务器',
-        description:
-          '建站、开发机、线路与性价比先在这里筛。→ <a class="text-primary underline" href="/vps/">去 VPS 推荐</a>',
-        icon: 'tabler:server',
-      },
       {
         title: '科学上网订阅',
         description:
@@ -94,15 +87,9 @@ const structuredData = [
         icon: 'tabler:world',
       },
       {
-        title: '住宅出口 / 账号风控',
-        description:
-          '先分清固定 ISP、双 ISP VPS 与旋转代理。→ <a class="text-primary underline" href="/residential-ip/">去静态住宅 IP</a>',
-        icon: 'tabler:map-pin',
-      },
-      {
         title: '还不懂怎么买',
         description:
-          '3 天上手课表：概念 → 下单 → SSH。→ <a class="text-primary underline" href="/tutorials/3-day-course/">从教程学起</a>',
+          '先分清买机场、下客户端还是自建，再按需求选。→ <a class="text-primary underline" href="/tutorials/choose-route/">从教程学起</a>',
         icon: 'tabler:book',
       },
     ]}
@@ -113,7 +100,7 @@ const structuredData = [
   <Note
     variant="warning"
     title="⚠️ 下单与学习前先记住"
-    description="推荐选 → 测评证 → 教程做：先缩小范围，再看证据，最后按步骤操作。<br />云主机 ≠ VPS：托管建站看云主机；要 Root/自管看 VPS。<br />机场家宽 ≠ 静态住宅 ISP：节点标签不能代替代理产品或双 ISP VPS 实测。<br />陌生商家先月付：重要业务不要只看最低价或年付折扣。"
+    description="推荐选 → 测评证 → 教程做：先缩小范围，再看证据，最后按步骤操作。<br />陌生商家先月付：重要业务不要只看最低价或年付折扣。"
   />
 
   <!-- (3) 2026 重点入口：决策入口 ******************* -->
@@ -126,28 +113,28 @@ const structuredData = [
     columns={4}
     items={[
       {
-        title: 'VPS 推荐榜单',
-        description: '自管云服务器：按线路、预算与实测入口筛选。',
-        icon: 'tabler:server',
-        href: '/vps/',
-      },
-      {
         title: '机场推荐',
         description: '科学上网订阅：按试用、专线与风险状态筛选。',
         icon: 'tabler:rocket',
         href: '/airport/',
       },
       {
-        title: '静态住宅 IP',
-        description: '固定 ISP、旋转代理与指纹浏览器边界说明。',
-        icon: 'tabler:world',
-        href: '/residential-ip/',
+        title: '测评中心',
+        description: '先看购买结论，再核对实测证据。',
+        icon: 'tabler:clipboard-check',
+        href: '/reviews/',
       },
       {
-        title: '云主机推荐',
-        description: '托管 / 共享主机与域名：适合不想自管服务器的建站。',
-        icon: 'tabler:cloud',
-        href: '/hosting/',
+        title: 'IP 工具箱',
+        description: 'IP 查询、欺诈检测、BGP 分析与 DNS 泄露测试。',
+        icon: 'tabler:shield-check',
+        href: '/ip-check/',
+      },
+      {
+        title: '代理软件',
+        description: '按平台选 Mihomo / Sing-box 客户端。',
+        icon: 'tabler:apps',
+        href: '/clients/',
       },
     ]}
   />
@@ -157,7 +144,7 @@ const structuredData = [
   <Features2
     tagline="2026 重点入口 · 工具与学习"
     title="工具与学习"
-    subtitle="先看结论，再核对证据；从买机、SSH 到建站与排障，一条线走完。"
+    subtitle="先看结论，再核对证据；从选路、买机场到配客户端，一条线走完。"
     columns={4}
     items={[
       {
@@ -168,15 +155,15 @@ const structuredData = [
       },
       {
         title: '使用教程',
-        description: '从买机、SSH 到建站与排障的递进路线。',
+        description: '从选路、买机场到配客户端的递进路线。',
         icon: 'tabler:book',
         href: '/tutorials/',
       },
       {
-        title: 'VPS 工具箱',
-        description: 'YABS、测速、BBR 与常用部署脚本。',
-        icon: 'tabler:tool',
-        href: '/tools/',
+        title: 'IP 工具箱',
+        description: 'IP 查询、欺诈检测、BGP 分析与 DNS 泄露测试。',
+        icon: 'tabler:shield-check',
+        href: '/ip-check/',
       },
       {
         title: '代理软件',
@@ -193,25 +180,13 @@ const structuredData = [
     id="reviews"
     tagline="证据入口"
     title="测评中心"
-    subtitle="推荐页负责缩小选择，测评页负责核对证据。VPS、机场与住宅代理分开索引，避免把不同产品形态混成同一结论。"
+    subtitle="推荐页负责缩小选择，测评页负责核对证据。机场测评分开索引，结论只讲机场。"
     items={[
-      {
-        title: 'VPS 测评',
-        description: '首轮实测 · 自管云服务器的实测索引：跑分、线路与稳定性证据。',
-        icon: 'tabler:server',
-        callToAction: { text: '查看 VPS 测评 →', href: '/reviews/vps/' },
-      },
       {
         title: '机场测评',
         description: '首轮实测 · 科学上网订阅的实测索引：连通性、速度与解锁证据。',
         icon: 'tabler:rocket',
         callToAction: { text: '查看机场测评 →', href: '/reviews/airport/' },
-      },
-      {
-        title: '住宅代理测评',
-        description: '自动化实测 · 住宅代理的实测索引：轮换、粘性与地区命中证据。',
-        icon: 'tabler:world',
-        callToAction: { text: '查看住宅代理测评 →', href: '/reviews/residential/' },
       },
     ]}
     callToAction={{ text: '进入测评中心 →', href: '/reviews/' }}
@@ -346,14 +321,8 @@ const structuredData = [
       {
         title: '🚀 我是新手',
         description:
-          '第一次接触 VPS？按 3 天课表走。<br /><a class="text-primary underline" href="/tutorials/3-day-course/">→ 查看 3 天上手课表</a><br /><a class="text-primary underline" href="/tutorials/vps-basics/">→ 什么是 VPS？</a><br /><a class="text-primary underline" href="/tutorials/buy-first-vps/">→ 如何购买第一台 VPS</a>',
+          '第一次接触科学上网？先选路再买机场。<br /><a class="text-primary underline" href="/tutorials/choose-route/">→ 科学上网怎么选路线</a><br /><a class="text-primary underline" href="/airport/">→ 稳定机场推荐</a><br /><a class="text-primary underline" href="/clients/download/">→ 代理客户端下载</a>',
         icon: 'tabler:rocket',
-      },
-      {
-        title: '⚡ 我要优化',
-        description:
-          '让服务器跑得更快、更稳。<br /><a class="text-primary underline" href="/tools/benchmark/">→ 跑分与测速工具</a><br /><a class="text-primary underline" href="/tools/bbr/">→ 开启 BBR 加速</a><br /><a class="text-primary underline" href="/tools/optimize/">→ 系统性能优化</a>',
-        icon: 'tabler:bolt',
       },
       {
         title: '🌐 科学上网',
@@ -364,8 +333,14 @@ const structuredData = [
       {
         title: '🤖 AI 网络环境',
         description:
-          'ChatGPT / Cursor 等开发出口怎么规划。<br /><a class="text-primary underline" href="/tutorials/ai-network/">→ 稳定 AI 网络环境</a><br /><a class="text-primary underline" href="/tutorials/account-network-faq/">→ 账号网络 FAQ</a><br /><a class="text-primary underline" href="/residential-ip/fixed-isp/">→ 固定 IP / 住宅 ISP</a>',
+          'ChatGPT / Cursor 等开发出口怎么规划。<br /><a class="text-primary underline" href="/tutorials/ai-network/">→ 稳定 AI 网络环境</a><br /><a class="text-primary underline" href="/tutorials/account-network-faq/">→ 账号网络 FAQ</a>',
         icon: 'tabler:robot',
+      },
+      {
+        title: '✈️ 机场怎么选',
+        description:
+          '先看线路与晚高峰，再看解锁与试用。<br /><a class="text-primary underline" href="/airport/">→ 机场推荐</a><br /><a class="text-primary underline" href="/reviews/airport/">→ 机场测评</a><br /><a class="text-primary underline" href="/faq/">→ 常见问题</a>',
+        icon: 'tabler:rocket',
       },
     ]}
   />
@@ -376,12 +351,12 @@ const structuredData = [
     id="about"
     tagline="关于"
     title="关于 jichang.world"
-    subtitle="jichang.world（机场世界）致力于消除信息差，为用户提供可验证的 VPS 知识、服务器工具、代理客户端与跨境网络服务参考。我们关注性能，也关注线路、IP 风险、退款规则和长期维护状态，帮助不同需求的用户先避坑再下单。机场实测内容来自 jichang.world 两篇榜单原文，页面结构参考 vpsknow.com。"
+    subtitle="jichang.world（机场世界）致力于消除信息差，为用户提供可验证的机场实测、代理客户端与科学上网参考。我们关注线路、IP 风险、退款规则和长期维护状态，帮助不同需求的用户先避坑再下单。机场实测内容来自 jichang.world 两篇榜单原文，页面结构参考 vpsknow.com。"
     columns={3}
     items={[
       {
         title: '🎯 严选推荐',
-        description: 'VPS 与梯子真实评测。',
+        description: '机场真实评测。',
         icon: 'tabler:target',
       },
       {

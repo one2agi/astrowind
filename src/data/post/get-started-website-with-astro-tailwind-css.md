@@ -31,7 +31,7 @@ AstroWind is a free, open-source template for [Astro](https://astro.build/) and 
 The Astro CLI scaffolds a project from any GitHub repository:
 
 ```shell
-npm create astro@latest -- --template arthelokyo/astrowind
+npm create astro@latest
 ```
 
 Answer the prompts (project folder, install dependencies, initialize git), then:

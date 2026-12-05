@@ -16,28 +16,10 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '首页 VPS 机场 住宅IP 云主机 测评 教程',
   },
   {
-    title: 'VPS 推荐榜单',
-    description: '自管云服务器：按线路、预算与实测入口筛选',
-    href: '/vps/',
-    keywords: 'VPS 服务器 CN2 GIA 9929 CMIN2 线路 月付 年付',
-  },
-  {
     title: '机场推荐',
     description: '科学上网订阅：按试用、专线与风险状态筛选',
     href: '/airport/',
     keywords: '机场 梯子 科学上网 订阅 专线 IEPL IPLC',
-  },
-  {
-    title: '静态住宅 IP',
-    description: '固定 ISP、旋转代理与指纹浏览器边界说明',
-    href: '/residential-ip/',
-    keywords: '住宅IP 固定ISP 旋转代理 指纹浏览器 家宽 双ISP',
-  },
-  {
-    title: '云主机推荐',
-    description: '托管 / 共享主机与域名：适合不想自管服务器的建站',
-    href: '/hosting/',
-    keywords: '云主机 共享主机 WordPress 托管云 域名 Hostinger',
   },
   {
     title: '测评中心',
@@ -52,18 +34,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '机场测评 WgetCloud Nexitally MESL TAG SSRDOG BoostNet 飞鸟 龙猫 肥猫',
   },
   {
-    title: 'VPS 测评',
-    description: '自管云服务器的实测索引：跑分、线路与稳定性证据',
-    href: '/reviews/vps/',
-    keywords: 'VPS测评 跑分 YABS 回程 晚高峰',
-  },
-  {
-    title: '住宅代理测评',
-    description: '住宅代理的实测索引：轮换、粘性与地区命中证据',
-    href: '/reviews/residential/',
-    keywords: '住宅代理 轮换 粘性 地区命中',
-  },
-  {
     title: '住宅代理测试方法',
     description: '按轮换、粘性、地区命中、协议和受控下载核对证据边界',
     href: '/reviews/method/',
@@ -74,24 +44,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     description: '从买机、SSH 到建站与排障的递进路线',
     href: '/tutorials/',
     keywords: '教程 SSH 买机 建站 排障 新手',
-  },
-  {
-    title: '3 天上手课表',
-    description: '第 1 天认识 VPS 与买机，第 2 天 SSH 与基础配置，第 3 天建站与排障',
-    href: '/tutorials/3-day-course/',
-    keywords: '新手 课表 3天 SSH 建站',
-  },
-  {
-    title: '什么是 VPS？',
-    description: 'VPS 的概念、用途与适用人群',
-    href: '/tutorials/vps-basics/',
-    keywords: 'VPS 概念 云主机 root',
-  },
-  {
-    title: '如何购买第一台 VPS',
-    description: '第一台 VPS 的选购、付款与开通流程',
-    href: '/tutorials/buy-first-vps/',
-    keywords: '买VPS 购买 月付 线路 配置',
   },
   {
     title: '科学上网怎么选路线',
@@ -112,20 +64,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '账号 FAQ 网络 解锁 指纹',
   },
   {
-    title: 'VPS 工具箱',
-    description: 'YABS、测速、BBR 与常用部署脚本',
-    href: '/tools/',
-    keywords: '工具 YABS 测速 BBR 脚本',
-  },
-  {
-    title: '跑分与测速工具',
-    description: '服务器跑分与线路测速工具',
-    href: '/tools/benchmark/',
-    keywords: '跑分 测速 YABS NodeQuality 回程',
-  },
-  { title: '开启 BBR 加速', description: 'BBR 加速的开启方法', href: '/tools/bbr/', keywords: 'BBR 加速 TCP 拥塞' },
-  { title: '系统性能优化', description: '系统性能优化方法', href: '/tools/optimize/', keywords: '优化 Swap 性能 系统' },
-  {
     title: '代理软件',
     description: '按平台选 Mihomo / Sing-box 客户端',
     href: '/clients/',
@@ -142,12 +80,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     description: 'IP 查询、欺诈检测、BGP 分析、DNS 泄露测试',
     href: '/ip-check/',
     keywords: 'IP查询 欺诈分 BGP DNS泄露 WebRTC Ping MTR',
-  },
-  {
-    title: '固定 IP / 住宅 ISP',
-    description: '固定出口与住宅 ISP 的适用边界',
-    href: '/residential-ip/fixed-isp/',
-    keywords: '固定IP 住宅ISP 账号风控',
   },
   {
     title: '关于本站',

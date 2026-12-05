@@ -23,7 +23,7 @@ const metadata = {
       <input
         id="searchInput"
         type="search"
-        placeholder="比如：机场、VPS、BBR、住宅 IP、Clash……"
+        placeholder="比如：机场、IEPL、住宅 IP、Clash……"
         autocomplete="off"
         class="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base outline-none focus:ring-2 focus:ring-primary"
       />
@@ -60,7 +60,7 @@ const metadata = {
         )
         .join('');
       if (!hits.length)
-        list.innerHTML = '<li class="text-muted">没有找到相关页面，换个关键词试试，比如“机场”“VPS”“BBR”。</li>';
+        list.innerHTML = '<li class="text-muted">没有找到相关页面，换个关键词试试，比如“机场”“IEPL”。</li>';
     }
     const params = new URLSearchParams(location.search);
     const initial = params.get('q') || '';

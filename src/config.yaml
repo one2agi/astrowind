@@ -10,9 +10,9 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: jichang.world — 专业的全球云服务器与网络工具指南
+    default: jichang.world — 专业的机场推荐与科学上网指南
     template: '%s — jichang.world'
-  description: 'jichang.world 帮助你先按用途选择：自管 VPS、云主机、稳定机场、静态住宅 IP，再对照实测证据与新手教程下单或学习。'
+  description: 'jichang.world 帮助你先按需求选机场订阅，再对照实测证据与新手教程下单或学习。'
   robots:
     index: true
     follow: true
@@ -34,7 +34,7 @@ i18n:
 
 apps:
   blog:
-    isEnabled: true
+    isEnabled: false
     postsPerPage: 8
 
     post:
