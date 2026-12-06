@@ -1,9 +1,9 @@
 ---
 // 首页（Gemini 融合版 D+F+C 布局）：机场优先，工具降级。
-// 顺序：Hero（压缩）→ 本月 Top 3 精选直推 → 7 家对比区（场景 Tab + 轻量筛选）
+// 顺序：Hero（压缩）→ 本月 Top 3 精选直推 → 对比区（场景 Tab + 轻量筛选）
 // → 30 秒先选方向 → 新手快速通道 → 工具小入口 → 关于。
-// 机场价格/流量/官网链接见 AirportCompare 组件，全部取自各机场详情页原文；
-// 详情页、RSS、搜索、/ip-check/ 不动。免费试用组仍留空，不编卡片。
+// 机场价格/流量/官网链接见 AirportCompare 组件，全部取自唯一数据源
+// src/data/airports.ts；首页的机场计数也从数据长度算，不再手写。
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero from '~/components/widgets/Hero.astro';
@@ -16,6 +16,9 @@ import Note from '~/components/widgets/Note.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, METADATA, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
+import { AIRPORTS } from '~/data/airports';
+
+const AIRPORT_COUNT = AIRPORTS.length;
 
 const metadata = {
   title: 'jichang.world — 专业的机场推荐与科学上网指南',
@@ -58,20 +61,20 @@ const structuredData = [
   <Hero
     compact
     actions={[
-      { variant: 'primary', text: '直接看 7 家对比', href: '/#compare' },
+      { variant: 'primary', text: `直接看 ${AIRPORT_COUNT} 家对比`, href: '/#compare' },
       { variant: 'secondary', text: '新手 30 秒选路', href: '/#direction' },
     ]}
   >
     <Fragment slot="title">
-      2026 精选 <span class="text-blue-600 dark:text-blue-400">7 家稳定机场</span>推荐
+      2026 精选 <span class="text-blue-600 dark:text-blue-400">{AIRPORT_COUNT} 家稳定机场</span>推荐
     </Fragment>
 
     <Fragment slot="subtitle">
-      2026.12 已核对 7 家机场价格与套餐。价格与流量按官网原文，先看推荐再点官网直达。
+      2026.12 已核对 {AIRPORT_COUNT} 家机场价格与套餐。价格与流量按官网原文，先看推荐再点官网直达。
     </Fragment>
   </Hero>
 
-  <!-- (2) 本月 Top 3 精选直推 + (3) 7 家对比区 ******************* -->
+  <!-- (2) 本月 Top 3 精选直推 + (3) 对比区 ******************* -->
 
   <AirportCompare />
 
@@ -183,8 +186,8 @@ const structuredData = [
 
   <!-- 收尾 ******************* -->
 
-  <CallToAction actions={[{ variant: 'primary', text: '直接看 7 家对比', href: '/#compare' }]}>
+  <CallToAction actions={[{ variant: 'primary', text: `直接看 ${AIRPORT_COUNT} 家对比`, href: '/#compare' }]}>
     <Fragment slot="title">先选方向，<br class="block sm:hidden" />再看推荐与详情</Fragment>
-    <Fragment slot="subtitle"> 7 家机场已按场景分组，点官网直达即带本站邀请码。 </Fragment>
+    <Fragment slot="subtitle"> {AIRPORT_COUNT} 家机场已按场景分组，点官网直达即带本站邀请码。 </Fragment>
   </CallToAction>
 </Layout>

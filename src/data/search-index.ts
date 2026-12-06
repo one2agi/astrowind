@@ -1,6 +1,10 @@
 // 站内搜索索引：静态搜索的数据源（vpsknow 用 SearchAction + 搜索弹窗，
 // 本站是静态站，改用构建时写死的索引 + 前端即时过滤，不依赖后端）。
 // 新增页面后把对应条目加进来即可；不要把后台地址写进索引。
+// 机场条目不再手写：从唯一数据源 src/data/airports.ts 派生（顺序按原文件保留）。
+import { AIRPORTS, AIRPORT_SEARCH_ORDER, getAirportBySlug, getAirportSearchEntry } from './airports';
+
+const AIRPORT_COUNT = AIRPORTS.length;
 export interface SearchEntry {
   title: string;
   description: string;
@@ -29,7 +33,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场测评',
-    description: '全部 7 个机场价格与线路核对，按使用场景分组',
+    description: `全部 ${AIRPORT_COUNT} 个机场价格与线路核对，按使用场景分组`,
     href: '/reviews/airport/',
     keywords: '机场测评 WgetCloud MESL TAG SSRDOG',
   },
@@ -41,7 +45,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场核对方法',
-    description: '7 家机场价格与线路的核对口径：官网核对信息，非自建测速',
+    description: `${AIRPORT_COUNT} 家机场价格与线路的核对口径：官网核对信息，非自建测速`,
     href: '/reviews/airport-method/',
     keywords: '核对方法 官网核对 非自测 机场',
   },
@@ -119,46 +123,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '联盟 佣金 Affiliate 披露',
   },
   { title: '站内搜索', description: '搜本站全部页面：推荐、测评、教程、工具', href: '/search/', keywords: '搜索 查找' },
-  {
-    title: 'WgetCloud 机场测评',
-    description: '¥99/月 230G，华为云 BGP + IEPL 专线',
-    href: '/reviews/airport/wgetcloud/',
-    keywords: 'WgetCloud 99 230G BGP IEPL Netflix',
-  },
-  {
-    title: 'MESL 机场测评',
-    description: '¥155/年 50G/月，10Gbps',
-    href: '/reviews/airport/mesl/',
-    keywords: 'MESL 155 50G IPLC IEPL',
-  },
-  {
-    title: 'TAG Internet 机场测评',
-    description: '¥185/季 250G/月，海南-香港 IEPL',
-    href: '/reviews/airport/tag/',
-    keywords: 'TAG 185 250G IEPL',
-  },
-  {
-    title: 'SSRDOG 机场测评',
-    description: '¥67.5/季 150G/月，深港 IEPL',
-    href: '/reviews/airport/ssrdog/',
-    keywords: 'SSRDOG 67.5 150G IEPL AnyTLS',
-  },
-  {
-    title: '尔湾云机场测评',
-    description: '¥11.90/月 50G，IPLC + 隧道中转',
-    href: '/reviews/airport/erwan/',
-    keywords: '尔湾 11.9 50G IPLC',
-  },
-  {
-    title: '扬帆云机场测评',
-    description: '¥15.99/月 100G，4K/8K 极清',
-    href: '/reviews/airport/yangfan/',
-    keywords: '扬帆 15.99 100G IPLC',
-  },
-  {
-    title: '疾风云机场测评',
-    description: '¥15/月 100G，全节点 1.0x 透明倍率',
-    href: '/reviews/airport/jifeng/',
-    keywords: '疾风 15 100G IPLC',
-  },
+  // 机场条目：从数据文件派生（标题/描述/链接/关键词与旧版逐字一致，顺序不变）。
+  ...AIRPORT_SEARCH_ORDER.map((slug) => getAirportSearchEntry(getAirportBySlug(slug)!)),
 ];

@@ -1,6 +1,7 @@
 // 导航按 vpsknow 首页的 8 个入口 + 测评中心结构改写；页脚按 vpsknow 的
 // 热门资源导航 / 核心推荐 / 关于与法律三组改写。
 import { getPermalink, getAsset } from './utils/permalinks';
+import { AIRPORTS } from './data/airports';
 
 export const headerData = {
   links: [
@@ -32,6 +33,7 @@ export const headerData = {
       ],
     },
     { text: '站内搜索', href: getPermalink('/search/') },
+    { text: '文章', href: getPermalink('/blog/') },
   ],
   actions: [],
 };
@@ -46,6 +48,7 @@ export const footerData = {
         { text: '代理软件 / 客户端下载', href: getPermalink('/clients/download/') },
         { text: 'IP 查询 / 工具箱', href: getPermalink('/ip-check/') },
         { text: '机场测评', href: getPermalink('/reviews/airport/') },
+        { text: '文章', href: getPermalink('/blog/') },
       ],
     },
     {
@@ -84,6 +87,6 @@ export const footerData = {
   ],
   socialLinks: [{ ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') }],
   footNote: `
-    jichang.world · 内容更新于 2026-12-05。7 家机场价格与线路来自 jichang.world 榜单原文，页面结构参考 vpsknow.com。
+    jichang.world · 内容更新于 2026-12-05。${AIRPORTS.length} 家机场价格与线路来自 jichang.world 榜单原文，页面结构参考 vpsknow.com。
   `,
 };

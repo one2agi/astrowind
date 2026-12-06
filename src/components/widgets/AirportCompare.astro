@@ -1,135 +1,13 @@
 ---
-// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部 7 家
-// 场景 Tab + 轻量筛选对比区。数据（价格/流量/线路/带邀请码官网链接）
-// 全部取自各机场详情页（src/pages/reviews/airport/*/index.astro）的
-// 起步资费与 officialUrl，未改动；详情页本身不动。
+// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部机场
+// 场景 Tab + 轻量筛选对比区。机场数据（价格/流量/线路/带邀请码官网链接）
+// 全部取自唯一数据源 src/data/airports.ts，不再手写；计数从数据长度算。
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-
-interface Airport {
-  name: string;
-  slug: string;
-  group: 'top' | 'balanced' | 'premium';
-  groupLabel: string;
-  price: string;
-  traffic: string;
-  // 折合月价（数值，单位元/月）：月付原价、季付÷3、年付÷12；对比区默认按它升序
-  monthlyValue: number;
-  line: string;
-  official: string;
-  // 仅年付/季付起步的机场才填：起付周期标签（以详情页起步资费为准）
-  billing?: string;
-  // 仅年付起步的机场才填：折合月价（由起步价算术得出，详情页已有同样写法）
-  monthly?: string;
-}
-
-const AIRPORTS: Airport[] = [
-  // 性价比均衡（3 家）
-  {
-    name: '尔湾云',
-    slug: 'erwan',
-    monthlyValue: 11.9,
-    group: 'balanced',
-    groupLabel: '性价比均衡',
-    price: '¥11.90/月起',
-    traffic: '50G',
-    line: 'IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
-    official: 'https://ewanwtt.net/auth/register?code=fq9y1j',
-  },
-  {
-    name: '疾风云',
-    slug: 'jifeng',
-    monthlyValue: 15,
-    group: 'balanced',
-    groupLabel: '性价比均衡',
-    price: '¥15/月起',
-    traffic: '100G',
-    line: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
-    official: 'https://j134.net/?code=uL6I',
-  },
-  {
-    name: '扬帆云',
-    slug: 'yangfan',
-    monthlyValue: 15.99,
-    group: 'balanced',
-    groupLabel: '性价比均衡',
-    price: '¥15.99/月起',
-    traffic: '100G',
-    line: '公网中转 + IPLC 专线，4K/8K 极清播放。',
-    official: 'https://yftg1.com/register?code=7yRKVWba',
-  },
-  // 高端专线（2 家）
-  {
-    name: 'MESL',
-    slug: 'mesl',
-    monthlyValue: 12.92,
-    group: 'premium',
-    groupLabel: '高端专线',
-    price: '¥155/年起',
-    traffic: '50G/月',
-    line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
-    official: 'https://dash.makemesl.com/#/register?code=qNIhSDbI',
-    billing: '仅年付起',
-    monthly: '折合约 ¥12.9/月',
-  },
-  {
-    name: 'SSRDOG',
-    slug: 'ssrdog',
-    monthlyValue: 22.5,
-    group: 'premium',
-    groupLabel: '高端专线',
-    price: '¥67.5/季起',
-    traffic: '150G/月',
-    line: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。',
-    official: 'https://st2.hosbb.com/#/register?code=gbLC6Z1R',
-    billing: '仅季付起',
-    monthly: '折合约 ¥22.5/月',
-  },
-  // 顶级（2 家）
-  {
-    name: 'TAG Internet',
-    slug: 'tag',
-    monthlyValue: 61.67,
-    group: 'top',
-    groupLabel: '顶级',
-    price: '¥185/季起',
-    traffic: '250G/月',
-    line: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。',
-    official: 'https://tagss.pro/#/auth/IU7uKdqf',
-    billing: '仅季付起',
-    monthly: '折合约 ¥61.7/月',
-  },
-  {
-    name: 'WgetCloud',
-    slug: 'wgetcloud',
-    monthlyValue: 99,
-    group: 'top',
-    groupLabel: '顶级',
-    price: '¥99/月起',
-    traffic: '230G',
-    line: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
-    official: 'https://invite.wgetcloud.ltd/auth/register?code=3JoxCs',
-  },
-];
+import { AIRPORTS, getAirportsSortedByMonthlyValue, getGroupCounts, getTop3, type Airport } from '~/data/airports';
 
 // 本月 Top 3 精选：每组取一家的主力；核心优势取自各详情页“核心亮点”。
-const TOP3: { airport: Airport; pick: string; advantage: string }[] = [
-  {
-    airport: AIRPORTS.find((a) => a.slug === 'erwan')!,
-    pick: '低价入门首选',
-    advantage: '原生住宅 IP，超低门槛月付。',
-  },
-  {
-    airport: AIRPORTS.find((a) => a.slug === 'yangfan')!,
-    pick: '均衡主力',
-    advantage: '4K/8K 极清播放，高码率极清优化。',
-  },
-  {
-    airport: AIRPORTS.find((a) => a.slug === 'mesl')!,
-    pick: '年付大带宽',
-    advantage: '10Gbps 超大带宽，170+ 原生及家宽 IP。',
-  },
-];
+const TOP3 = getTop3();
 
 const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 
@@ -137,7 +15,9 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 // 尔湾云 11.90 / MESL 155÷12≈12.92 / 疾风 15.00 / 扬帆云 15.99 /
 // SSRDOG 67.5÷3=22.50 /
 // TAG 185÷3≈61.67 / WgetCloud 99.00
-const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyValue);
+const AIRPORTS_SORTED = getAirportsSortedByMonthlyValue();
+const GROUP_COUNTS = getGroupCounts();
+const AIRPORT_COUNT = AIRPORTS.length;
 ---
 
 <!-- 本月 Top 3 精选直推 ******************* -->
@@ -164,7 +44,7 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
           <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{advantage}</p>
           <div class="mt-4 flex flex-col gap-2 sm:flex-row">
             <a
-              href={a.official}
+              href={a.officialUrl}
               target="_blank"
               rel="sponsored noopener noreferrer"
               class="btn-primary flex-1 justify-center text-center"
@@ -184,7 +64,7 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
 <!-- 全部 7 家：场景 Tab + 轻量筛选对比区 ******************* -->
 <WidgetWrapper id="compare">
   <Headline
-    title="7 家机场对比"
+    title={`${AIRPORT_COUNT} 家机场对比`}
     subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进详情页核对。"
   />
 
@@ -192,16 +72,16 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   <div class="mb-6 flex flex-wrap items-center gap-2">
     <div class="flex flex-wrap gap-2" role="tablist" aria-label="按场景筛选">
       <button type="button" data-tab="all" class="compare-tab tab-active" role="tab" aria-selected="true">
-        全部 (7)
+        全部 ({AIRPORT_COUNT})
       </button>
       <button type="button" data-tab="top" class="compare-tab" role="tab" aria-selected="false">
-        顶级 (2)
+        顶级 ({GROUP_COUNTS.top})
       </button>
       <button type="button" data-tab="premium" class="compare-tab" role="tab" aria-selected="false">
-        高端专线 (2)
+        高端专线 ({GROUP_COUNTS.premium})
       </button>
       <button type="button" data-tab="balanced" class="compare-tab" role="tab" aria-selected="false">
-        性价比均衡 (3)
+        性价比均衡 ({GROUP_COUNTS.balanced})
       </button>
     </div>
     <div class="ml-auto hidden gap-2 md:flex" role="group" aria-label="切换视图">
@@ -254,7 +134,7 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
           </div>
           <div class="flex w-[104px] shrink-0 flex-col gap-2 sm:mt-4 sm:w-full sm:flex-row">
             <a
-              href={a.official}
+              href={a.officialUrl}
               target="_blank"
               rel="sponsored noopener noreferrer"
               class="btn-primary justify-center px-2 py-1.5 text-center text-xs sm:flex-1 sm:px-4 sm:py-2 sm:text-sm"
@@ -305,7 +185,7 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
               <td class="py-3 pr-4 text-muted">{a.line}</td>
               <td class="py-3 whitespace-nowrap">
                 <a
-                  href={a.official}
+                  href={a.officialUrl}
                   target="_blank"
                   rel="sponsored noopener noreferrer"
                   class="mr-3 font-semibold text-primary hover:underline"
@@ -324,8 +204,7 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   </div>
 
   <p class="mt-6 text-sm text-muted">
-    免费试用与按量计费：7
-    家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。价格以各机场官网为准，点官网直达即带本站邀请码。
+    免费试用与按量计费：{AIRPORT_COUNT} 家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。价格以各机场官网为准，点官网直达即带本站邀请码。
   </p>
 </WidgetWrapper>
 
