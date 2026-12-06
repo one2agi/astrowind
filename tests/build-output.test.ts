@@ -87,6 +87,23 @@ test('built search page indexes 7 airports and 0 sample articles', () => {
   }
 });
 
+test('search page static count matches the real index size', () => {
+  const html = readDist('search/index.html');
+  // 静态文案里的数字必须等于页内实际内嵌的索引条目数（从 define:vars 序列化的数组里数），
+  // 不能手写死数字——否则下次加页面又会悄悄过期。
+  const script = (html.match(/<script>([\s\S]*?)<\/script>/g) ?? []).find((s) =>
+    s.includes('const e=['),
+  );
+  assert.ok(script, 'search page must embed the index array');
+  const expected = (script.match(/\{title:/g) ?? []).length;
+  assert.ok(expected > 0, 'embedded index must have entries');
+  assert.ok(
+    html.includes(`共收录 ${expected} 个页面`),
+    `search page must show the real count ${expected}`,
+  );
+  assert.ok(!html.includes('共收录 46 个页面'), 'search page must not show the stale 46');
+});
+
 test('no stale counts or removed groups in any built page', () => {
   for (const file of walkHtml(DIST)) {
     const html = readFileSync(file, 'utf8');
