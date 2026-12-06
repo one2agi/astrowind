@@ -29,7 +29,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场测评',
-    description: '全部 14 个机场实测，按使用场景分组',
+    description: '全部 14 个机场价格与线路核对，按使用场景分组',
     href: '/reviews/airport/',
     keywords: '机场测评 WgetCloud Nexitally MESL TAG SSRDOG BoostNet 飞鸟 龙猫 肥猫',
   },
@@ -38,6 +38,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
     description: '按轮换、粘性、地区命中、协议和受控下载核对证据边界',
     href: '/reviews/method/',
     keywords: '测试方法 轮换 粘性 地区命中 协议',
+  },
+  {
+    title: '机场核对方法',
+    description: '14 家机场价格与线路的核对口径：官网核对信息，非自建测速',
+    href: '/reviews/airport-method/',
+    keywords: '核对方法 官网核对 非自测 机场',
   },
   {
     title: '使用教程',
@@ -89,7 +95,8 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '联系我们',
-    description: '暂无公开联系方式', href: '/contact/',
+    description: '暂无公开联系方式',
+    href: '/contact/',
     keywords: '联系',
   },
   {

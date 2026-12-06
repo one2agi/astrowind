@@ -28,6 +28,27 @@ interface Props {
 
 const { title, description, facts, officialUrl, officialLabel = '官网直达', related = [] } = Astro.props;
 const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
+const groupLabel = title.includes('·') ? title.split('·')[0].trim() : '';
+const startingPrice = facts.find((f) => f.label === '起步资费')?.value ?? '';
+// 适合/不适合人群只按场景分组 + 已知价格流量写大白话，不夸大、不编数据。
+const FIT: Record<string, { fit: string; notFit: string }> = {
+  入门经济型: {
+    fit: '刚入门想低成本试水、只做轻度备用、主要刷网页和用 AI 的用户。',
+    notFit: '流量需求大、要全家多人共用、或想当长期主力用的人，先对照均衡档。',
+  },
+  性价比均衡: {
+    fit: '日常主力使用，看视频、办公、用 AI 都兼顾的用户。',
+    notFit: '追求极致速度、冷门地区节点，或预算充足想上专线的人，先对照高端专线档。',
+  },
+  高端专线: {
+    fit: '对速度和稳定性要求高、预算充足、把机场当主力生产力工具的用户。',
+    notFit: '只想花十几块先试水的人，先从支持月付的入门档开始。',
+  },
+};
+const fitInfo = FIT[groupLabel] ?? {
+  fit: '按自己的预算和用途对照上面价格流量挑。',
+  notFit: '第一次买先选短周期试水，稳了再考虑长期套餐。',
+};
 const metadata = { title, description };
 ---
 
@@ -52,6 +73,34 @@ const metadata = { title, description };
         ))
       }
     </dl>
+    <h2 class="mt-10 text-xl font-bold">购买前必看</h2>
+    <dl class="mt-2 divide-y divide-gray-200 dark:divide-gray-800">
+      <div class="grid grid-cols-3 gap-4 py-4">
+        <dt class="font-semibold">起步套餐</dt>
+        <dd class="text-muted col-span-2">
+          {startingPrice}
+          （起步档；更多档位以官网为准）
+        </dd>
+      </div>
+      <div class="grid grid-cols-3 gap-4 py-4">
+        <dt class="font-semibold">支付方式</dt>
+        <dd class="text-muted col-span-2">本站未逐家核实结算页支持的支付方式，以官网结算页显示为准。</dd>
+      </div>
+      <div class="grid grid-cols-3 gap-4 py-4">
+        <dt class="font-semibold">退款与试用</dt>
+        <dd class="text-muted col-span-2">
+          退款与试用政策各家不同，本站未逐家核实；下单前请在官网确认退款条款。第一次买建议先选短周期试水。
+        </dd>
+      </div>
+      <div class="grid grid-cols-3 gap-4 py-4">
+        <dt class="font-semibold">适合谁</dt>
+        <dd class="text-muted col-span-2">{fitInfo.fit}</dd>
+      </div>
+      <div class="grid grid-cols-3 gap-4 py-4">
+        <dt class="font-semibold">不太适合谁</dt>
+        <dd class="text-muted col-span-2">{fitInfo.notFit}</dd>
+      </div>
+    </dl>
     <p class="text-muted mt-6 text-sm">
       官网直达：
       <a class="text-primary underline" href={officialUrl} target="_blank" rel="noopener noreferrer">
@@ -62,7 +111,7 @@ const metadata = { title, description };
 
   {
     related.length > 0 && (
-      <Features2 title="相关实测" subtitle="从这里继续看其他机场实测或返回测评索引。" columns={3} items={related} />
+      <Features2 title="同类机场对比" subtitle="从这里继续看同类机场或返回测评索引。" columns={3} items={related} />
     )
   }
 </Layout>

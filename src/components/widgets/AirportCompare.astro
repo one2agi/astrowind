@@ -13,6 +13,8 @@ interface Airport {
   groupLabel: string;
   price: string;
   traffic: string;
+  // 折合月价（数值，单位元/月）：月付原价、季付÷3、年付÷12；对比区默认按它升序
+  monthlyValue: number;
   line: string;
   official: string;
   // 仅年付/季付起步的机场才填：起付周期标签（以详情页起步资费为准）
@@ -26,6 +28,7 @@ const AIRPORTS: Airport[] = [
   {
     name: '尔湾云',
     slug: 'erwan',
+    monthlyValue: 11.9,
     group: 'entry',
     groupLabel: '入门经济型',
     price: '¥11.90/月起',
@@ -36,6 +39,7 @@ const AIRPORTS: Airport[] = [
   {
     name: '飞鸟机场',
     slug: 'flyingbird',
+    monthlyValue: 15,
     group: 'entry',
     groupLabel: '入门经济型',
     price: '¥15/月起',
@@ -46,6 +50,7 @@ const AIRPORTS: Airport[] = [
   {
     name: '龙猫云',
     slug: 'longmao',
+    monthlyValue: 15,
     group: 'entry',
     groupLabel: '入门经济型',
     price: '¥15/月起',
@@ -56,6 +61,7 @@ const AIRPORTS: Airport[] = [
   {
     name: '疾风云',
     slug: 'jifeng',
+    monthlyValue: 15,
     group: 'entry',
     groupLabel: '入门经济型',
     price: '¥15/月起',
@@ -66,6 +72,7 @@ const AIRPORTS: Airport[] = [
   {
     name: 'BoostNet',
     slug: 'boostnet',
+    monthlyValue: 16.67,
     group: 'entry',
     groupLabel: '入门经济型',
     price: '¥200/年起',
@@ -73,16 +80,18 @@ const AIRPORTS: Airport[] = [
     line: '50+ 深港 IEPL 专线，AnyTLS 强抗封锁。本站仅核实 ¥200/年 20G 档，小流量备用。',
     official: 'https://999.boostnet1.com/register?code=N1dIO4FN',
     billing: '仅年付起',
+    monthly: '折合约 ¥16.7/月',
   },
   // 性价比均衡（6 家）
   {
     name: 'MESL',
     slug: 'mesl',
+    monthlyValue: 12.92,
     group: 'balanced',
     groupLabel: '性价比均衡',
     price: '¥155/年起',
     traffic: '50G/月',
-    line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。年付折合约 ¥12.9/月。',
+    line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
     official: 'https://dash.makemesl.com/#/register?code=qNIhSDbI',
     billing: '仅年付起',
     monthly: '折合约 ¥12.9/月',
@@ -90,6 +99,7 @@ const AIRPORTS: Airport[] = [
   {
     name: '扬帆云',
     slug: 'yangfan',
+    monthlyValue: 15.99,
     group: 'balanced',
     groupLabel: '性价比均衡',
     price: '¥15.99/月起',
@@ -100,6 +110,7 @@ const AIRPORTS: Airport[] = [
   {
     name: '大哥云',
     slug: 'dage',
+    monthlyValue: 19.9,
     group: 'balanced',
     groupLabel: '性价比均衡',
     price: '¥19.90/月起',
@@ -110,6 +121,7 @@ const AIRPORTS: Airport[] = [
   {
     name: '肥猫云',
     slug: 'feimao',
+    monthlyValue: 20,
     group: 'balanced',
     groupLabel: '性价比均衡',
     price: '¥20/月起',
@@ -120,6 +132,7 @@ const AIRPORTS: Airport[] = [
   {
     name: '闪狐云',
     slug: 'shanhu',
+    monthlyValue: 20,
     group: 'balanced',
     groupLabel: '性价比均衡',
     price: '¥20/月起',
@@ -130,18 +143,21 @@ const AIRPORTS: Airport[] = [
   {
     name: 'SSRDOG',
     slug: 'ssrdog',
+    monthlyValue: 22.5,
     group: 'balanced',
     groupLabel: '性价比均衡',
     price: '¥67.5/季起',
     traffic: '150G/月',
-    line: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥22.5/月。',
+    line: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。',
     official: 'https://st2.hosbb.com/#/register?code=gbLC6Z1R',
     billing: '仅季付起',
+    monthly: '折合约 ¥22.5/月',
   },
   // 高端专线（3 家）
   {
     name: 'WgetCloud',
     slug: 'wgetcloud',
+    monthlyValue: 99,
     group: 'premium',
     groupLabel: '高端专线',
     price: '¥99/月起',
@@ -152,6 +168,7 @@ const AIRPORTS: Airport[] = [
   {
     name: 'Nexitally（奶昔机场）',
     slug: 'nexitally',
+    monthlyValue: 74.55,
     group: 'premium',
     groupLabel: '高端专线',
     price: '¥74.55/月起',
@@ -162,13 +179,15 @@ const AIRPORTS: Airport[] = [
   {
     name: 'TAG Internet',
     slug: 'tag',
+    monthlyValue: 61.67,
     group: 'premium',
     groupLabel: '高端专线',
     price: '¥185/季起',
     traffic: '250G/月',
-    line: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。季付折合约 ¥61.7/月。',
+    line: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。',
     official: 'https://tagss.pro/#/auth/IU7uKdqf',
     billing: '仅季付起',
+    monthly: '折合约 ¥61.7/月',
   },
 ];
 
@@ -192,6 +211,12 @@ const TOP3: { airport: Airport; pick: string; advantage: string }[] = [
 ];
 
 const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
+
+// 对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12），Tab 筛选只隐藏条目、不改顺序：
+// 尔湾云 11.90 / MESL 155÷12≈12.92 / 飞鸟·龙猫·疾风 15.00 / 扬帆云 15.99 /
+// BoostNet 200÷12≈16.67 / 大哥云 19.90 / 肥猫·闪狐 20.00 / SSRDOG 67.5÷3=22.50 /
+// TAG 185÷3≈61.67 / Nexitally 74.55 / WgetCloud 99.00
+const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyValue);
 ---
 
 <!-- 本月 Top 3 精选直推 ******************* -->
@@ -264,10 +289,15 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
     </div>
   </div>
 
+  <p class="mb-6 text-sm text-muted">
+    流量参考：50G 约等于每天看 1 小时 1080P 视频 + 正常网页和 AI
+    用一个月，具体够用多久看画质和实际用量。对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12）。
+  </p>
+
   <!-- 卡片网格：桌面竖卡；手机横向紧凑列表卡 -->
   <div id="compare-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6">
     {
-      AIRPORTS.map((a) => (
+      AIRPORTS_SORTED.map((a) => (
         <article
           data-group={a.group}
           class="flex gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-col sm:gap-0 sm:p-5"
@@ -286,6 +316,11 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
               {a.billing && (
                 <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
                   {a.billing}
+                </span>
+              )}
+              {a.monthly && (
+                <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200">
+                  {a.monthly}
                 </span>
               )}
             </div>
@@ -332,7 +367,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
       </thead>
       <tbody>
         {
-          AIRPORTS.map((a) => (
+          AIRPORTS_SORTED.map((a) => (
             <tr data-group={a.group} class="border-b border-slate-100 dark:border-slate-800">
               <td class="py-3 pr-4 font-bold whitespace-nowrap">
                 <a href={detailHref(a)} class="hover:text-primary">
@@ -342,6 +377,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
               <td class="py-3 pr-4 whitespace-nowrap text-muted">{a.groupLabel}</td>
               <td class="py-3 pr-4 font-semibold whitespace-nowrap">
                 {a.price}
+                {a.monthly ? `（${a.monthly}）` : ''}
                 {a.billing ? `（${a.billing}）` : ''}
               </td>
               <td class="py-3 pr-4 whitespace-nowrap">{a.traffic}</td>

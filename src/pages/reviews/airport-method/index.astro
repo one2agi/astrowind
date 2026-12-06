@@ -1,0 +1,73 @@
+---
+// 机场核对方法：本站 14 家机场的价格、流量、线路是怎么来的。
+// 口径：官网核对信息，非自建测速——不宣称任何没跑过的测试。
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: '机场核对方法',
+  description: '14 家机场的价格、流量、线路怎么来的：取自榜单原文，官网链接逐个核对；官网核对信息，非自建测速。',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    title="机场核对方法"
+    subtitle="价格、流量、线路怎么来的，先说清楚口径。"
+    actions={[{ variant: 'primary', text: '返回机场测评', href: '/reviews/airport/' }]}
+  />
+
+  <Content
+    tagline="核对口径"
+    title="怎么核对的"
+    subtitle="每一步都写清楚来源与边界，别人才能复核。"
+    items={[
+      {
+        title: '来源：榜单原文',
+        description:
+          '14 家的价格、流量、线路取自 jichang.world 两篇榜单原文（第一梯队、第二梯队），原文逐家列出套餐价、流量与线路类型。',
+        icon: 'tabler:book',
+      },
+      {
+        title: '官网核对：链接与邀请码',
+        description:
+          '每家官网直达链接都逐个打开核对过目标地址与邀请码；个别家在数据中心网络下会触发人机验证，属商家风控，不是链接失效。套餐价与流量以榜单原文为准，变动以官网结算页为准。',
+        icon: 'tabler:link',
+      },
+      {
+        title: '边界：官网核对信息，非自建测速',
+        description:
+          '本站没有跑晚高峰测速、没有测流媒体与 AI 解锁，速度与解锁情况不写成结论；选购时以官网最新信息为准。',
+        icon: 'tabler:alert-triangle',
+      },
+      {
+        title: '价格会变',
+        description: '价格与套餐会变，本站按 2026.12 核对时的信息呈现；下单前请在官网结算页再确认一次。',
+        icon: 'tabler:clock',
+      },
+    ]}
+  />
+
+  <Features2
+    title="相关入口"
+    subtitle="从这里继续找对应的分类、测评或教程。"
+    columns={3}
+    items={[
+      {
+        title: '机场测评',
+        description: '机场类测评索引。',
+        icon: 'tabler:rocket',
+        href: '/reviews/airport/',
+      },
+      { title: '测评中心', description: '返回测评中心总索引。', icon: 'tabler:clipboard-check', href: '/reviews/' },
+      {
+        title: '常见问题',
+        description: '全站高频问题汇总。',
+        icon: 'tabler:help',
+        href: '/faq/',
+      },
+    ]}
+  />
+</Layout>
