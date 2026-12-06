@@ -12,8 +12,8 @@ const TOP3 = getTop3();
 const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 
 // 对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12），Tab 筛选只隐藏条目、不改顺序：
-// 尔湾云 11.90 / MESL 155÷12≈12.92 / 疾风 15.00 / 扬帆云 15.99 /
-// SSRDOG 67.5÷3=22.50 /
+// MESL 155÷12≈12.92 / 扬帆云 19.99 / 尔湾云 24.99 / 疾风 24.99 /
+// SSRDOG 105÷3=35.00 /
 // TAG 185÷3≈61.67 / WgetCloud 99.00
 const AIRPORTS_SORTED = getAirportsSortedByMonthlyValue();
 const GROUP_COUNTS = getGroupCounts();
@@ -38,7 +38,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
           </p>
           {(a.monthly || a.billing) && (
             <p class="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">
-              {[a.monthly, a.billing].filter(Boolean).join(' · ')}
+              {[a.monthly, a.billing ? `⚠️ ${a.billing}` : null].filter(Boolean).join(' · ')}
             </p>
           )}
           <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{advantage}</p>
@@ -84,6 +84,15 @@ const AIRPORT_COUNT = AIRPORTS.length;
         性价比均衡 ({GROUP_COUNTS.balanced})
       </button>
     </div>
+    <button
+      type="button"
+      id="monthly-only-toggle"
+      class="compare-tab"
+      aria-pressed="false"
+      title="只显示支持月付的机场，隐藏仅年付/季付起步的"
+    >
+      仅看支持月付
+    </button>
     <div class="ml-auto hidden gap-2 md:flex" role="group" aria-label="切换视图">
       <button type="button" data-view="grid" class="compare-view view-active"> 卡片网格 </button>
       <button type="button" data-view="table" class="compare-view"> 紧凑榜单 </button>
@@ -101,6 +110,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
       AIRPORTS_SORTED.map((a) => (
         <article
           data-group={a.group}
+          data-monthly={a.billing ? 'false' : 'true'}
           class="flex gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-col sm:gap-0 sm:p-5"
         >
           <div class="min-w-0 flex-1">
@@ -116,7 +126,7 @@ const AIRPORT_COUNT = AIRPORTS.length;
               </span>
               {a.billing && (
                 <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
-                  {a.billing}
+                  ⚠️ {a.billing}
                 </span>
               )}
               {a.monthly && (
@@ -169,7 +179,11 @@ const AIRPORT_COUNT = AIRPORTS.length;
       <tbody>
         {
           AIRPORTS_SORTED.map((a) => (
-            <tr data-group={a.group} class="border-b border-slate-100 dark:border-slate-800">
+            <tr
+              data-group={a.group}
+              data-monthly={a.billing ? 'false' : 'true'}
+              class="border-b border-slate-100 dark:border-slate-800"
+            >
               <td class="py-3 pr-4 font-bold whitespace-nowrap">
                 <a href={detailHref(a)} class="hover:text-primary">
                   {a.name}
@@ -179,7 +193,11 @@ const AIRPORT_COUNT = AIRPORTS.length;
               <td class="py-3 pr-4 font-semibold whitespace-nowrap">
                 {a.price}
                 {a.monthly ? `（${a.monthly}）` : ''}
-                {a.billing ? `（${a.billing}）` : ''}
+                {a.billing && (
+                  <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+                    ⚠️ {a.billing}
+                  </span>
+                )}
               </td>
               <td class="py-3 pr-4 whitespace-nowrap">{a.traffic}</td>
               <td class="py-3 pr-4 text-muted">{a.line}</td>
@@ -244,17 +262,31 @@ const AIRPORT_COUNT = AIRPORTS.length;
     const tabs = Array.prototype.slice.call(root.querySelectorAll('[data-tab]'));
     const views = Array.prototype.slice.call(root.querySelectorAll('[data-view]'));
     const items = Array.prototype.slice.call(root.querySelectorAll('[data-group]'));
+    const monthlyToggle = document.getElementById('monthly-only-toggle');
+    let currentTab = 'all';
+    let monthlyOnly = false;
     let currentView = 'grid';
 
-    function applyTab(group: string) {
+    function applyFilters() {
       tabs.forEach(function (b) {
-        const active = b.getAttribute('data-tab') === group;
+        const active = b.getAttribute('data-tab') === currentTab;
         b.classList.toggle('tab-active', active);
         b.setAttribute('aria-selected', active ? 'true' : 'false');
       });
       items.forEach(function (el) {
-        el.classList.toggle('hidden', group !== 'all' && el.getAttribute('data-group') !== group);
+        const tabHidden = currentTab !== 'all' && el.getAttribute('data-group') !== currentTab;
+        const monthlyHidden = monthlyOnly && el.getAttribute('data-monthly') === 'false';
+        el.classList.toggle('hidden', tabHidden || monthlyHidden);
       });
+      if (monthlyToggle) {
+        monthlyToggle.classList.toggle('tab-active', monthlyOnly);
+        monthlyToggle.setAttribute('aria-pressed', monthlyOnly ? 'true' : 'false');
+      }
+    }
+
+    function applyTab(group: string) {
+      currentTab = group;
+      applyFilters();
     }
 
     function isDesktop() {
@@ -283,6 +315,12 @@ const AIRPORT_COUNT = AIRPORTS.length;
         applyTab(b.getAttribute('data-tab') || 'all');
       });
     });
+    if (monthlyToggle) {
+      monthlyToggle.addEventListener('click', function () {
+        monthlyOnly = !monthlyOnly;
+        applyFilters();
+      });
+    }
     views.forEach(function (b) {
       b.addEventListener('click', function () {
         applyView(b.getAttribute('data-view') || 'grid');

@@ -41,11 +41,11 @@ test('sorted by monthlyValue ascending, slugs and values match the live order', 
   const sorted = getAirportsSortedByMonthlyValue();
   assert.deepEqual(
     sorted.map((a) => a.slug),
-    ['erwan', 'mesl', 'jifeng', 'yangfan', 'ssrdog', 'tag', 'wgetcloud']
+    ['mesl', 'yangfan', 'erwan', 'jifeng', 'ssrdog', 'tag', 'wgetcloud']
   );
   assert.deepEqual(
     sorted.map((a) => a.monthlyValue),
-    [11.9, 12.92, 15, 15.99, 22.5, 61.67, 99]
+    [12.92, 19.99, 24.99, 24.99, 35, 61.67, 99]
   );
 });
 
@@ -53,7 +53,9 @@ test('every airport has an https invite link', () => {
   for (const a of AIRPORTS) {
     assert.ok(a.officialUrl.startsWith('https://'), `${a.slug} officialUrl must be https`);
   }
-  assert.equal(getAirportBySlug('erwan')?.officialUrl, 'https://ewanwtt.net/auth/register?code=fq9y1j');
+  // 邀请码以 Notion 平台信息库为准（2026-12-06 核对）：只换域名，code 不变。
+  assert.equal(getAirportBySlug('erwan')?.officialUrl, 'https://erwan6.net/auth/register?code=fq9y1j');
+  assert.equal(getAirportBySlug('jifeng')?.officialUrl, 'https://jif637.net?code=uL6I');
   assert.equal(getAirportBySlug('wgetcloud')?.officialUrl, 'https://invite.wgetcloud.ltd/auth/register?code=3JoxCs');
 });
 
@@ -75,11 +77,11 @@ test('facts include 起步资费 for every airport; 场景分组 matches groupLa
 
 test('price and traffic copy matches the live site', () => {
   const want: Record<string, [string, string]> = {
-    erwan: ['¥11.90/月起', '50G'],
+    erwan: ['¥24.99/月起', '100GB'],
     mesl: ['¥155/年起', '50G/月'],
-    jifeng: ['¥15/月起', '100G'],
-    yangfan: ['¥15.99/月起', '100G'],
-    ssrdog: ['¥67.5/季起', '150G/月'],
+    jifeng: ['¥24.99/月起', '100GB'],
+    yangfan: ['¥19.99/月起', '100GB'],
+    ssrdog: ['¥105/季起', '150GB/月'],
     tag: ['¥185/季起', '250G/月'],
     wgetcloud: ['¥99/月起', '230G'],
   };
@@ -95,7 +97,7 @@ test('billing and monthly labels match the live site', () => {
   );
   assert.deepEqual(
     [getAirportBySlug('ssrdog')?.billing, getAirportBySlug('ssrdog')?.monthly],
-    ['仅季付起', '折合约 ¥22.5/月']
+    ['仅季付起', '折合约 ¥35/月']
   );
   assert.deepEqual(
     [getAirportBySlug('tag')?.billing, getAirportBySlug('tag')?.monthly],
@@ -139,7 +141,7 @@ test('related blurbs match the current copy', () => {
   const tagMesl = getRelatedAirports(getAirportBySlug('tag')!).find((r) => r.airport.slug === 'mesl');
   assert.equal(tagMesl?.blurb, '高端专线：¥155/年 50G/月，10Gbps。');
   const yangfanErwan = getRelatedAirports(getAirportBySlug('yangfan')!).find((r) => r.airport.slug === 'erwan');
-  assert.equal(yangfanErwan?.blurb, '性价比均衡：¥11.90/月 50G，IPLC + 隧道中转。');
+  assert.equal(yangfanErwan?.blurb, '性价比均衡：¥24.99/月 100GB，IPLC + 隧道中转。');
 });
 
 test('top3 is erwan, yangfan, mesl in order with the live pick labels', () => {
@@ -150,11 +152,11 @@ test('top3 is erwan, yangfan, mesl in order with the live pick labels', () => {
   );
   assert.deepEqual(
     top3.map((t) => t.pick),
-    ['低价入门首选', '均衡主力', '年付大带宽']
+    ['原生住宅 IP 首选', '均衡主力', '年付大带宽']
   );
   assert.deepEqual(
     top3.map((t) => t.advantage),
-    ['原生住宅 IP，超低门槛月付。', '4K/8K 极清播放，高码率极清优化。', '10Gbps 超大带宽，170+ 原生及家宽 IP。']
+    ['原生住宅 IP，支持月付试水。', '4K/8K 极清播放，高码率极清优化。', '10Gbps 超大带宽，170+ 原生及家宽 IP。']
   );
 });
 
@@ -181,27 +183,27 @@ test('search entries derive titles, descriptions, hrefs and keywords', () => {
     },
     ssrdog: {
       title: 'SSRDOG 机场测评',
-      description: '¥67.5/季 150G/月，深港 IEPL',
+      description: '¥105/季 150GB/月，深港 IEPL',
       href: '/reviews/airport/ssrdog/',
-      keywords: 'SSRDOG 67.5 150G IEPL AnyTLS',
+      keywords: 'SSRDOG 105 150GB IEPL AnyTLS',
     },
     erwan: {
       title: '尔湾云机场测评',
-      description: '¥11.90/月 50G，IPLC + 隧道中转',
+      description: '¥24.99/月 100GB，IPLC + 隧道中转',
       href: '/reviews/airport/erwan/',
-      keywords: '尔湾 11.9 50G IPLC',
+      keywords: '尔湾 24.99 100GB IPLC',
     },
     yangfan: {
       title: '扬帆云机场测评',
-      description: '¥15.99/月 100G，4K/8K 极清',
+      description: '¥19.99/月 100GB，4K/8K 极清',
       href: '/reviews/airport/yangfan/',
-      keywords: '扬帆 15.99 100G IPLC',
+      keywords: '扬帆 19.99 100GB IPLC',
     },
     jifeng: {
       title: '疾风云机场测评',
-      description: '¥15/月 100G，全节点 1.0x 透明倍率',
+      description: '¥24.99/月 100GB，全节点 1.0x 透明倍率',
       href: '/reviews/airport/jifeng/',
-      keywords: '疾风 15 100G IPLC',
+      keywords: '疾风 24.99 100GB IPLC',
     },
   };
   for (const slug of AIRPORT_SEARCH_ORDER) {
@@ -212,11 +214,11 @@ test('search entries derive titles, descriptions, hrefs and keywords', () => {
 
 test('index card descriptions derive from line plus suffix', () => {
   const want: Record<string, string> = {
-    erwan: 'IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
+    erwan: 'IPLC 专线 + 隧道中转，原生住宅 IP，支持月付。',
     mesl: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。年付折合约 ¥12.9/月。',
     jifeng: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
     yangfan: '公网中转 + IPLC 专线，4K/8K 极清播放。',
-    ssrdog: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥22.5/月。',
+    ssrdog: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。季付折合约 ¥35/月。',
     tag: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。季付折合约 ¥61.7/月。',
     wgetcloud: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
   };
@@ -228,4 +230,74 @@ test('index card descriptions derive from line plus suffix', () => {
 test('getAirportBySlug returns undefined for unknown slugs', () => {
   assert.equal(getAirportBySlug('nexitally'), undefined);
   assert.equal(getAirportBySlug(''), undefined);
+});
+
+test('every airport has a full plan ladder with name, price and traffic', () => {
+  const tiers: Record<string, number> = {
+    erwan: 6,
+    mesl: 10,
+    jifeng: 5,
+    yangfan: 5,
+    ssrdog: 2,
+    tag: 6,
+    wgetcloud: 3,
+  };
+  for (const a of AIRPORTS) {
+    assert.equal(a.plans.length, tiers[a.slug], `${a.slug} must have ${tiers[a.slug]} plan tiers`);
+    for (const p of a.plans) {
+      assert.ok(p.name.length > 0, `${a.slug} plan must have a name`);
+      assert.ok(p.price.length > 0, `${a.slug} plan ${p.name} must have a price`);
+      assert.ok(p.traffic.length > 0, `${a.slug} plan ${p.name} must have traffic`);
+    }
+    // 起步价（offer）必须在套餐阶梯或起步资费事实里找得到出处。
+    const startFact = a.facts.find((f) => f.label === '起步资费')?.value ?? '';
+    const inPlans = a.plans.some(
+      (p) => p.price.startsWith(`¥${a.offer.price}`) || (p.note ?? '').includes(`¥${a.offer.price}`)
+    );
+    assert.ok(
+      inPlans || startFact.startsWith(`¥${a.offer.price}`),
+      `${a.slug} offer price ¥${a.offer.price} must appear in plans or the 起步资费 fact`
+    );
+  }
+});
+
+test('every airport has per-airport detail with a unique dissuasion line', () => {
+  const warns = new Set<string>();
+  for (const a of AIRPORTS) {
+    const d = a.detail;
+    for (const key of ['payment', 'refund', 'unlock', 'protocols', 'nodes', 'fit', 'notFit', 'warn'] as const) {
+      assert.ok(d[key].length > 0, `${a.slug} detail.${key} must be non-empty`);
+    }
+    assert.ok(!warns.has(d.warn), `${a.slug} warn must be unique`);
+    warns.add(d.warn);
+    // 适合谁不许按分组复制：同组机场的 fit 必须不同。
+    const sameGroup = AIRPORTS.filter((o) => o.group === a.group && o.slug !== a.slug);
+    for (const o of sameGroup) {
+      assert.notEqual(d.fit, o.detail.fit, `${a.slug} fit must differ from ${o.slug}`);
+    }
+  }
+  // 数据来源：3 家官网登录核实，4 家第三方资料整理。
+  assert.deepEqual(
+    AIRPORTS.filter((a) => a.detail.source === 'official').map((a) => a.slug),
+    ['mesl', 'erwan', 'jifeng']
+  );
+  assert.deepEqual(
+    AIRPORTS.filter((a) => a.detail.source === 'third-party').map((a) => a.slug),
+    ['yangfan', 'ssrdog', 'tag', 'wgetcloud']
+  );
+});
+
+test('offer price and period match the real starting price', () => {
+  const want: Record<string, { price: number; period: '月' | '季' | '年' }> = {
+    erwan: { price: 24.99, period: '月' },
+    mesl: { price: 155, period: '年' },
+    jifeng: { price: 24.99, period: '月' },
+    yangfan: { price: 19.99, period: '月' },
+    ssrdog: { price: 105, period: '季' },
+    tag: { price: 185, period: '季' },
+    wgetcloud: { price: 99, period: '月' },
+  };
+  for (const a of AIRPORTS) {
+    assert.deepEqual(a.offer, want[a.slug], `${a.slug} offer must be the real starting price`);
+  }
 });

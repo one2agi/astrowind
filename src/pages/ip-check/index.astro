@@ -2,18 +2,15 @@
 // IP 工具箱：对标 vpsknow /ip-check 的 7 类工具 + 检测前硬规则。
 // 本页自带两项实测：当前出口 IP（调公开免费的 api.ipify.org，无需 key，
 // 只返回你当前出口 IP，不存数据）与 WebRTC 本地 IP（尽力而为，浏览器屏蔽则显示未检出）。
-// 后台接口连通性测 PUBLIC_API_BASE_URL；是占位值时直接说明未配置，不伪装成功。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Note from '~/components/widgets/Note.astro';
-import { API_BASE_URL } from '~/utils/env';
 
 const metadata = {
   title: 'IP 工具箱',
   description: 'IP 查询、欺诈检测、BGP 分析、DNS 泄露测试：先看当前出口，再按需查风险、路由与泄露。',
 };
-const isPlaceholderApi = API_BASE_URL.includes('example.com');
 ---
 
 <Layout metadata={metadata}>
@@ -30,43 +27,14 @@ const isPlaceholderApi = API_BASE_URL.includes('example.com');
   />
 
   <section class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-    <div class="grid md:grid-cols-2 gap-4">
-      <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
-        <h2 class="font-bold text-lg">👀 我现在出口是谁</h2>
-        <p class="text-sm text-muted mt-1">当前出口公网 IP（调 api.ipify.org 查询，只显示、不保存）：</p>
-        <p id="myIp" class="font-mono text-xl mt-3">查询中……</p>
-        <p class="text-sm text-muted mt-2">
-          WebRTC 本地 IP：<span id="webrtcIp" class="font-mono">检测中……</span>
-        </p>
-        <p class="text-sm text-muted mt-2">建议在开启 / 关闭代理两种状态下各查一次，对比看差异。</p>
-      </div>
-      <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
-        <h2 class="font-bold text-lg">🔌 后台接口连通性</h2>
-        <p class="text-sm text-muted mt-1">
-          后台接口基地址（环境变量 <code>PUBLIC_API_BASE_URL</code>）：
-        </p>
-        <p class="font-mono text-sm mt-3 break-all">{API_BASE_URL}</p>
-        {
-          isPlaceholderApi ? (
-            <p class="text-sm mt-3 text-amber-600 dark:text-amber-400">
-              未配置真实接口地址（当前为占位值），连通性检测不跑。填真实地址后重建即可。
-            </p>
-          ) : (
-            <>
-              <button
-                id="apiTestBtn"
-                type="button"
-                class="mt-3 rounded-lg bg-primary px-4 py-2 text-white font-semibold hover:opacity-90"
-              >
-                测试接口连通性
-              </button>
-              <p id="apiTestResult" class="text-sm mt-2 text-muted">
-                点按钮后用 5 秒超时测一次，只报通 / 不通，不发任何业务数据。
-              </p>
-            </>
-          )
-        }
-      </div>
+    <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
+      <h2 class="font-bold text-lg">👀 我现在出口是谁</h2>
+      <p class="text-sm text-muted mt-1">当前出口公网 IP（调 api.ipify.org 查询，只显示、不保存）：</p>
+      <p id="myIp" class="font-mono text-xl mt-3">查询中……</p>
+      <p class="text-sm text-muted mt-2">
+        WebRTC 本地 IP：<span id="webrtcIp" class="font-mono">检测中……</span>
+      </p>
+      <p class="text-sm text-muted mt-2">建议在开启 / 关闭代理两种状态下各查一次，对比看差异。</p>
     </div>
   </section>
 
@@ -121,7 +89,8 @@ const isPlaceholderApi = API_BASE_URL.includes('example.com');
     ]}
   />
 
-  <script define:vars={{ apiBase: API_BASE_URL, isPlaceholder: isPlaceholderApi }}>
+  <script is:inline>
+    // 纯 DOM 脚本，不用 TS/npm 能力，is:inline 与之前 define:vars 时的内联处理一致。
     fetch('https://api.ipify.org?format=json')
       .then((r) => r.json())
       .then((d) => {
@@ -156,25 +125,6 @@ const isPlaceholderApi = API_BASE_URL.includes('example.com');
       }, 5000);
     } catch {
       document.getElementById('webrtcIp').textContent = '当前浏览器不支持 WebRTC 检测';
-    }
-    if (!isPlaceholder) {
-      const btn = document.getElementById('apiTestBtn');
-      const out = document.getElementById('apiTestResult');
-      if (btn && out) {
-        btn.addEventListener('click', async () => {
-          out.textContent = '检测中（5 秒超时）……';
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 5000);
-          try {
-            await fetch(apiBase, { mode: 'no-cors', signal: ctrl.signal });
-            out.textContent = '接口地址可达（no-cors 模式下只确认网络可达，不校验业务返回）。';
-          } catch {
-            out.textContent = '接口地址不可达：检查地址、网络与接口服务是否在运行。';
-          } finally {
-            clearTimeout(t);
-          }
-        });
-      }
     }
   </script>
 </Layout>

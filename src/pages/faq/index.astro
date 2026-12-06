@@ -2,28 +2,48 @@
 // 常见问题：答案按 vpsknow FAQ 现场原文的口径改写，链接指向本站对应页面。
 // 不编造本站没有的实测结论；涉及榜单的都指向对应分类页。
 // 问答文案唯一来源是 src/data/faq.ts（llms-full.txt 共用）；
-// schema 开启后 FAQs 组件按 items 原样发 FAQPage JSON-LD。
+// FAQPage 只发一份（Google 每页只认 1 个 FAQPage）：7 问全量合并后经 StructuredData 发，
+// 两个 FAQs 实例不再各发一份。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import { FAQ_GROUPS } from '~/data/faq';
 
 const metadata = {
   title: '常见问题',
   description: '整理机场选购、代理客户端、IP 检测与账号网络里的高频问题，优先给出能直接执行的判断路径。',
 };
+
+// 与 FAQs 组件内同款的纯文本化逻辑。
+const stripHtml = (html = '') =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_GROUPS.flatMap((group) =>
+    group.items
+      .filter(({ title, description }) => title && description)
+      .map(({ title, description }) => ({
+        '@type': 'Question',
+        name: stripHtml(title),
+        acceptedAnswer: { '@type': 'Answer', text: stripHtml(description) },
+      }))
+  ),
+};
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={faqSchema} />
   <Hero
     tagline="常见问题中心"
     title="常见问题 FAQ"
     subtitle="整理机场选购、代理客户端、IP 检测与账号网络里的高频问题，优先给出能直接执行的判断路径。"
   />
 
-  {
-    FAQ_GROUPS.map((group) => (
-      <FAQs id={group.id} tagline={group.tagline} title={group.title} items={group.items} schema />
-    ))
-  }
+  {FAQ_GROUPS.map((group) => <FAQs id={group.id} tagline={group.tagline} title={group.title} items={group.items} />)}
 </Layout>

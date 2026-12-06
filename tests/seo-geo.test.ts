@@ -89,10 +89,10 @@ test('llms-full.txt exists and adds per-airport facts and the full FAQ', () => {
       assert.ok(txt.includes(f.value), `llms-full.txt must include ${a.name} fact ${f.value}`);
     }
   }
-  // FAQ 页有两个 FAQs 实例，各发一份 FAQPage（每组一份）；问题总数 7 个。
+  // FAQ 页只发一份 FAQPage（7 问全量合并）；问题总数 7 个。
   const faqHtml = readDist('faq/index.html');
   const faqPages = ldJson(faqHtml).filter((s) => s['@type'] === 'FAQPage');
-  assert.ok(faqPages.length > 0, 'FAQ page must emit FAQPage JSON-LD');
+  assert.equal(faqPages.length, 1, 'FAQ page must emit exactly one FAQPage block');
   const questions = faqPages.flatMap((f) => (f.mainEntity as { name: string }[]).map((e) => e.name));
   assert.equal(questions.length, 7, 'FAQPage blocks must hold 7 questions in total');
   for (const q of questions) {
@@ -101,14 +101,14 @@ test('llms-full.txt exists and adds per-airport facts and the full FAQ', () => {
   assert.ok(!txt.includes('code='), 'llms-full.txt must not leak invite codes');
 });
 
-test('FAQ page emits FAQPage JSON-LD matching the visible Q&A', () => {
+test('FAQ page emits exactly one FAQPage JSON-LD matching the visible Q&A', () => {
   const html = readDist('faq/index.html');
   const schemas = ldJson(html);
-  // FAQ 页有两个 FAQs 实例，各发一份 FAQPage（每组一份）；问题总数 7 个。
+  // FAQPage 只发一份（Google 每页只认 1 个）；7 问全量合并。
   const faqPages = schemas.filter((s) => s['@type'] === 'FAQPage');
-  assert.ok(faqPages.length > 0, 'FAQ page must emit FAQPage JSON-LD');
+  assert.equal(faqPages.length, 1, 'FAQ page must emit exactly one FAQPage block');
   const entities = faqPages.flatMap((f) => f.mainEntity as { name: string; acceptedAnswer: { text: string } }[]);
-  assert.equal(entities.length, 7, 'FAQPage blocks must have 7 questions in total');
+  assert.equal(entities.length, 7, 'FAQPage must have 7 questions in total');
   const visible = stripTags(html);
   for (const e of entities) {
     assert.ok(visible.includes(e.name), `FAQ question ${e.name} must be visible on the page`);
@@ -131,6 +131,15 @@ test('every detail page emits a Review JSON-LD with the visible description and 
       airport.name,
       `${slug} itemReviewed must be ${airport.name}`
     );
+    assert.equal(
+      (review.itemReviewed as { '@type': string })['@type'],
+      'Product',
+      `${slug} itemReviewed must be a Product, not a Service`
+    );
+    const offers = (review.itemReviewed as { offers: { priceCurrency: string; price: number } }).offers;
+    assert.equal(offers.priceCurrency, 'CNY', `${slug} offer currency must be CNY`);
+    assert.equal(offers.price, airport.offer.price, `${slug} offer price must be the real starting price`);
+    assert.equal(review.datePublished, '2026-12-06', `${slug} review datePublished must be the revision date`);
     assert.equal((review.author as { name: string }).name, 'jichang.world', `${slug} review author must be the site`);
     assert.equal(review.url, `${base}/reviews/airport/${slug}/`, `${slug} review url must be the canonical detail URL`);
     assert.ok(!('reviewRating' in review), `${slug} must not invent a reviewRating`);

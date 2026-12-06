@@ -1,10 +1,12 @@
 ---
 // 真实机场测评详情页：标题、价格流量、线路、亮点、解锁能力、官网直达链接
-// 均按 jichang.world 原文填写。
+// 均按 jichang.world 原文填写。套餐阶梯与“购买前必看”逐项数据取自唯一数据源
+// src/data/airports.ts（plans + detail）；适合/不适合/劝退线每家单独写，不按分组复制。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
+import type { AirportDetail, PlanTier } from '~/data/airports';
 
 interface LinkItem {
   title: string;
@@ -27,31 +29,29 @@ interface Props {
   related?: LinkItem[];
   /** 页面级 JSON-LD（如详情页的 Review），由调用方按可见内容组装。 */
   schema?: Record<string, unknown>;
+  /** 完整套餐阶梯（详情页表格） */
+  plans?: PlanTier[];
+  /** 套餐表下的补充说明 */
+  plansNote?: string;
+  /** 购买前必看逐项数据（含每家单独的适合/不适合/劝退线与数据来源） */
+  detail?: AirportDetail;
 }
 
-const { title, description, facts, officialUrl, officialLabel = '官网直达', related = [], schema } = Astro.props;
+const {
+  title,
+  description,
+  facts,
+  officialUrl,
+  officialLabel = '官网直达',
+  related = [],
+  schema,
+  plans = [],
+  plansNote,
+  detail,
+} = Astro.props;
 const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
-const groupLabel = title.includes('·') ? title.split('·')[0].trim() : '';
 const startingPrice = facts.find((f) => f.label === '起步资费')?.value ?? '';
-// 适合/不适合人群只按场景分组 + 已知价格流量写大白话，不夸大、不编数据。
-const FIT: Record<string, { fit: string; notFit: string }> = {
-  性价比均衡: {
-    fit: '日常主力使用，看视频、办公、用 AI 都兼顾的用户。',
-    notFit: '追求极致速度、冷门地区节点，或预算充足想上专线的人，先对照高端专线档。',
-  },
-  高端专线: {
-    fit: '对速度和稳定性要求高、预算充足、把机场当主力生产力工具的用户。',
-    notFit: '只想花十几块先试水的人，先从支持月付的入门档开始。',
-  },
-  顶级: {
-    fit: '对速度、稳定性和节点覆盖要求最高、预算充足、把机场当主力生产力工具的用户。',
-    notFit: '预算有限或第一次买的人，先从支持月付的均衡档开始。',
-  },
-};
-const fitInfo = FIT[groupLabel] ?? {
-  fit: '按自己的预算和用途对照上面价格流量挑。',
-  notFit: '第一次买先选短周期试水，稳了再考虑长期套餐。',
-};
+const hasPlanNote = plans.some((p) => p.note);
 const metadata = { title, description };
 ---
 
@@ -77,34 +77,97 @@ const metadata = { title, description };
         ))
       }
     </dl>
+
+    {
+      plans.length > 0 && (
+        <>
+          <h2 class="mt-10 text-xl font-bold">套餐阶梯</h2>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full border-collapse text-left text-[15px]">
+              <thead>
+                <tr class="border-b border-slate-200 text-sm text-muted dark:border-slate-700">
+                  <th class="py-3 pr-4 font-semibold">套餐</th>
+                  <th class="py-3 pr-4 font-semibold">价格</th>
+                  <th class="py-3 pr-4 font-semibold">流量</th>
+                  <th class="py-3 pr-4 font-semibold">设备</th>
+                  <th class="py-3 pr-4 font-semibold">速率</th>
+                  {hasPlanNote && <th class="py-3 font-semibold">备注</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {plans.map((p) => (
+                  <tr class="border-b border-slate-100 dark:border-slate-800">
+                    <td class="py-3 pr-4 font-semibold whitespace-nowrap">{p.name}</td>
+                    <td class="py-3 pr-4 font-semibold whitespace-nowrap">{p.price}</td>
+                    <td class="py-3 pr-4 whitespace-nowrap">{p.traffic}</td>
+                    <td class="py-3 pr-4 whitespace-nowrap">{p.devices ?? '—'}</td>
+                    <td class="py-3 pr-4 whitespace-nowrap">{p.speed ?? '—'}</td>
+                    {hasPlanNote && <td class="py-3 text-muted">{p.note ?? '—'}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {plansNote && <p class="text-muted mt-3 text-sm">{plansNote}</p>}
+        </>
+      )
+    }
+
     <h2 class="mt-10 text-xl font-bold">购买前必看</h2>
     <dl class="mt-2 divide-y divide-gray-200 dark:divide-gray-800">
       <div class="grid grid-cols-3 gap-4 py-4">
         <dt class="font-semibold">起步套餐</dt>
         <dd class="text-muted col-span-2">
           {startingPrice}
-          （起步档；更多档位以官网为准）
+          （起步档；更多档位见上面套餐阶梯，价格以官网为准）
         </dd>
       </div>
-      <div class="grid grid-cols-3 gap-4 py-4">
-        <dt class="font-semibold">支付方式</dt>
-        <dd class="text-muted col-span-2">本站未逐家核实结算页支持的支付方式，以官网结算页显示为准。</dd>
-      </div>
-      <div class="grid grid-cols-3 gap-4 py-4">
-        <dt class="font-semibold">退款与试用</dt>
-        <dd class="text-muted col-span-2">
-          退款与试用政策各家不同，本站未逐家核实；下单前请在官网确认退款条款。第一次买建议先选短周期试水。
-        </dd>
-      </div>
-      <div class="grid grid-cols-3 gap-4 py-4">
-        <dt class="font-semibold">适合谁</dt>
-        <dd class="text-muted col-span-2">{fitInfo.fit}</dd>
-      </div>
-      <div class="grid grid-cols-3 gap-4 py-4">
-        <dt class="font-semibold">不太适合谁</dt>
-        <dd class="text-muted col-span-2">{fitInfo.notFit}</dd>
-      </div>
+      {
+        detail && (
+          <>
+            <div class="grid grid-cols-3 gap-4 py-4">
+              <dt class="font-semibold">支付方式</dt>
+              <dd class="text-muted col-span-2">{detail.payment}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4">
+              <dt class="font-semibold">退款与试用</dt>
+              <dd class="text-muted col-span-2">{detail.refund}第一次买建议先选短周期试水。</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4">
+              <dt class="font-semibold">解锁清单</dt>
+              <dd class="text-muted col-span-2">{detail.unlock}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4">
+              <dt class="font-semibold">协议与客户端</dt>
+              <dd class="text-muted col-span-2">{detail.protocols}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4">
+              <dt class="font-semibold">节点</dt>
+              <dd class="text-muted col-span-2">{detail.nodes}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4">
+              <dt class="font-semibold">适合谁</dt>
+              <dd class="text-muted col-span-2">{detail.fit}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4">
+              <dt class="font-semibold">不太适合谁</dt>
+              <dd class="text-muted col-span-2">{detail.notFit}</dd>
+            </div>
+            <div class="grid grid-cols-3 gap-4 py-4">
+              <dt class="font-semibold">劝退线</dt>
+              <dd class="col-span-2 font-semibold text-amber-700 dark:text-amber-400">{detail.warn}</dd>
+            </div>
+          </>
+        )
+      }
     </dl>
+    <p class="text-muted mt-6 text-sm">
+      {
+        detail?.source === 'third-party'
+          ? '数据来源：第三方资料整理，未经官网逐家核实；价格与条款以官网结算页为准。'
+          : '数据来源：2026.12 官网登录核实；价格与条款以官网结算页为准。'
+      }
+    </p>
     <p class="text-muted mt-6 text-sm">
       官网直达：
       <a class="text-primary underline" href={officialUrl} target="_blank" rel="noopener noreferrer">
