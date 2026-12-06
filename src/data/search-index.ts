@@ -29,9 +29,9 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场测评',
-    description: '全部 8 个机场价格与线路核对，按使用场景分组',
+    description: '全部 7 个机场价格与线路核对，按使用场景分组',
     href: '/reviews/airport/',
-    keywords: '机场测评 WgetCloud Nexitally MESL TAG SSRDOG',
+    keywords: '机场测评 WgetCloud MESL TAG SSRDOG',
   },
   {
     title: '住宅代理测试方法',
@@ -41,7 +41,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场核对方法',
-    description: '8 家机场价格与线路的核对口径：官网核对信息，非自建测速',
+    description: '7 家机场价格与线路的核对口径：官网核对信息，非自建测速',
     href: '/reviews/airport-method/',
     keywords: '核对方法 官网核对 非自测 机场',
   },
@@ -124,12 +124,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     description: '¥99/月 230G，华为云 BGP + IEPL 专线',
     href: '/reviews/airport/wgetcloud/',
     keywords: 'WgetCloud 99 230G BGP IEPL Netflix',
-  },
-  {
-    title: 'Nexitally 机场测评',
-    description: '¥74.55/月 200G，2000Mbps',
-    href: '/reviews/airport/nexitally/',
-    keywords: 'Nexitally 奶昔 74.55 200G IEPL',
   },
   {
     title: 'MESL 机场测评',

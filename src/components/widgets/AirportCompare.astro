@@ -1,5 +1,5 @@
 ---
-// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部 8 家
+// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部 7 家
 // 场景 Tab + 轻量筛选对比区。数据（价格/流量/线路/带邀请码官网链接）
 // 全部取自各机场详情页（src/pages/reviews/airport/*/index.astro）的
 // 起步资费与 officialUrl，未改动；详情页本身不动。
@@ -9,7 +9,7 @@ import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 interface Airport {
   name: string;
   slug: string;
-  group: 'entry' | 'balanced' | 'premium';
+  group: 'top' | 'balanced' | 'premium';
   groupLabel: string;
   price: string;
   traffic: string;
@@ -24,13 +24,13 @@ interface Airport {
 }
 
 const AIRPORTS: Airport[] = [
-  // 入门经济型（2 家）
+  // 性价比均衡（3 家）
   {
     name: '尔湾云',
     slug: 'erwan',
     monthlyValue: 11.9,
-    group: 'entry',
-    groupLabel: '入门经济型',
+    group: 'balanced',
+    groupLabel: '性价比均衡',
     price: '¥11.90/月起',
     traffic: '50G',
     line: 'IPLC 专线 + 隧道中转，原生住宅 IP，超低门槛月付。',
@@ -40,26 +40,12 @@ const AIRPORTS: Airport[] = [
     name: '疾风云',
     slug: 'jifeng',
     monthlyValue: 15,
-    group: 'entry',
-    groupLabel: '入门经济型',
+    group: 'balanced',
+    groupLabel: '性价比均衡',
     price: '¥15/月起',
     traffic: '100G',
     line: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
     official: 'https://j134.net/?code=uL6I',
-  },
-  // 性价比均衡（3 家）
-  {
-    name: 'MESL',
-    slug: 'mesl',
-    monthlyValue: 12.92,
-    group: 'balanced',
-    groupLabel: '性价比均衡',
-    price: '¥155/年起',
-    traffic: '50G/月',
-    line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
-    official: 'https://dash.makemesl.com/#/register?code=qNIhSDbI',
-    billing: '仅年付起',
-    monthly: '折合约 ¥12.9/月',
   },
   {
     name: '扬帆云',
@@ -72,12 +58,26 @@ const AIRPORTS: Airport[] = [
     line: '公网中转 + IPLC 专线，4K/8K 极清播放。',
     official: 'https://yftg1.com/register?code=7yRKVWba',
   },
+  // 高端专线（2 家）
+  {
+    name: 'MESL',
+    slug: 'mesl',
+    monthlyValue: 12.92,
+    group: 'premium',
+    groupLabel: '高端专线',
+    price: '¥155/年起',
+    traffic: '50G/月',
+    line: 'BGP + IPLC / IEPL 专线，10Gbps 超大带宽，170+ 原生及家宽 IP。',
+    official: 'https://dash.makemesl.com/#/register?code=qNIhSDbI',
+    billing: '仅年付起',
+    monthly: '折合约 ¥12.9/月',
+  },
   {
     name: 'SSRDOG',
     slug: 'ssrdog',
     monthlyValue: 22.5,
-    group: 'balanced',
-    groupLabel: '性价比均衡',
+    group: 'premium',
+    groupLabel: '高端专线',
     price: '¥67.5/季起',
     traffic: '150G/月',
     line: '深港 IEPL 专线，500Mbps，AnyTLS，阅后即焚订阅保护。',
@@ -85,41 +85,30 @@ const AIRPORTS: Airport[] = [
     billing: '仅季付起',
     monthly: '折合约 ¥22.5/月',
   },
-  // 高端专线（3 家）
-  {
-    name: 'WgetCloud',
-    slug: 'wgetcloud',
-    monthlyValue: 99,
-    group: 'premium',
-    groupLabel: '高端专线',
-    price: '¥99/月起',
-    traffic: '230G',
-    line: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
-    official: 'https://invite.wgetcloud.ltd/auth/register?code=3JoxCs',
-  },
-  {
-    name: 'Nexitally（奶昔机场）',
-    slug: 'nexitally',
-    monthlyValue: 74.55,
-    group: 'premium',
-    groupLabel: '高端专线',
-    price: '¥74.55/月起',
-    traffic: '200G',
-    line: '中国大陆 BGP + IEPL 专线，2000Mbps，自研面板 + AI 自检。解锁 Netflix 4K / Disney+ / HBO / ChatGPT / Claude / TikTok。',
-    official: 'https://nxonearth.com/signupbyemail.aspx?MemberCode=915bdcf0201243cca3b51931a183fcfb20260805134803',
-  },
+  // 顶级（2 家）
   {
     name: 'TAG Internet',
     slug: 'tag',
     monthlyValue: 61.67,
-    group: 'premium',
-    groupLabel: '高端专线',
+    group: 'top',
+    groupLabel: '顶级',
     price: '¥185/季起',
     traffic: '250G/月',
     line: '海南-香港 IEPL 专线，全球 100+ 国家冷门节点，原生住宅 IP。',
     official: 'https://tagss.pro/#/auth/IU7uKdqf',
     billing: '仅季付起',
     monthly: '折合约 ¥61.7/月',
+  },
+  {
+    name: 'WgetCloud',
+    slug: 'wgetcloud',
+    monthlyValue: 99,
+    group: 'top',
+    groupLabel: '顶级',
+    price: '¥99/月起',
+    traffic: '230G',
+    line: '华为云 BGP + IEPL 专线，企业级 SLA。解锁 Netflix / Disney+ / HBO Max / ChatGPT / Claude。',
+    official: 'https://invite.wgetcloud.ltd/auth/register?code=3JoxCs',
   },
 ];
 
@@ -147,7 +136,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 // 对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12），Tab 筛选只隐藏条目、不改顺序：
 // 尔湾云 11.90 / MESL 155÷12≈12.92 / 疾风 15.00 / 扬帆云 15.99 /
 // SSRDOG 67.5÷3=22.50 /
-// TAG 185÷3≈61.67 / Nexitally 74.55 / WgetCloud 99.00
+// TAG 185÷3≈61.67 / WgetCloud 99.00
 const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyValue);
 ---
 
@@ -192,10 +181,10 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   </div>
 </WidgetWrapper>
 
-<!-- 全部 8 家：场景 Tab + 轻量筛选对比区 ******************* -->
+<!-- 全部 7 家：场景 Tab + 轻量筛选对比区 ******************* -->
 <WidgetWrapper id="compare">
   <Headline
-    title="8 家机场对比"
+    title="7 家机场对比"
     subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进详情页核对。"
   />
 
@@ -203,16 +192,16 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   <div class="mb-6 flex flex-wrap items-center gap-2">
     <div class="flex flex-wrap gap-2" role="tablist" aria-label="按场景筛选">
       <button type="button" data-tab="all" class="compare-tab tab-active" role="tab" aria-selected="true">
-        全部 (8)
+        全部 (7)
       </button>
-      <button type="button" data-tab="entry" class="compare-tab" role="tab" aria-selected="false">
-        入门经济型 (2)
+      <button type="button" data-tab="top" class="compare-tab" role="tab" aria-selected="false">
+        顶级 (2)
+      </button>
+      <button type="button" data-tab="premium" class="compare-tab" role="tab" aria-selected="false">
+        高端专线 (2)
       </button>
       <button type="button" data-tab="balanced" class="compare-tab" role="tab" aria-selected="false">
         性价比均衡 (3)
-      </button>
-      <button type="button" data-tab="premium" class="compare-tab" role="tab" aria-selected="false">
-        高端专线 (3)
       </button>
     </div>
     <div class="ml-auto hidden gap-2 md:flex" role="group" aria-label="切换视图">
@@ -335,7 +324,7 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   </div>
 
   <p class="mt-6 text-sm text-muted">
-    免费试用与按量计费：8
+    免费试用与按量计费：7
     家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。价格以各机场官网为准，点官网直达即带本站邀请码。
   </p>
 </WidgetWrapper>

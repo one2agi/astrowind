@@ -32,10 +32,6 @@ const groupLabel = title.includes('·') ? title.split('·')[0].trim() : '';
 const startingPrice = facts.find((f) => f.label === '起步资费')?.value ?? '';
 // 适合/不适合人群只按场景分组 + 已知价格流量写大白话，不夸大、不编数据。
 const FIT: Record<string, { fit: string; notFit: string }> = {
-  入门经济型: {
-    fit: '刚入门想低成本试水、只做轻度备用、主要刷网页和用 AI 的用户。',
-    notFit: '流量需求大、要全家多人共用、或想当长期主力用的人，先对照均衡档。',
-  },
   性价比均衡: {
     fit: '日常主力使用，看视频、办公、用 AI 都兼顾的用户。',
     notFit: '追求极致速度、冷门地区节点，或预算充足想上专线的人，先对照高端专线档。',
@@ -43,6 +39,10 @@ const FIT: Record<string, { fit: string; notFit: string }> = {
   高端专线: {
     fit: '对速度和稳定性要求高、预算充足、把机场当主力生产力工具的用户。',
     notFit: '只想花十几块先试水的人，先从支持月付的入门档开始。',
+  },
+  顶级: {
+    fit: '对速度、稳定性和节点覆盖要求最高、预算充足、把机场当主力生产力工具的用户。',
+    notFit: '预算有限或第一次买的人，先从支持月付的均衡档开始。',
   },
 };
 const fitInfo = FIT[groupLabel] ?? {
