@@ -7,7 +7,7 @@ import { getPermalink } from '~/utils/permalinks';
 // 本站已禁用博客（apps.blog.isEnabled: false，[...blog] 路由也已删），
 // 旧版把 RSS 可用性绑在博客开关上：博客一关 /rss.xml 就 404。
 // 而且 fetchPosts() 只能产出模板博客文章，不是本站真正的机场测评内容。
-// 改成直接从站内搜索索引取 14 个机场测评条目做 feed：标题 / 描述 /
+// 改成直接从站内搜索索引取 11 个机场测评条目做 feed：标题 / 描述 /
 // 链接与站内搜索同一份数据源，新增机场测评后只改索引即可。
 // 测评页没有发布日期，pubDate 按 @astrojs/rss 的可选字段省略，不编造日期。
 export const prerender = true;
