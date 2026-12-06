@@ -200,7 +200,6 @@ A cookieless tool avoids the consent banner in many jurisdictions and keeps the 
 ## Forms, content management and hosting
 
 - **[Formspree](https://formspree.io/)** and **[Tally](https://tally.so/)**: forms without a backend: point the form's `action` at them or embed one.
-- **[Decap CMS](https://decapcms.org/)**: open-source, Git-based editing for Markdown content, ideal for a static blog.
 - **[Keystatic](https://keystatic.com/)**: a Git-based CMS with a modern editor for Astro and Next.js projects.
 - **[Sanity](https://www.sanity.io/)**: a hosted, structured content backend when the site outgrows Markdown files.
 - **[Vercel](https://vercel.com/)**, **[Netlify](https://www.netlify.com/)** and **[Cloudflare Pages](https://pages.cloudflare.com/)**: free hosting for static sites with deploy-on-push, previews and a global CDN.

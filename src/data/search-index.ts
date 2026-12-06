@@ -11,7 +11,7 @@ export interface SearchEntry {
 export const SEARCH_INDEX: SearchEntry[] = [
   {
     title: '首页',
-    description: '先选方向，再看推荐与实测：机场、IP 工具、教程',
+    description: '先选方向，再看推荐与测评：机场、IP 工具、教程',
     href: '/',
     keywords: '首页 机场 测评 教程',
   },
