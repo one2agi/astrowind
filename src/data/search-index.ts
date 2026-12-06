@@ -29,9 +29,9 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场测评',
-    description: '全部 14 个机场价格与线路核对，按使用场景分组',
+    description: '全部 11 个机场价格与线路核对，按使用场景分组',
     href: '/reviews/airport/',
-    keywords: '机场测评 WgetCloud Nexitally MESL TAG SSRDOG BoostNet 飞鸟 龙猫 肥猫',
+    keywords: '机场测评 WgetCloud Nexitally MESL TAG SSRDOG BoostNet 飞鸟 龙猫',
   },
   {
     title: '住宅代理测试方法',
@@ -41,7 +41,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场核对方法',
-    description: '14 家机场价格与线路的核对口径：官网核对信息，非自建测速',
+    description: '11 家机场价格与线路的核对口径：官网核对信息，非自建测速',
     href: '/reviews/airport-method/',
     keywords: '核对方法 官网核对 非自测 机场',
   },
@@ -168,18 +168,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: '龙猫 15 100G IPLC',
   },
   {
-    title: '肥猫云机场测评',
-    description: '¥20/月 120G，IEPL + BGP 入口',
-    href: '/reviews/airport/feimao/',
-    keywords: '肥猫 20 120G IEPL',
-  },
-  {
-    title: '大哥云机场测评',
-    description: '¥19.90/月 100G，2000M 峰值带宽',
-    href: '/reviews/airport/dage/',
-    keywords: '大哥 19.9 100G IPLC',
-  },
-  {
     title: '尔湾云机场测评',
     description: '¥11.90/月 50G，IPLC + 隧道中转',
     href: '/reviews/airport/erwan/',
@@ -196,11 +184,5 @@ export const SEARCH_INDEX: SearchEntry[] = [
     description: '¥15/月 100G，全节点 1.0x 透明倍率',
     href: '/reviews/airport/jifeng/',
     keywords: '疾风 15 100G IPLC',
-  },
-  {
-    title: '闪狐云机场测评',
-    description: '¥20/月 120G，低延迟大带宽',
-    href: '/reviews/airport/shanhu/',
-    keywords: '闪狐 20 120G IPLC',
   },
 ];

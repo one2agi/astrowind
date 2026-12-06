@@ -1,5 +1,5 @@
 ---
-// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部 14 家
+// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部 11 家
 // 场景 Tab + 轻量筛选对比区。数据（价格/流量/线路/带邀请码官网链接）
 // 全部取自各机场详情页（src/pages/reviews/airport/*/index.astro）的
 // 起步资费与 officialUrl，未改动；详情页本身不动。
@@ -82,7 +82,7 @@ const AIRPORTS: Airport[] = [
     billing: '仅年付起',
     monthly: '折合约 ¥16.7/月',
   },
-  // 性价比均衡（6 家）
+  // 性价比均衡（3 家）
   {
     name: 'MESL',
     slug: 'mesl',
@@ -106,39 +106,6 @@ const AIRPORTS: Airport[] = [
     traffic: '100G',
     line: '公网中转 + IPLC 专线，4K/8K 极清播放。',
     official: 'https://yftg1.com/register?code=7yRKVWba',
-  },
-  {
-    name: '大哥云',
-    slug: 'dage',
-    monthlyValue: 19.9,
-    group: 'balanced',
-    groupLabel: '性价比均衡',
-    price: '¥19.90/月起',
-    traffic: '100G',
-    line: 'BGP 入口 + IPLC/IEPL，2000M 峰值带宽，自研客户端。',
-    official: 'https://aff02.dgy02.com/#/register?code=bt0uuKhF',
-  },
-  {
-    name: '肥猫云',
-    slug: 'feimao',
-    monthlyValue: 20,
-    group: 'balanced',
-    groupLabel: '性价比均衡',
-    price: '¥20/月起',
-    traffic: '120G',
-    line: 'IEPL 专线 + BGP 入口，不限设备。',
-    official: 'https://w04.fcweba07.cc/register?aff=BzQBVhMW',
-  },
-  {
-    name: '闪狐云',
-    slug: 'shanhu',
-    monthlyValue: 20,
-    group: 'balanced',
-    groupLabel: '性价比均衡',
-    price: '¥20/月起',
-    traffic: '120G',
-    line: 'BGP 入口 + IPLC 专线，低延迟大带宽。',
-    official: 'https://inv03.ffaff.cc/register?aff=y8fGLAKJ',
   },
   {
     name: 'SSRDOG',
@@ -214,7 +181,7 @@ const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 
 // 对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12），Tab 筛选只隐藏条目、不改顺序：
 // 尔湾云 11.90 / MESL 155÷12≈12.92 / 飞鸟·龙猫·疾风 15.00 / 扬帆云 15.99 /
-// BoostNet 200÷12≈16.67 / 大哥云 19.90 / 肥猫·闪狐 20.00 / SSRDOG 67.5÷3=22.50 /
+// BoostNet 200÷12≈16.67 / SSRDOG 67.5÷3=22.50 /
 // TAG 185÷3≈61.67 / Nexitally 74.55 / WgetCloud 99.00
 const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyValue);
 ---
@@ -260,10 +227,10 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   </div>
 </WidgetWrapper>
 
-<!-- 全部 14 家：场景 Tab + 轻量筛选对比区 ******************* -->
+<!-- 全部 11 家：场景 Tab + 轻量筛选对比区 ******************* -->
 <WidgetWrapper id="compare">
   <Headline
-    title="14 家机场对比"
+    title="11 家机场对比"
     subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进详情页核对。"
   />
 
@@ -271,13 +238,13 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   <div class="mb-6 flex flex-wrap items-center gap-2">
     <div class="flex flex-wrap gap-2" role="tablist" aria-label="按场景筛选">
       <button type="button" data-tab="all" class="compare-tab tab-active" role="tab" aria-selected="true">
-        全部 (14)
+        全部 (11)
       </button>
       <button type="button" data-tab="entry" class="compare-tab" role="tab" aria-selected="false">
         入门经济型 (5)
       </button>
       <button type="button" data-tab="balanced" class="compare-tab" role="tab" aria-selected="false">
-        性价比均衡 (6)
+        性价比均衡 (3)
       </button>
       <button type="button" data-tab="premium" class="compare-tab" role="tab" aria-selected="false">
         高端专线 (3)
@@ -403,7 +370,7 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   </div>
 
   <p class="mt-6 text-sm text-muted">
-    免费试用与按量计费：14
+    免费试用与按量计费：11
     家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。价格以各机场官网为准，点官网直达即带本站邀请码。
   </p>
 </WidgetWrapper>
