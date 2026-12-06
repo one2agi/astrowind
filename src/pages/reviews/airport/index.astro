@@ -1,21 +1,21 @@
 ---
-// 机场测评索引：/reviews/airport/ —— 全部 11 个机场，按使用场景分组，点进去是实测详情页。
+// 机场测评索引：/reviews/airport/ —— 全部 8 个机场，按使用场景分组，点进去是实测详情页。
 // 分组按 vpsknow.com/airport-recommendations 的场景分组；免费试用与按量计费两组
-// 在本站 11 家中均无已核实条目，如实留空说明，不编造。
+// 在本站 8 家中均无已核实条目，如实留空说明，不编造。
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 
 const metadata = {
   title: '机场测评',
-  description: '全部 11 个机场价格与线路核对，按使用场景分组：免费试用、入门经济型、性价比均衡、高端专线、按量计费。',
+  description: '全部 8 个机场价格与线路核对，按使用场景分组：免费试用、入门经济型、性价比均衡、高端专线、按量计费。',
 };
 ---
 
 <Layout metadata={metadata}>
   <Hero
     title="机场测评"
-    subtitle="全部 11 个机场价格与线路核对，按使用场景分组。先试用或月付，再对照详情与风险状态。"
+    subtitle="全部 8 个机场价格与线路核对，按使用场景分组。先试用或月付，再对照详情与风险状态。"
     actions={[{ variant: 'primary', text: '返回首页', href: '/' }]}
   />
 
@@ -27,7 +27,7 @@ const metadata = {
       {
         title: '暂无已核实免费试用',
         description:
-          '本站收录的 11 家机场均未核实免费试用套餐，不要轻信“免费试用”宣传。建议先月付短周期验证，满意再续费。',
+          '本站收录的 8 家机场均未核实免费试用套餐，不要轻信“免费试用”宣传。建议先月付短周期验证，满意再续费。',
         icon: 'tabler:info-circle',
       },
     ]}
@@ -45,28 +45,10 @@ const metadata = {
         href: '/reviews/airport/erwan/',
       },
       {
-        title: '飞鸟机场',
-        badges: ['入门经济型', '¥15/月起', '100G'],
-        description: '全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
-        href: '/reviews/airport/flyingbird/',
-      },
-      {
-        title: '龙猫云',
-        badges: ['入门经济型', '¥15/月起', '100G'],
-        description: '广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
-        href: '/reviews/airport/longmao/',
-      },
-      {
         title: '疾风云',
         badges: ['入门经济型', '¥15/月起', '100G'],
         description: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
         href: '/reviews/airport/jifeng/',
-      },
-      {
-        title: 'BoostNet',
-        badges: ['入门经济型', '¥200/年起', '20G/月'],
-        description: '50+ 深港 IEPL 专线，AnyTLS 强抗封锁。本站仅核实 ¥200/年 20G 档，小流量备用。',
-        href: '/reviews/airport/boostnet/',
       },
     ]}
   />
@@ -132,7 +114,7 @@ const metadata = {
       {
         title: '暂无已核实按量套餐',
         description:
-          '本站收录的 11 家机场均为周期订阅，未核实按量或一次性流量包。如需备用小流量，建议先月付短周期验证。',
+          '本站收录的 8 家机场均为周期订阅，未核实按量或一次性流量包。如需备用小流量，建议先月付短周期验证。',
         icon: 'tabler:info-circle',
       },
     ]}
