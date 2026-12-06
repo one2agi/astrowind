@@ -1,0 +1,43 @@
+---
+// 机场测评详情页（动态路由）：URL 保持 /reviews/airport/<slug>/ 不变，
+// 标题、描述、facts、邀请链接、同类对比全部取自唯一数据源 src/data/airports.ts。
+// 同类对比 = 数据里的 2 张机场卡 + 返回测评索引卡；索引卡文案按“全部 N 个机场”生成
+// （旧版 6 页有计数、WgetCloud 页没有，此处统一；其余文案原样搬运）。
+import type { GetStaticPaths } from 'astro';
+
+import ReviewPage from '~/components/ReviewPage.astro';
+import { AIRPORTS, getAirportBySlug, getRelatedAirports } from '~/data/airports';
+
+export const prerender = true;
+
+export const getStaticPaths = (() => {
+  return AIRPORTS.map((a) => ({ params: { slug: a.slug } }));
+}) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+const airport = getAirportBySlug(slug ?? '');
+if (!airport) throw new Error(`未知机场 slug: ${slug}`);
+
+const related = [
+  ...getRelatedAirports(airport).map(({ airport: r, blurb }) => ({
+    title: r.name,
+    description: blurb,
+    href: `/reviews/airport/${r.slug}/`,
+    icon: 'tabler:flask',
+  })),
+  {
+    title: '机场测评',
+    description: `返回机场测评索引（全部 ${AIRPORTS.length} 个机场）。`,
+    href: '/reviews/airport/',
+    icon: 'tabler:rocket',
+  },
+];
+---
+
+<ReviewPage
+  title={`${airport.groupLabel} · ${airport.name}`}
+  description={airport.description}
+  facts={airport.facts}
+  officialUrl={airport.officialUrl}
+  related={related}
+/>

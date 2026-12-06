@@ -5,6 +5,9 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import { AIRPORTS } from '~/data/airports';
+
+const COUNT = AIRPORTS.length;
 
 const metadata = {
   title: '测评中心',
@@ -26,8 +29,7 @@ const metadata = {
     items={[
       {
         title: '机场测评',
-        description:
-          '全部 7 个机场价格与线路已收录，按使用场景分组：顶级、高端专线、性价比均衡。另有客户端兼容、售后与备用方案。',
+        description: `全部 ${COUNT} 个机场价格与线路已收录，按使用场景分组：顶级、高端专线、性价比均衡。另有客户端兼容、售后与备用方案。`,
         icon: 'tabler:rocket',
         callToAction: { text: '查看机场测评 →', href: '/reviews/airport/' },
       },
