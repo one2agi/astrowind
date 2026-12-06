@@ -5,6 +5,7 @@
 // （旧版 6 页有计数、WgetCloud 页没有，此处统一；其余文案原样搬运）。
 import type { GetStaticPaths } from 'astro';
 
+import { SITE } from 'astrowind:config';
 import ReviewPage from '~/components/ReviewPage.astro';
 import { AIRPORTS, getAirportBySlug, getRelatedAirports } from '~/data/airports';
 
@@ -32,6 +33,23 @@ const related = [
     icon: 'tabler:rocket',
   },
 ];
+
+// Review 结构化数据：只标页面上已显示的内容——reviewBody 是 Hero 副标题原文，
+// itemReviewed 是机场名 + 可见的官网直达链接，author 是本站。
+// 页面上没有评分，所以不标 reviewRating / aggregateRating，不编外部评价。
+const reviewSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Review',
+  url: `${SITE.site}/reviews/airport/${airport.slug}/`,
+  author: {
+    '@type': 'Organization',
+    '@id': `${SITE.site}/#organization`,
+    name: SITE.name,
+    url: SITE.site,
+  },
+  itemReviewed: { '@type': 'Service', name: airport.name, url: airport.officialUrl },
+  reviewBody: airport.description,
+};
 ---
 
 <ReviewPage
@@ -40,4 +58,5 @@ const related = [
   facts={airport.facts}
   officialUrl={airport.officialUrl}
   related={related}
+  schema={reviewSchema}
 />

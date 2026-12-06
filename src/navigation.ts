@@ -66,6 +66,10 @@ export const footerData = {
         { text: '代理软件', href: getPermalink('/clients/') },
         { text: '测评中心', href: getPermalink('/reviews/') },
         { text: '使用教程', href: getPermalink('/tutorials/') },
+        // AI 摘要文件：agent-readiness 要求发现文件必须从已读页面链过去，
+        // 否则没有代理会去猜路径。getAsset 不补尾斜杠（getPermalink 会补成 /llms.txt/）。
+        { text: 'llms.txt（AI 摘要）', href: getAsset('/llms.txt') },
+        { text: 'llms-full.txt（AI 全文）', href: getAsset('/llms-full.txt') },
       ],
     },
     {

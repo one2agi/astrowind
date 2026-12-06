@@ -16,7 +16,7 @@ import Note from '~/components/widgets/Note.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, METADATA, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
-import { AIRPORTS } from '~/data/airports';
+import { AIRPORTS, getAirportsSortedByMonthlyValue } from '~/data/airports';
 
 const AIRPORT_COUNT = AIRPORTS.length;
 
@@ -49,6 +49,19 @@ const structuredData = [
     url: SITE?.site,
     logo: new URL(favIconSvg.src, SITE?.site).toString(),
     ...(METADATA?.twitter?.handle ? { sameAs: [`https://x.com/${METADATA.twitter.handle.replace(/^@/, '')}`] } : {}),
+  },
+  // 对比区 7 家：顺序与页面上的折合月价升序一致，名字与 URL 都是页面可见内容。
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '7 家机场对比',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: getAirportsSortedByMonthlyValue().map((a, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: a.name,
+      url: `${SITE?.site}/reviews/airport/${a.slug}/`,
+    })),
   },
 ];
 ---

@@ -4,6 +4,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 
 interface LinkItem {
   title: string;
@@ -24,9 +25,11 @@ interface Props {
   officialUrl: string;
   officialLabel?: string;
   related?: LinkItem[];
+  /** 页面级 JSON-LD（如详情页的 Review），由调用方按可见内容组装。 */
+  schema?: Record<string, unknown>;
 }
 
-const { title, description, facts, officialUrl, officialLabel = '官网直达', related = [] } = Astro.props;
+const { title, description, facts, officialUrl, officialLabel = '官网直达', related = [], schema } = Astro.props;
 const airportName = title.includes('·') ? title.split('·')[1].trim() : title;
 const groupLabel = title.includes('·') ? title.split('·')[0].trim() : '';
 const startingPrice = facts.find((f) => f.label === '起步资费')?.value ?? '';
@@ -53,6 +56,7 @@ const metadata = { title, description };
 ---
 
 <Layout metadata={metadata}>
+  {schema && <StructuredData slot="head" schema={schema} />}
   <Hero
     title={title}
     subtitle={description}

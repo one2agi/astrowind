@@ -3,15 +3,16 @@
 // 已删机场的 404、博客路由恢复。跑之前先跑一次完整构建，保证 dist 是最新的。
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+
+import { ensureBuilt } from './test-build.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist');
 
 before(() => {
-  execSync('npm run build', { cwd: ROOT, stdio: 'pipe', timeout: 180000 });
+  ensureBuilt();
 });
 
 function readDist(rel: string): string {
@@ -91,16 +92,11 @@ test('search page static count matches the real index size', () => {
   const html = readDist('search/index.html');
   // 静态文案里的数字必须等于页内实际内嵌的索引条目数（从 define:vars 序列化的数组里数），
   // 不能手写死数字——否则下次加页面又会悄悄过期。
-  const script = (html.match(/<script>([\s\S]*?)<\/script>/g) ?? []).find((s) =>
-    s.includes('const e=['),
-  );
+  const script = (html.match(/<script>([\s\S]*?)<\/script>/g) ?? []).find((s) => s.includes('const e=['));
   assert.ok(script, 'search page must embed the index array');
   const expected = (script.match(/\{title:/g) ?? []).length;
   assert.ok(expected > 0, 'embedded index must have entries');
-  assert.ok(
-    html.includes(`共收录 ${expected} 个页面`),
-    `search page must show the real count ${expected}`,
-  );
+  assert.ok(html.includes(`共收录 ${expected} 个页面`), `search page must show the real count ${expected}`);
   assert.ok(!html.includes('共收录 46 个页面'), 'search page must not show the stale 46');
 });
 
