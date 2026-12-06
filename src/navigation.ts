@@ -84,6 +84,6 @@ export const footerData = {
   ],
   socialLinks: [{ ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') }],
   footNote: `
-    jichang.world · 内容更新于 2026-12-05。11 家机场价格与线路来自 jichang.world 榜单原文，页面结构参考 vpsknow.com。
+    jichang.world · 内容更新于 2026-12-05。8 家机场价格与线路来自 jichang.world 榜单原文，页面结构参考 vpsknow.com。
   `,
 };

@@ -29,9 +29,9 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场测评',
-    description: '全部 11 个机场价格与线路核对，按使用场景分组',
+    description: '全部 8 个机场价格与线路核对，按使用场景分组',
     href: '/reviews/airport/',
-    keywords: '机场测评 WgetCloud Nexitally MESL TAG SSRDOG BoostNet 飞鸟 龙猫',
+    keywords: '机场测评 WgetCloud Nexitally MESL TAG SSRDOG',
   },
   {
     title: '住宅代理测试方法',
@@ -41,7 +41,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   },
   {
     title: '机场核对方法',
-    description: '11 家机场价格与线路的核对口径：官网核对信息，非自建测速',
+    description: '8 家机场价格与线路的核对口径：官网核对信息，非自建测速',
     href: '/reviews/airport-method/',
     keywords: '核对方法 官网核对 非自测 机场',
   },
@@ -148,24 +148,6 @@ export const SEARCH_INDEX: SearchEntry[] = [
     description: '¥67.5/季 150G/月，深港 IEPL',
     href: '/reviews/airport/ssrdog/',
     keywords: 'SSRDOG 67.5 150G IEPL AnyTLS',
-  },
-  {
-    title: 'BoostNet 机场测评',
-    description: '¥200/年 20G/月，50+ 深港 IEPL',
-    href: '/reviews/airport/boostnet/',
-    keywords: 'BoostNet 200 20G AnyTLS',
-  },
-  {
-    title: '飞鸟机场测评',
-    description: '¥15/月 100G，全线 IPLC',
-    href: '/reviews/airport/flyingbird/',
-    keywords: '飞鸟 15 100G IPLC 住宅IP',
-  },
-  {
-    title: '龙猫云机场测评',
-    description: '¥15/月 100G，广深 BGP + IPLC',
-    href: '/reviews/airport/longmao/',
-    keywords: '龙猫 15 100G IPLC',
   },
   {
     title: '尔湾云机场测评',

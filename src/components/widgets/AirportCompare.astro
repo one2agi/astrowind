@@ -1,5 +1,5 @@
 ---
-// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部 11 家
+// 首页机场展示区（Gemini 融合版 D+F+C）：本月 Top 3 精选直推 + 全部 8 家
 // 场景 Tab + 轻量筛选对比区。数据（价格/流量/线路/带邀请码官网链接）
 // 全部取自各机场详情页（src/pages/reviews/airport/*/index.astro）的
 // 起步资费与 officialUrl，未改动；详情页本身不动。
@@ -24,7 +24,7 @@ interface Airport {
 }
 
 const AIRPORTS: Airport[] = [
-  // 入门经济型（5 家）
+  // 入门经济型（2 家）
   {
     name: '尔湾云',
     slug: 'erwan',
@@ -37,28 +37,6 @@ const AIRPORTS: Airport[] = [
     official: 'https://ewanwtt.net/auth/register?code=fq9y1j',
   },
   {
-    name: '飞鸟机场',
-    slug: 'flyingbird',
-    monthlyValue: 15,
-    group: 'entry',
-    groupLabel: '入门经济型',
-    price: '¥15/月起',
-    traffic: '100G',
-    line: '全线 IPLC 内网专线，真住宅 IP，不限设备并发，晚高峰 4K 秒开。',
-    official: 'https://fbaffb03.cc/auth/register?code=8BgMQjHr',
-  },
-  {
-    name: '龙猫云',
-    slug: 'longmao',
-    monthlyValue: 15,
-    group: 'entry',
-    groupLabel: '入门经济型',
-    price: '¥15/月起',
-    traffic: '100G',
-    line: '广深 BGP + IPLC 专线，原生住宅 IP，纯物理专线不过墙。',
-    official: 'https://inv05.lmaff01.cc/register?aff=GFfvPWQq',
-  },
-  {
     name: '疾风云',
     slug: 'jifeng',
     monthlyValue: 15,
@@ -68,19 +46,6 @@ const AIRPORTS: Airport[] = [
     traffic: '100G',
     line: 'BGP 中转 + IPLC 专线，全节点 1.0x 透明倍率，每日签到领流量。',
     official: 'https://j134.net/?code=uL6I',
-  },
-  {
-    name: 'BoostNet',
-    slug: 'boostnet',
-    monthlyValue: 16.67,
-    group: 'entry',
-    groupLabel: '入门经济型',
-    price: '¥200/年起',
-    traffic: '20G/月',
-    line: '50+ 深港 IEPL 专线，AnyTLS 强抗封锁。本站仅核实 ¥200/年 20G 档，小流量备用。',
-    official: 'https://999.boostnet1.com/register?code=N1dIO4FN',
-    billing: '仅年付起',
-    monthly: '折合约 ¥16.7/月',
   },
   // 性价比均衡（3 家）
   {
@@ -180,8 +145,8 @@ const TOP3: { airport: Airport; pick: string; advantage: string }[] = [
 const detailHref = (a: Airport) => `/reviews/airport/${a.slug}/`;
 
 // 对比区默认按折合月价从低到高排列（月付原价、季付÷3、年付÷12），Tab 筛选只隐藏条目、不改顺序：
-// 尔湾云 11.90 / MESL 155÷12≈12.92 / 飞鸟·龙猫·疾风 15.00 / 扬帆云 15.99 /
-// BoostNet 200÷12≈16.67 / SSRDOG 67.5÷3=22.50 /
+// 尔湾云 11.90 / MESL 155÷12≈12.92 / 疾风 15.00 / 扬帆云 15.99 /
+// SSRDOG 67.5÷3=22.50 /
 // TAG 185÷3≈61.67 / Nexitally 74.55 / WgetCloud 99.00
 const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyValue);
 ---
@@ -227,10 +192,10 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   </div>
 </WidgetWrapper>
 
-<!-- 全部 11 家：场景 Tab + 轻量筛选对比区 ******************* -->
+<!-- 全部 8 家：场景 Tab + 轻量筛选对比区 ******************* -->
 <WidgetWrapper id="compare">
   <Headline
-    title="11 家机场对比"
+    title="8 家机场对比"
     subtitle="按场景分组，先点 Tab 缩小范围；每张卡都能直接点官网直达（带邀请码），也可以先进详情页核对。"
   />
 
@@ -238,10 +203,10 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   <div class="mb-6 flex flex-wrap items-center gap-2">
     <div class="flex flex-wrap gap-2" role="tablist" aria-label="按场景筛选">
       <button type="button" data-tab="all" class="compare-tab tab-active" role="tab" aria-selected="true">
-        全部 (11)
+        全部 (8)
       </button>
       <button type="button" data-tab="entry" class="compare-tab" role="tab" aria-selected="false">
-        入门经济型 (5)
+        入门经济型 (2)
       </button>
       <button type="button" data-tab="balanced" class="compare-tab" role="tab" aria-selected="false">
         性价比均衡 (3)
@@ -370,7 +335,7 @@ const AIRPORTS_SORTED = [...AIRPORTS].sort((a, b) => a.monthlyValue - b.monthlyV
   </div>
 
   <p class="mt-6 text-sm text-muted">
-    免费试用与按量计费：11
+    免费试用与按量计费：8
     家里暂无已核实试用或按量套餐的机场，本页不列未核实的卡片；有核实结果后会补上。价格以各机场官网为准，点官网直达即带本站邀请码。
   </p>
 </WidgetWrapper>
